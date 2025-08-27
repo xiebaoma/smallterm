@@ -126,46 +126,50 @@ void LoginWindow::onLoginClicked()
         return;
     }
 
+    // // 保存参数到txt文件
+    // QMap<QString, QString> parameters = getLineEditData();
+    // QString filename = (role == "患者") ? "patient_parameters.txt" : "doctor_parameters.txt";
+    // QString dirPath = "F:/CODE/QtProject/HospitalDatabase/";
+    // QString fullPath = dirPath + filename;
 
-    // 保存参数到txt文件
-    QMap<QString, QString> parameters = getLineEditData();
-    QString filename = (role == "患者") ? "patient_parameters.txt" : "doctor_parameters.txt";
-    QString dirPath = "F:/CODE/QtProject/HospitalDatabase/";
-    QString fullPath = dirPath + filename;
+    // // Ensure directory exists
+    // QDir dir(dirPath);
+    // if (!dir.exists()) {
+    //     if (!dir.mkpath(".")) {
+    //         QMessageBox::warning(this, "保存失败", "无法创建目录: " + dirPath);
+    //         return;
+    //     }
+    // }
 
-    // Ensure directory exists
-    QDir dir(dirPath);
-    if (!dir.exists()) {
-        if (!dir.mkpath(".")) {
-            QMessageBox::warning(this, "保存失败", "无法创建目录: " + dirPath);
-            return;
+    // QFile file(fullPath);
+    // if (file.open(QIODevice::Append | QIODevice::Text)) {
+    //     QTextStream out(&file);
+    //     out << "---- 新记录 ----\n"; // Separator for readability
+    //     for (auto it = parameters.constBegin(); it != parameters.constEnd(); ++it) {
+    //         out << it.key() << ": " << it.value() << "\n";
+    //     }
+    //     file.close();
+    //     QMessageBox::information(this, "保存成功", "参数已保存到 " + fullPath);
+    // } else {
+    //     QMessageBox::warning(this, "保存失败", "无法写入文件 " + fullPath + ": " + file.errorString());
+    // }
+
+    // // TODO: 数据库验证逻辑
+    // // TODO: 患者：验证手机号和密码
+    // // TODO: 医生：验证工号和密码
+
+    //登录成功信息
+    if(LoginWindow::sendInformation(role,account,password)){
+        QMessageBox::information(this, "登录成功", "欢迎！进入主页面（角色：" + role + "）。");
+        if(role == "医生"){
+            LoginWindow::jumpToDoctorWindow();
+        }
+        else if(role == "患者"){
+            LoginWindow::jumpToDoctorWindow();
         }
     }
-
-    QFile file(fullPath);
-    if (file.open(QIODevice::Append | QIODevice::Text)) {
-        QTextStream out(&file);
-        out << "---- 新记录 ----\n"; // Separator for readability
-        for (auto it = parameters.constBegin(); it != parameters.constEnd(); ++it) {
-            out << it.key() << ": " << it.value() << "\n";
-        }
-        file.close();
-        QMessageBox::information(this, "保存成功", "参数已保存到 " + fullPath);
-    } else {
-        QMessageBox::warning(this, "保存失败", "无法写入文件 " + fullPath + ": " + file.errorString());
-    }
-
-    // TODO: 数据库验证逻辑
-    // TODO: 患者：验证手机号和密码
-    // TODO: 医生：验证工号和密码
-
-    // 登录成功信息
-    QMessageBox::information(this, "登录成功", "欢迎！进入主页面（角色：" + role + "）。");
-
-    //TODO：验证失败
-    // TODO: 跳转到患者/医生界面
-    if(role == "医生"){
-        LoginWindow::jumpToDoctorWindow();
+    else{
+        QMessageBox::information(this, "登录失败", "密码错误或账号不存在");
     }
 
 
@@ -197,4 +201,9 @@ void LoginWindow::jumpToDoctorWindow()
 void LoginWindow::jumpToPatientWindow()
 {
 
+}
+
+bool LoginWindow::sendInformation(QString role,QString account,QString password){
+    //在此进行数据判断，返回是否登录成功
+    return true;
 }
