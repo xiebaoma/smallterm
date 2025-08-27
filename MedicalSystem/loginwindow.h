@@ -18,6 +18,7 @@ public:
     LoginWindow(QWidget *parent = nullptr);
     ~LoginWindow();
     QMap<QString, QString> getLineEditData() const;
+    bool sendInformation(QString,QString,QString);
 private slots:
     void onLoginClicked();
     void onRegisterClicked();
