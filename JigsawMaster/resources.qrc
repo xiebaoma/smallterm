@@ -1,0 +1,13 @@
+<RCC>
+    <qresource prefix="/images">
+        <file>images/firstperson.jpg</file>
+        <file>images/secondperson.jpg</file>
+        <file>images/thirdperson.jpg</file>
+        <file>images/fourthperson.jpg</file>
+        <file>images/fifthperson.jpg</file>
+    </qresource>
+    <qresource prefix="/fonts">
+        <file>fonts/GreatVibes-Regular.ttf</file>
+        <file>C:/Users/lin/Downloads/great-vibes/GreatVibes-Regular.ttf</file>
+    </qresource>
+</RCC>

@@ -1,0 +1,203 @@
+#include "freemodewidget.h"
+#include "jigsaw33.h"
+#include <QMessageBox>
+
+FreeModeWidget::FreeModeWidget(QWidget *parent)
+    : QWidget(parent)
+    , mainLayout(nullptr)
+    , imageGroupBox(nullptr)
+    , imageComboBox(nullptr)
+    , imagePreviewLabel(nullptr)
+    , difficultyGroupBox(nullptr)
+    , difficultyButtonGroup(nullptr)
+    , difficulty3x3(nullptr)
+    , difficulty4x4(nullptr)
+    , difficulty5x5(nullptr)
+    , difficulty6x6(nullptr)
+    , difficultyInfoLabel(nullptr)
+    , buttonLayout(nullptr)
+    , startPuzzleButton(nullptr)
+    , backButton(nullptr)
+    , currentImagePath(":/images/image1.jpg")
+    , currentDifficulty("3x3")
+{
+    setupUI();
+    setupConnections();
+}
+
+FreeModeWidget::~FreeModeWidget()
+{
+}
+
+void FreeModeWidget::setupUI()
+{
+    mainLayout = new QVBoxLayout(this);
+
+    setupImageSection();
+    setupDifficultySection();
+    setupControlButtons();
+
+    mainLayout->addWidget(imageGroupBox);
+    mainLayout->addWidget(difficultyGroupBox);
+    mainLayout->addStretch();
+    mainLayout->addLayout(buttonLayout);
+
+    setLayout(mainLayout);
+}
+
+void FreeModeWidget::setupImageSection()
+{
+    imageGroupBox = new QGroupBox("选择图片", this);
+    imageGroupBox->setStyleSheet("QGroupBox { "
+                                 "font-size: 16px; font-weight: bold; color: #2c3e50; "
+                                 "border: 2px solid #bdc3c7; border-radius: 8px; "
+                                 "margin-top: 10px; padding-top: 15px; } "
+                                 "QGroupBox::title { subcontrol-origin: margin; left: 10px; padding: 0 10px; }");
+
+    QVBoxLayout *imageLayout = new QVBoxLayout(imageGroupBox);
+
+    imageComboBox = new QComboBox(imageGroupBox);
+    imageComboBox->addItem("第一人");
+    imageComboBox->addItem("第二人");
+    imageComboBox->addItem("第三人");
+    imageComboBox->addItem("第四人");
+    imageComboBox->addItem("第五人");
+    imageComboBox->setStyleSheet("QComboBox { font-size: 14px; padding: 5px; }");
+
+    imagePreviewLabel = new QLabel(imageGroupBox);
+    imagePreviewLabel->setFixedSize(300, 300);
+    imagePreviewLabel->setStyleSheet("QLabel { border: 1px solid #bdc3c7; border-radius: 4px; }");
+    QPixmap pixmap(currentImagePath);
+    if (!pixmap.isNull()) {
+        imagePreviewLabel->setPixmap(pixmap.scaled(imagePreviewLabel->size(), Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    } else {
+        imagePreviewLabel->setText("无法加载图片");
+    }
+
+    imageLayout->addWidget(imageComboBox);
+    imageLayout->addWidget(imagePreviewLabel);
+    imageLayout->addStretch();
+}
+
+void FreeModeWidget::setupDifficultySection()
+{
+    difficultyGroupBox = new QGroupBox("选择难度", this);
+    difficultyGroupBox->setStyleSheet("QGroupBox { "
+                                      "font-size: 16px; font-weight: bold; color: #2c3e50; "
+                                      "border: 2px solid #bdc3c7; border-radius: 8px; "
+                                      "margin-top: 10px; padding-top: 15px; } "
+                                      "QGroupBox::title { subcontrol-origin: margin; left: 10px; padding: 0 10px; }");
+
+    QVBoxLayout *difficultyLayout = new QVBoxLayout(difficultyGroupBox);
+
+    difficultyButtonGroup = new QButtonGroup(this);
+    difficulty3x3 = new QRadioButton("3x3 (适合新手)");
+    difficulty4x4 = new QRadioButton("4x4 (中等难度)");
+    difficulty5x5 = new QRadioButton("5x5 (较高难度)");
+    difficulty6x6 = new QRadioButton("6x6 (专家难度)");
+    difficulty3x3->setChecked(true);
+    difficultyButtonGroup->addButton(difficulty3x3, 3);
+    difficultyButtonGroup->addButton(difficulty4x4, 4);
+    difficultyButtonGroup->addButton(difficulty5x5, 5);
+    difficultyButtonGroup->addButton(difficulty6x6, 6);
+
+    difficultyInfoLabel = new QLabel("当前选择: 3x3 (适合新手)", difficultyGroupBox);
+    difficultyInfoLabel->setStyleSheet("QLabel { color: #7f8c8d; font-size: 12px; }");
+
+    difficultyLayout->addWidget(difficulty3x3);
+    difficultyLayout->addWidget(difficulty4x4);
+    difficultyLayout->addWidget(difficulty5x5);
+    difficultyLayout->addWidget(difficulty6x6);
+    difficultyLayout->addWidget(difficultyInfoLabel);
+    difficultyLayout->addStretch();
+}
+
+void FreeModeWidget::setupControlButtons()
+{
+    buttonLayout = new QHBoxLayout();
+
+    startPuzzleButton = new QPushButton("开始拼图", this);
+    startPuzzleButton->setStyleSheet("QPushButton { "
+                                     "font-size: 18px; background-color: #4dabf7; color: white; "
+                                     "border: none; border-radius: 8px; padding: 10px 20px; } "
+                                     "QPushButton:hover { background-color: #339af0; } "
+                                     "QPushButton:pressed { background-color: #228be6; }");
+
+    backButton = new QPushButton("返回", this);
+    backButton->setStyleSheet("QPushButton { "
+                              "font-size: 18px; background-color: #e74c3c; color: white; "
+                              "border: none; border-radius: 8px; padding: 10px 20px; } "
+                              "QPushButton:hover { background-color: #c0392b; } "
+                              "QPushButton:pressed { background-color: #a93226; }");
+
+    buttonLayout->addStretch();
+    buttonLayout->addWidget(startPuzzleButton);
+    buttonLayout->addWidget(backButton);
+    buttonLayout->addStretch();
+}
+
+void FreeModeWidget::setupConnections()
+{
+    connect(imageComboBox, QOverload<int>::of(&QComboBox::activated), this, &FreeModeWidget::onImageSelected);
+    connect(difficultyButtonGroup, QOverload<QAbstractButton *>::of(&QButtonGroup::buttonClicked), this, &FreeModeWidget::onDifficultyChanged);
+    connect(startPuzzleButton, &QPushButton::clicked, this, &FreeModeWidget::onStartPuzzleClicked);
+    connect(backButton, &QPushButton::clicked, this, &FreeModeWidget::onBackClicked);
+}
+
+void FreeModeWidget::onImageSelected(int index)
+{
+    QStringList imagePaths = {
+        "F:/CODE/QtProject/SmallTerm/JigsawMaster/images/thirdperson.jpg",
+        "F:/CODE/QtProject/SmallTerm/JigsawMaster/images/firstperson.jpg",
+        "F:/CODE/QtProject/SmallTerm/JigsawMaster/images/secondperson.jpg",
+        "F:/CODE/QtProject/SmallTerm/JigsawMaster/images/fourthperson.jpg",
+        "F:/CODE/QtProject/SmallTerm/JigsawMaster/images/fifthperson.jpg"
+    };
+    currentImagePath = imagePaths[index];
+    QPixmap pixmap(currentImagePath);
+    if (!pixmap.isNull()) {
+        imagePreviewLabel->setPixmap(pixmap.scaled(imagePreviewLabel->size(), Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    } else {
+        imagePreviewLabel->setText("无法加载图片");
+        QMessageBox::warning(this, "错误", "无法加载图片: " + currentImagePath);
+    }
+}
+
+void FreeModeWidget::onDifficultyChanged()
+{
+    int size = difficultyButtonGroup->checkedId();
+    currentDifficulty = QString("%1x%1").arg(size);
+    difficultyInfoLabel->setText(QString("当前选择: %1 (适合%2)").arg(currentDifficulty).arg(
+        size == 3 ? "新手" : size == 4 ? "中等难度" : size == 5 ? "较高难度" : "专家难度"));
+}
+
+void FreeModeWidget::onStartPuzzleClicked()
+{
+    if (currentImagePath.isEmpty()) {
+        QMessageBox::warning(this, "提示", "请先选择一张图片！");
+        return;
+    }
+
+    QString message = QString("拼图配置:\n\n"
+                              "图片: %1\n"
+                              "难度: %2\n\n"
+                              "确定要开始拼图游戏吗？")
+                          .arg(imageComboBox->currentText().split(" - ").first())
+                          .arg(currentDifficulty);
+
+    if (QMessageBox::information(this, "开始拼图", message, QMessageBox::Ok | QMessageBox::Cancel) == QMessageBox::Ok) {
+        if(currentDifficulty == "3x3"){
+            Jigsaw33* jigsaw33 =new Jigsaw33(currentImagePath);
+            jigsaw33->setAttribute(Qt::WA_DeleteOnClose);
+            jigsaw33->show();
+        }
+        else{
+            QMessageBox::information(this, "提示", "拼图游戏功能将在后续版本中实现！");
+        }
+    }
+}
+
+void FreeModeWidget::onBackClicked()
+{
+    emit backToMainRequested();
+}

@@ -1,5 +1,10 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
+#include "puzzlecustomizationwidget.h"
+#include "freemodewidget.h"
+#include "pkmodewidget.h"
+#include "recordwidget.h"
+#include "gamemodewidget.h"
 
 #include <QMainWindow>
 #include <QPushButton>
@@ -11,6 +16,10 @@
 
 // 前向声明
 class PuzzleCustomizationWidget;
+class GameModeWidget;
+class FreeModeWidget;
+class PKModeWidget;
+class RecordWidget;
 
 class MainWindow : public QMainWindow
 {
@@ -21,9 +30,14 @@ public:
     ~MainWindow();
 
 private slots:
+
+    void onStartGameClicked();
+    void onPKModeClicked();
+    void onRecordClicked();
     void onExitButtonClicked();
     void onCustomPuzzleButtonClicked();
     void onBackToMainPage();
+    void onFreeModeRequested();
 
 private:
     void setupUI();
@@ -36,11 +50,18 @@ private:
     // 主页面组件
     QWidget *mainPageWidget;
     QLabel *titleLabel;
+    QPushButton *startButton;
+    QPushButton *PKButton;
+    QPushButton *recordButton;
     QPushButton *customPuzzleButton;
     QPushButton *exitButton;
 
     // 拼图自定义页面
     PuzzleCustomizationWidget *puzzleCustomizationWidget;
+    GameModeWidget *gameModeWidget;
+    FreeModeWidget *freeModeWidget;
+    PKModeWidget *pkModeWidget;
+    RecordWidget *recordWidget;
 };
 
 #endif // MAINWINDOW_H

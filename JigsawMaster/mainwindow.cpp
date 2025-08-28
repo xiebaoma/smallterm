@@ -1,15 +1,23 @@
 #include "mainwindow.h"
-#include "puzzlecustomizationwidget.h"
+
 #include <QApplication>
+#include <QFontDatabase>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , stackedWidget(nullptr)
     , mainPageWidget(nullptr)
     , titleLabel(nullptr)
+    , startButton(nullptr)
+    , PKButton(nullptr)
+    , recordButton(nullptr)
     , customPuzzleButton(nullptr)
     , exitButton(nullptr)
     , puzzleCustomizationWidget(nullptr)
+    , gameModeWidget(nullptr)
+    , freeModeWidget(nullptr)
+    , pkModeWidget(nullptr)
+    , recordWidget(nullptr)
 {
     setupUI();
     setupConnections();
@@ -34,10 +42,18 @@ void MainWindow::setupUI()
 
     // 创建拼图自定义页面
     puzzleCustomizationWidget = new PuzzleCustomizationWidget(this);
+    gameModeWidget = new GameModeWidget(this);
+    freeModeWidget = new FreeModeWidget(this);
+    pkModeWidget = new PKModeWidget(this);
+    recordWidget = new RecordWidget(this);
 
     // 添加页面到堆叠窗口
     stackedWidget->addWidget(mainPageWidget);
     stackedWidget->addWidget(puzzleCustomizationWidget);
+    stackedWidget->addWidget(gameModeWidget);
+    stackedWidget->addWidget(freeModeWidget);
+    stackedWidget->addWidget(pkModeWidget);
+    stackedWidget->addWidget(recordWidget);
 
     // 默认显示主页面
     stackedWidget->setCurrentWidget(mainPageWidget);
@@ -57,23 +73,76 @@ void MainWindow::setupMainPage()
                               "color: #2c3e50; "
                               "margin: 20px 0px; "
                               "}");
-
-    // 创建自定义拼图按钮
-    customPuzzleButton = new QPushButton("自定义拼图", mainPageWidget);
-    customPuzzleButton->setMinimumSize(200, 50);
-    customPuzzleButton->setStyleSheet("QPushButton { "
+    // 开始游戏
+    startButton = new QPushButton("开始游戏", mainPageWidget);
+    startButton->setMinimumSize(200, 50);
+    startButton->setStyleSheet("QPushButton { "
                                       "font-size: 18px; "
-                                      "background-color: #3498db; "
+                                      "background-color: #2ecc71; "
                                       "color: white; "
                                       "border: none; "
                                       "border-radius: 8px; "
                                       "padding: 10px 20px; "
                                       "} "
                                       "QPushButton:hover { "
-                                      "background-color: #2980b9; "
+                                      "background-color: #27ae60; "
                                       "} "
                                       "QPushButton:pressed { "
-                                      "background-color: #21618c; "
+                                      "background-color: #1e8449; "
+                                      "}");
+
+    //对战模式
+    PKButton = new QPushButton("对战模式", mainPageWidget);
+    PKButton->setMinimumSize(200, 50);
+    PKButton->setStyleSheet("QPushButton { "
+                            "font-size: 18px; "
+                            "background-color: #3498db; "
+                            "color: white; "
+                            "border: none; "
+                            "border-radius: 8px; "
+                            "padding: 10px 20px; "
+                            "} "
+                            "QPushButton:hover { "
+                            "background-color: #2980b9; "
+                            "} "
+                            "QPushButton:pressed { "
+                            "background-color: #21618c; "
+                            "}");
+
+    //记录
+    recordButton = new QPushButton("记录", mainPageWidget);
+    recordButton->setMinimumSize(200, 50);
+    recordButton->setStyleSheet("QPushButton { "
+                                "font-size: 18px; "
+                                "background-color: #f39c12; "
+                                "color: white; "
+                                "border: none; "
+                                "border-radius: 8px; "
+                                "padding: 10px 20px; "
+                                "} "
+                                "QPushButton:hover { "
+                                "background-color: #e67e22; "
+                                "} "
+                                "QPushButton:pressed { "
+                                "background-color: #d35400; "
+                                "}");
+
+    // 创建自定义拼图按钮
+    customPuzzleButton = new QPushButton("自定义拼图", mainPageWidget);
+    customPuzzleButton->setMinimumSize(200, 50);
+    customPuzzleButton->setStyleSheet("QPushButton { "
+                                      "font-size: 18px; "
+                                      "background-color: #9b59b6; "
+                                      "color: white; "
+                                      "border: none; "
+                                      "border-radius: 8px; "
+                                      "padding: 10px 20px; "
+                                      "} "
+                                      "QPushButton:hover { "
+                                      "background-color: #8e44ad; "
+                                      "} "
+                                      "QPushButton:pressed { "
+                                      "background-color: #71368a; "
                                       "}");
 
     // 创建退出按钮
@@ -93,7 +162,6 @@ void MainWindow::setupMainPage()
                               "QPushButton:pressed { "
                               "background-color: #a93226; "
                               "}");
-
     // 创建布局
     QVBoxLayout *mainLayout = new QVBoxLayout(mainPageWidget);
 
@@ -110,6 +178,12 @@ void MainWindow::setupMainPage()
 
     // 按钮垂直排列
     QVBoxLayout *buttonVerticalLayout = new QVBoxLayout();
+    buttonVerticalLayout->addWidget(startButton);
+    buttonVerticalLayout->addSpacing(20);
+    buttonVerticalLayout->addWidget(PKButton);
+    buttonVerticalLayout->addSpacing(20);
+    buttonVerticalLayout->addWidget(recordButton);
+    buttonVerticalLayout->addSpacing(20);
     buttonVerticalLayout->addWidget(customPuzzleButton);
     buttonVerticalLayout->addSpacing(20);
     buttonVerticalLayout->addWidget(exitButton);
@@ -129,12 +203,19 @@ void MainWindow::setupMainPage()
 void MainWindow::setupConnections()
 {
     // 连接按钮信号到槽函数
+
+    connect(startButton, &QPushButton::clicked, this, &MainWindow::onStartGameClicked);
+    connect(PKButton, &QPushButton::clicked, this, &MainWindow::onPKModeClicked);
+    connect(recordButton, &QPushButton::clicked, this, &MainWindow::onRecordClicked);
     connect(exitButton, &QPushButton::clicked, this, &MainWindow::onExitButtonClicked);
     connect(customPuzzleButton, &QPushButton::clicked, this, &MainWindow::onCustomPuzzleButtonClicked);
-
-    // 连接拼图自定义页面的返回信号
-    connect(puzzleCustomizationWidget, &PuzzleCustomizationWidget::backToMainRequested,
-            this, &MainWindow::onBackToMainPage);
+    connect(puzzleCustomizationWidget, &PuzzleCustomizationWidget::backToMainRequested, this, &MainWindow::onBackToMainPage);
+    connect(gameModeWidget, &GameModeWidget::backToMainRequested, this, &MainWindow::onBackToMainPage);
+    connect(gameModeWidget, &GameModeWidget::freeModeRequested, this, &MainWindow::onFreeModeRequested);
+    // Future: connect(gameModeWidget, &GameModeWidget::challengeModeRequested, this, &MainWindow::onChallengeModeRequested);
+    connect(freeModeWidget, &FreeModeWidget::backToMainRequested, this, &MainWindow::onBackToMainPage);
+    connect(pkModeWidget, &PKModeWidget::backToMainRequested, this, &MainWindow::onBackToMainPage);
+    connect(recordWidget, &RecordWidget::backToMainRequested, this, &MainWindow::onBackToMainPage);
 }
 
 void MainWindow::onExitButtonClicked()
@@ -149,6 +230,27 @@ void MainWindow::onExitButtonClicked()
     if (reply == QMessageBox::Yes) {
         QApplication::quit();
     }
+}
+
+void MainWindow::onStartGameClicked()
+{
+
+    stackedWidget->setCurrentWidget(gameModeWidget);
+}
+void MainWindow::onFreeModeRequested()
+{
+    stackedWidget->setCurrentWidget(freeModeWidget);
+}
+void MainWindow::onPKModeClicked()
+{
+
+    stackedWidget->setCurrentWidget(pkModeWidget);
+}
+
+void MainWindow::onRecordClicked()
+{
+
+    stackedWidget->setCurrentWidget(recordWidget);
 }
 
 void MainWindow::onCustomPuzzleButtonClicked()
