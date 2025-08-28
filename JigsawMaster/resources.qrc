@@ -8,5 +8,6 @@
     </qresource>
     <qresource prefix="/fonts">
         <file>fonts/GreatVibes-Regular.ttf</file>
+        <file>C:/Users/lin/Downloads/great-vibes/GreatVibes-Regular.ttf</file>
     </qresource>
 </RCC>

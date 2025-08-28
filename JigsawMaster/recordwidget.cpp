@@ -24,7 +24,7 @@ void RecordWidget::setupUI()
     // Set up title with decorative font
     QString fontFamily = "Monotype Corsiva";
     QFontDatabase database;
-    int fontId = QFontDatabase().addApplicationFont("://fonts/fonts/GreatVibes-Regular.ttf");
+    int fontId = QFontDatabase().addApplicationFont(":/fonts/GreatVibes-Regular.ttf");
     if (fontId != -1) {
         fontFamily = QFontDatabase().applicationFontFamilies(fontId).at(0);
     } else if (!database.families().contains("Monotype Corsiva")) {
