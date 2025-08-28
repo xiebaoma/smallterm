@@ -2,7 +2,7 @@
 #include <QMessageBox>
 #include <QApplication>
 #include <QStandardPaths>
-
+#include "jigsaw33.h"
 PuzzleCustomizationWidget::PuzzleCustomizationWidget(QWidget *parent)
     : QWidget(parent)
     , mainLayout(nullptr)
@@ -469,9 +469,16 @@ void PuzzleCustomizationWidget::onStartPuzzleClicked()
                                                                  QMessageBox::Ok | QMessageBox::Cancel,
                                                                  QMessageBox::Ok);
 
+    //拼图游戏跳转区域
     if (reply == QMessageBox::Ok) {
-        // 这里后续可以启动实际的拼图游戏
-        QMessageBox::information(this, "提示", "拼图游戏功能将在后续版本中实现！");
+        if(currentDifficulty == "3x3"){
+            Jigsaw33* jigsaw33 =new Jigsaw33(currentImagePath);
+            jigsaw33->setAttribute(Qt::WA_DeleteOnClose);
+            jigsaw33->show();
+        }
+        else{
+            QMessageBox::information(this, "提示", "拼图游戏功能将在后续版本中实现！");
+        }
     }
 }
 

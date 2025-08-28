@@ -171,19 +171,6 @@
      <string>upload</string>
     </property>
    </widget>
-   <widget class="QPushButton" name="processButton">
-    <property name="geometry">
-     <rect>
-      <x>600</x>
-      <y>480</y>
-      <width>93</width>
-      <height>28</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>process</string>
-    </property>
-   </widget>
    <widget class="QLabel" name="originalLabel">
     <property name="geometry">
      <rect>
