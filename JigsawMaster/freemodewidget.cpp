@@ -147,11 +147,11 @@ void FreeModeWidget::setupConnections()
 void FreeModeWidget::onImageSelected(int index)
 {
     QStringList imagePaths = {
-        "F:/CODE/QtProject/SmallTerm/JigsawMaster/images/thirdperson.jpg",
-        "F:/CODE/QtProject/SmallTerm/JigsawMaster/images/firstperson.jpg",
-        "F:/CODE/QtProject/SmallTerm/JigsawMaster/images/secondperson.jpg",
-        "F:/CODE/QtProject/SmallTerm/JigsawMaster/images/fourthperson.jpg",
-        "F:/CODE/QtProject/SmallTerm/JigsawMaster/images/fifthperson.jpg"
+        "://images/images/thirdperson.jpg",
+        "://images/images/firstperson.jpg",
+        "://images/images/secondperson.jpg",
+        "://images/images/fourthperson.jpg",
+        "://images/images/fifthperson.jpg"
     };
     currentImagePath = imagePaths[index];
     QPixmap pixmap(currentImagePath);
