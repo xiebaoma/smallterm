@@ -5,9 +5,10 @@
         <file>images/thirdperson.jpg</file>
         <file>images/fourthperson.jpg</file>
         <file>images/fifthperson.jpg</file>
+        <file>C:/Users/chenxinyu/Desktop/puzzle-main/001_PuzzleGames/res/img/2.jpg</file>
+        <file>C:/Users/chenxinyu/Desktop/puzzle-main/001_PuzzleGames/res/img/3.jpg</file>
     </qresource>
     <qresource prefix="/fonts">
         <file>fonts/GreatVibes-Regular.ttf</file>
-        <file>C:/Users/lin/Downloads/great-vibes/GreatVibes-Regular.ttf</file>
     </qresource>
 </RCC>

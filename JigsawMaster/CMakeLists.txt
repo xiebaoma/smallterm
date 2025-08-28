@@ -40,6 +40,8 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         recordwidget.cpp
         pkmodewidget.h
         pkmode.cpp
+        challengemode.h challengemode.cpp challengemode.ui
+
 
 
 
