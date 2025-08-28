@@ -29,6 +29,19 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
 
         jigsawpiecewidget.h jigsawpiecewidget.cpp
         jigsaw33.h jigsaw33.cpp jigsaw33.ui
+        freemodewidget.h
+        freemodewidget.cpp
+
+
+        resources.qrc
+        gamemodewidget.h
+        gamemodewidget.cpp
+        recordwidget.h
+        recordwidget.cpp
+        pkmodewidget.h
+        pkmode.cpp
+
+
 
 
     )
