@@ -1,7 +1,7 @@
 #include "gamemodewidget.h"
 #include <QFontDatabase>
 #include <QMessageBox>
-
+#include "challengemode.h"
 GameModeWidget::GameModeWidget(QWidget *parent)
     : QWidget(parent)
     , mainLayout(nullptr)
@@ -101,8 +101,11 @@ void GameModeWidget::onFreeModeClicked()
 
 void GameModeWidget::onChallengeModeClicked()
 {
-    QMessageBox::information(this, "提示", "闯关模式功能将在后续版本中实现！");
+    //QMessageBox::information(this, "提示", "闯关模式功能将在后续版本中实现！");
     // Future: emit challengeModeRequested();
+    ChallengeMode* challenge =new ChallengeMode();
+    challenge->setAttribute(Qt::WA_DeleteOnClose);
+    challenge->show();
 }
 
 void GameModeWidget::onBackClicked()
