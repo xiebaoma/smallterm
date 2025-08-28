@@ -524,4 +524,6 @@ void PuzzleCustomizationWidget::resetSettings()
 
     // 禁用开始按钮
     startPuzzleButton->setEnabled(false);
+
+
 }
