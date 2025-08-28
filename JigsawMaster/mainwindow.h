@@ -2,12 +2,15 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include <QPushButton>
+#include <QVBoxLayout>
+#include <QHBoxLayout>
+#include <QLabel>
+#include <QMessageBox>
+#include <QStackedWidget>
 
-QT_BEGIN_NAMESPACE
-namespace Ui {
-class MainWindow;
-}
-QT_END_NAMESPACE
+// 前向声明
+class PuzzleCustomizationWidget;
 
 class MainWindow : public QMainWindow
 {
@@ -17,7 +20,28 @@ public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
 
+private slots:
+    void onExitButtonClicked();
+    void onCustomPuzzleButtonClicked();
+    void onBackToMainPage();
+
 private:
-    Ui::MainWindow *ui;
+    void setupUI();
+    void setupMainPage();
+    void setupConnections();
+
+    // 主要组件
+    QStackedWidget *stackedWidget;
+
+    // 主页面组件
+    QWidget *mainPageWidget;
+    QLabel *titleLabel;
+    QPushButton *customPuzzleButton;
+    QPushButton *exitButton;
+
+    // 拼图自定义页面
+    PuzzleCustomizationWidget *puzzleCustomizationWidget;
 };
+
 #endif // MAINWINDOW_H
+

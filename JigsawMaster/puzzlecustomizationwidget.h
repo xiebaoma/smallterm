@@ -1,0 +1,84 @@
+#ifndef PUZZLECUSTOMIZATIONWIDGET_H
+#define PUZZLECUSTOMIZATIONWIDGET_H
+
+#include <QWidget>
+#include <QVBoxLayout>
+#include <QHBoxLayout>
+#include <QGridLayout>
+#include <QLabel>
+#include <QPushButton>
+#include <QComboBox>
+#include <QButtonGroup>
+#include <QRadioButton>
+#include <QGroupBox>
+#include <QFileDialog>
+#include <QPixmap>
+#include <QScrollArea>
+
+class PuzzleCustomizationWidget : public QWidget
+{
+    Q_OBJECT
+
+public:
+    explicit PuzzleCustomizationWidget(QWidget *parent = nullptr);
+    ~PuzzleCustomizationWidget();
+
+signals:
+    void backToMainRequested();
+
+private slots:
+    void onImportImageClicked();
+    void onDifficultyChanged();
+    void onShapeChanged();
+    void onStartPuzzleClicked();
+    void onBackClicked();
+
+private:
+    void setupUI();
+    void setupImageSection();
+    void setupDifficultySection();
+    void setupShapeSection();
+    void setupControlButtons();
+    void setupConnections();
+    void updateImageDisplay(const QString &imagePath);
+    void resetSettings();
+
+    // 主布局组件
+    QVBoxLayout *mainLayout;
+    QScrollArea *scrollArea;
+    QWidget *contentWidget;
+
+    // 图片导入区域
+    QGroupBox *imageGroupBox;
+    QLabel *imageLabel;
+    QPushButton *importButton;
+    QLabel *imagePathLabel;
+    QString currentImagePath;
+
+    // 难度选择区域
+    QGroupBox *difficultyGroupBox;
+    QButtonGroup *difficultyButtonGroup;
+    QRadioButton *difficulty3x3;
+    QRadioButton *difficulty4x4;
+    QRadioButton *difficulty5x5;
+    QRadioButton *difficulty6x6;
+    QLabel *difficultyInfoLabel;
+
+    // 形状选择区域
+    QGroupBox *shapeGroupBox;
+    QComboBox *shapeComboBox;
+    QLabel *shapePreviewLabel;
+    QLabel *shapeDescriptionLabel;
+
+    // 控制按钮
+    QHBoxLayout *buttonLayout;
+    QPushButton *startPuzzleButton;
+    QPushButton *backButton;
+
+    // 当前设置
+    QString currentDifficulty;
+    QString currentShape;
+};
+
+#endif // PUZZLECUSTOMIZATIONWIDGET_H
+
