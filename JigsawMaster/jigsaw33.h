@@ -2,7 +2,13 @@
 #define JIGSAW33_H
 #include "jigsawpiecewidget.h"
 #include <QMainWindow>
-
+#include <QFileDialog>
+#include <QMessageBox>
+#include <QDir>
+#include <QLabel>
+#include <QGridLayout>
+#include <QDebug>
+#include <QRegularExpression>
 namespace Ui {
 class Jigsaw33;
 }
@@ -12,14 +18,14 @@ class Jigsaw33 : public QMainWindow
     Q_OBJECT
 
 public:
-    explicit Jigsaw33(QWidget *parent = nullptr);
+    explicit Jigsaw33(QString photoAddress,QWidget *parent = nullptr);
     ~Jigsaw33();
 
 private slots:
     void on_uploadButton_clicked();
-    void on_processButton_clicked();
 
 private:
+    QString photoAddress;
     Ui::Jigsaw33 *ui;
     QImage originalImage;
     QImage processedImage;

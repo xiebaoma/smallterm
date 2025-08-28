@@ -1,17 +1,10 @@
 #include "jigsaw33.h"
 #include "ui_jigsaw33.h"
-#include <QFileDialog>
-#include <QMessageBox>
-#include <QDir>
-#include <QLabel>
-#include <QGridLayout>
-#include <QDebug>
-#include <QRegularExpression>
-
-Jigsaw33::Jigsaw33(QWidget *parent)
+Jigsaw33::Jigsaw33(QString Address,QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::Jigsaw33)
 {
+    photoAddress=Address;
     ui->setupUi(this);
     pieces.resize(9, nullptr);
     targetLabels.resize(9, nullptr);
@@ -26,13 +19,7 @@ Jigsaw33::Jigsaw33(QWidget *parent)
         pieces[i]->setFrameStyle(QFrame::Box);
         pieces[i]->hide();
     }
-    // 连接拼图块和目标Label
     connectPiecesToTargets();
-
-    // connect(ui->uploadButton, &QPushButton::clicked, this, &MainWindow::on_uploadButton_clicked);
-    // connect(ui->processButton, &QPushButton::clicked, this, &MainWindow::on_processButton_clicked);
-    // 初始状态下处理按钮禁用
-    ui->processButton->setEnabled(false);
 }
 
 Jigsaw33::~Jigsaw33()
@@ -52,8 +39,6 @@ void Jigsaw33::setupTargetLabels()
     targetLabels[6] = ui->Location7;
     targetLabels[7] = ui->Location8;
     targetLabels[8] = ui->Location9;
-
-    // 设置目标Label的样式
     foreach (QLabel* label, targetLabels) {
         if (label) {
             label->setFrameStyle(QFrame::Box);
@@ -74,18 +59,20 @@ void Jigsaw33::connectPiecesToTargets()
 }
 void Jigsaw33::on_uploadButton_clicked()
 {
-    QString fileName = QFileDialog::getOpenFileName(this,
-                                                    tr("打开图片"), "", tr("图片文件 (*.png *.jpg *.jpeg *.bmp)"));
-
+    QString fileName = photoAddress;
     if (!fileName.isEmpty()) {
         if (loadImage(fileName)) {
-            ui->processButton->setEnabled(true);
             // 显示原始图片
             ui->originalLabel->setPixmap(QPixmap::fromImage(originalImage.scaled(
                 ui->originalLabel->width(), ui->originalLabel->height(),
                 Qt::KeepAspectRatio, Qt::SmoothTransformation)));
         }
     }
+    //分割图片的过程
+    processImage();
+    splitImage();
+    savePieces();
+    displayPieces();
 }
 
 bool Jigsaw33::loadImage(const QString &fileName)
@@ -97,21 +84,11 @@ bool Jigsaw33::loadImage(const QString &fileName)
         return false;
     }
 }
-void Jigsaw33::on_processButton_clicked()
-{
-    processImage();
-    splitImage();
-    savePieces();
-    displayPieces();
-}
 
 void Jigsaw33::processImage()
 {
     // 调整图片大小为300x300
     processedImage = originalImage.scaled(300, 300, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
-
-    // 显示处理后的图片
-    //ui->processedLabel->setPixmap(QPixmap::fromImage(processedImage));
 }
 
 void Jigsaw33::splitImage()
@@ -138,7 +115,7 @@ void Jigsaw33::splitImage()
 void Jigsaw33::savePieces()
 {
     // 创建缓存目录
-    QDir cacheDir("./cache");
+    QDir cacheDir("./cache33");
     if (!cacheDir.exists()) {
         cacheDir.mkpath(".");
     }
@@ -155,9 +132,6 @@ void Jigsaw33::savePieces()
         QString fileName = cacheDir.filePath(QString::number(i + 1) + ".png");
         imagePieces[i].save(fileName, "PNG");
     }
-
-    QMessageBox::information(this, tr("完成"),
-                             tr("图片已分割并保存到: %1").arg(cacheDir.path()));
 }
 
 void Jigsaw33::displayPieces()
@@ -166,7 +140,7 @@ void Jigsaw33::displayPieces()
     foreach(JigsawPieceWidget* piece, pieces){
         if (!piece) continue;
         piece->show();
-        QString str = QString("cache/%1.png").arg(i);
+        QString str = QString("cache33/%1.png").arg(i);
         QPixmap pixmap(str);
         if (!pixmap.isNull()) {
             piece->setPixmap(pixmap.scaled(piece->size(), Qt::KeepAspectRatio));
