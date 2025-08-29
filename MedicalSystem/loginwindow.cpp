@@ -7,6 +7,10 @@
 #include <QVBoxLayout>
 #include <QFile>
 #include <QTextStream>
+#include <QHostAddress>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QDebug>
 
 LoginWindow::LoginWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -88,21 +92,19 @@ LoginWindow::LoginWindow(QWidget *parent)
     connect(registerButton, &QPushButton::clicked, this, &LoginWindow::onRegisterClicked);
     connect(resetPasswordButton, &QPushButton::clicked, this, &LoginWindow::onResetPasswordClicked);
     connect(roleCombo, &QComboBox::currentTextChanged, this, &LoginWindow::onRoleChanged);
+
+    tcpSocket = new QTcpSocket(this);
+    connect(tcpSocket, &QTcpSocket::connected, this, &LoginWindow::onSocketConnected);
+    connect(tcpSocket, &QTcpSocket::disconnected, this, &LoginWindow::onSocketDisconnected);
+    connect(tcpSocket, &QTcpSocket::errorOccurred, this, &LoginWindow::onSocketError);
+    connect(tcpSocket, &QTcpSocket::readyRead, this, &LoginWindow::onSocketReadyRead);
 }
 
 LoginWindow::~LoginWindow()
 {
 }
 
-QMap<QString, QString> LoginWindow::getLineEditData() const
-{
-    QMap<QString, QString> data;
-    QString role = roleCombo->currentText();
-    QString accountLabelText = (role == "患者") ? "手机号" : "工号";
-    data[accountLabelText] = accountEdit->text();
-    data["密码"] = passwordEdit->text();
-    return data;
-}
+
 
 void LoginWindow::onRoleChanged(const QString &role)
 {
@@ -126,45 +128,52 @@ void LoginWindow::onLoginClicked()
         QMessageBox::warning(this, "输入错误", "账号或密码不能为空！");
         return;
     }
-
-
-    // 保存参数到txt文件
-    QMap<QString, QString> parameters = getLineEditData();
-    QString filename = (role == "患者") ? "patient_parameters.txt" : "doctor_parameters.txt";
-    QString dirPath = "E:/QtProject/HospitalDatabase/";
-    QString fullPath = dirPath + filename;
-
-    // Ensure directory exists
-    QDir dir(dirPath);
-    if (!dir.exists()) {
-        if (!dir.mkpath(".")) {
-            QMessageBox::warning(this, "保存失败", "无法创建目录: " + dirPath);
-            return;
+    /*
+    *const QString serverIP = "192.168.1.100";
+    const quint16 serverPort = 8888;
+    // 如果 socket 已经连接，先断开
+    if (tcpSocket->state() == QAbstractSocket::ConnectedState) {
+        tcpSocket->disconnectFromHost();
+        if (tcpSocket->state() != QAbstractSocket::UnconnectedState) {
+            tcpSocket->waitForDisconnected(1000); // 等待断开连接
         }
     }
-
-    QFile file(fullPath);
-    if (file.open(QIODevice::Append | QIODevice::Text)) {
-        QTextStream out(&file);
-        out << "---- 新记录 ----\n"; // Separator for readability
-        for (auto it = parameters.constBegin(); it != parameters.constEnd(); ++it) {
-            out << it.key() << ": " << it.value() << "\n";
-        }
-        file.close();
-        QMessageBox::information(this, "保存成功", "参数已保存到 " + fullPath);
-    } else {
-        QMessageBox::warning(this, "保存失败", "无法写入文件 " + fullPath + ": " + file.errorString());
+    // 连接到服务器
+    tcpSocket->connectToHost(serverIP, serverPort);
+    // 等待连接建立，超时5秒
+    if (!tcpSocket->waitForConnected(5000)) {
+        QMessageBox::warning(this, "网络错误", "无法连接到服务器：" + tcpSocket->errorString());
+        return;
     }
 
-    // TODO: 数据库验证逻辑
+    // 将用户输入数据组织成 QMap
+    QMap<QString, QString> parameters;
+    parameters["role"] = role;
+    parameters["account"] = account;
+    parameters["password"] = password;
+    QMap<QString, QVariant> variantMap;
+    for (auto it = parameters.constBegin(); it != parameters.constEnd(); ++it) {
+        variantMap.insert(it.key(), QVariant(it.value()));
+    }
+
+    // 将 QMap 转换为 JSON 格式的 QByteArray
+    QJsonObject jsonObject = QJsonObject::fromVariantMap(variantMap);
+    QJsonDocument jsonDocument(jsonObject);
+    QByteArray dataToSend = jsonDocument.toJson(QJsonDocument::Compact);
+
+    // 发送数据
+    tcpSocket->write(dataToSend);
+    tcpSocket->flush(); // 确保数据立即发送
+
+    QMessageBox::information(this, "数据已发送", "登录信息已发送到服务器。请等待验证结果。");
+    */
+
     // TODO: 患者：验证手机号和密码
     // TODO: 医生：验证工号和密码
-
-    // 登录成功信息
-    QMessageBox::information(this, "登录成功", "欢迎！进入主页面（角色：" + role + "）。");
+    // 登录信息
 
     //TODO：验证失败
-    // TODO: 跳转到患者/医生界面
+    //跳转到患者/医生界面
     if(role == "医生"){
         LoginWindow::jumpToDoctorWindow();
     }
@@ -172,9 +181,6 @@ void LoginWindow::onLoginClicked()
     if(role == "患者"){
         LoginWindow::jumpToPatientWindow();
     }
-
-
-
 
 
 }
@@ -206,4 +212,52 @@ void LoginWindow::jumpToPatientWindow()
     MainWindow_patient *mainwindow_patient = new MainWindow_patient(this);
     mainwindow_patient->show();
     this->hide();
+}
+void LoginWindow::onSocketConnected()
+{
+    qDebug() << "Successfully connected to the server.";
+    // 可以在这里做一些界面提示，比如状态栏信息
+}
+
+void LoginWindow::onSocketDisconnected()
+{
+    qDebug() << "Disconnected from the server.";
+}
+
+void LoginWindow::onSocketError(QAbstractSocket::SocketError socketError)
+{
+    Q_UNUSED(socketError);
+    QMessageBox::critical(this, "网络错误", "发生套接字错误：" + tcpSocket->errorString());
+    qDebug() << "Socket error:" << tcpSocket->errorString();
+}
+
+void LoginWindow::onSocketReadyRead()
+{
+    // 从服务器接收数据
+    QByteArray responseData = tcpSocket->readAll();
+    qDebug() << "Server response:" << responseData;
+
+    // 解析服务器返回的 JSON 数据
+    QJsonDocument jsonResponse = QJsonDocument::fromJson(responseData);
+    if (jsonResponse.isNull() || !jsonResponse.isObject()) {
+        QMessageBox::critical(this, "服务器响应错误", "服务器返回了无效数据。");
+        return;
+    }
+
+    QJsonObject responseObject = jsonResponse.object();
+    bool success = responseObject.value("success").toBool();
+    QString message = responseObject.value("message").toString();
+
+    // 根据服务器返回的 success 字段判断登录是否成功
+    if (success) {
+        QMessageBox::information(this, "登录成功", "欢迎！进入主页面（角色：" + roleCombo->currentText() + "）");
+        if(roleCombo->currentText() == "医生"){
+            jumpToDoctorWindow();
+        } else {
+            jumpToPatientWindow();
+        }
+        this->hide();
+    } else {
+        QMessageBox::warning(this, "登录失败", message);
+    }
 }
