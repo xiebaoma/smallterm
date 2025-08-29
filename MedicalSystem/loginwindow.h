@@ -9,6 +9,7 @@
 #include <QComboBox>
 #include <QStackedWidget>
 #include <QFileDialog>
+#include <QtNetwork/QTcpSocket>
 
 class LoginWindow : public QMainWindow
 {
@@ -17,7 +18,7 @@ class LoginWindow : public QMainWindow
 public:
     LoginWindow(QWidget *parent = nullptr);
     ~LoginWindow();
-    QMap<QString, QString> getLineEditData() const;
+
 private slots:
     void onLoginClicked();
     void onRegisterClicked();
@@ -25,6 +26,10 @@ private slots:
     void onRoleChanged(const QString &role);    // 角色切换槽函数
     void jumpToDoctorWindow(); //跳转到医生界面
     void jumpToPatientWindow(); //跳转到患者界面
+    void onSocketConnected();
+    void onSocketDisconnected();
+    void onSocketError(QAbstractSocket::SocketError socketError);
+    void onSocketReadyRead();
 
 private:
     QComboBox *roleCombo; // 角色选择
@@ -34,6 +39,7 @@ private:
     QPushButton *registerButton;
     QPushButton *resetPasswordButton;
     QLabel *accountLabel; // 动态更新标签（手机号/工号）
+    QTcpSocket* tcpSocket;
 };
 
 

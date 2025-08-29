@@ -15,7 +15,7 @@ DoctorMainWindow::DoctorMainWindow(QWidget *parent)
     vLayout->setSpacing(10);
 
     imageLabel = new QLabel(this);
-    QPixmap doctorImage("C:/Users/lin/Pictures/youngdoctor.jpg");
+    QPixmap doctorImage("");
     imageLabel->setPixmap(doctorImage.scaled(200, 300,
         Qt::KeepAspectRatio, Qt::SmoothTransformation));
     imageLabel->setAlignment(Qt::AlignCenter);

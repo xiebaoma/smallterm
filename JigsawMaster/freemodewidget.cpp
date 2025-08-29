@@ -18,7 +18,7 @@ FreeModeWidget::FreeModeWidget(QWidget *parent)
     , buttonLayout(nullptr)
     , startPuzzleButton(nullptr)
     , backButton(nullptr)
-    , currentImagePath("://images/images/firstperson.jpg")
+    , currentImagePath("://images/images/boat.jpg")
     , currentDifficulty("3x3")
 {
     setupUI();
