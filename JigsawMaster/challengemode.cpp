@@ -8,17 +8,17 @@ ChallengeMode::ChallengeMode(QWidget *parent)
     //选关页面
     ui->setupUi(this);
     connect(ui->Choose01,&QPushButton::clicked,[=](){
-        Jigsaw33* jigsaw33 =new Jigsaw33(":/images/images/fourthperson.jpg");
+        Jigsaw33* jigsaw33 =new Jigsaw33("://images/images/star.jpg");
         jigsaw33->setAttribute(Qt::WA_DeleteOnClose);
         jigsaw33->show();
     });
     connect(ui->Choose02,&QPushButton::clicked,[=](){
-        Jigsaw33* jigsaw33 =new Jigsaw33(":/images/C:/Users/chenxinyu/Desktop/puzzle-main/001_PuzzleGames/res/img/2.jpg");
+        Jigsaw33* jigsaw33 =new Jigsaw33("://images/images/wallpiece.jpg");
         jigsaw33->setAttribute(Qt::WA_DeleteOnClose);
         jigsaw33->show();
     });
     connect(ui->Choose03,&QPushButton::clicked,[=](){
-        Jigsaw33* jigsaw33 =new Jigsaw33(":/images/C:/Users/chenxinyu/Desktop/puzzle-main/001_PuzzleGames/res/img/3.jpg");
+        Jigsaw33* jigsaw33 =new Jigsaw33("://images/images/youth.jpg");
         jigsaw33->setAttribute(Qt::WA_DeleteOnClose);
         jigsaw33->show();
     });

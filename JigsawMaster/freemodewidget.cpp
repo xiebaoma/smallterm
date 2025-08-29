@@ -18,7 +18,7 @@ FreeModeWidget::FreeModeWidget(QWidget *parent)
     , buttonLayout(nullptr)
     , startPuzzleButton(nullptr)
     , backButton(nullptr)
-    , currentImagePath(":/images/image1.jpg")
+    , currentImagePath("://images/images/firstperson.jpg")
     , currentDifficulty("3x3")
 {
     setupUI();
@@ -57,11 +57,13 @@ void FreeModeWidget::setupImageSection()
     QVBoxLayout *imageLayout = new QVBoxLayout(imageGroupBox);
 
     imageComboBox = new QComboBox(imageGroupBox);
-    imageComboBox->addItem("第一人");
-    imageComboBox->addItem("第二人");
-    imageComboBox->addItem("第三人");
-    imageComboBox->addItem("第四人");
-    imageComboBox->addItem("第五人");
+    imageComboBox->addItem("船");
+    imageComboBox->addItem("缆车");
+    imageComboBox->addItem("海岸");
+    imageComboBox->addItem("鹅卵石沙滩");
+    imageComboBox->addItem("鹰");
+    imageComboBox->addItem("火烈鸟");
+    imageComboBox->addItem("男人");
     imageComboBox->setStyleSheet("QComboBox { font-size: 14px; padding: 5px; }");
 
     imagePreviewLabel = new QLabel(imageGroupBox);
@@ -147,11 +149,13 @@ void FreeModeWidget::setupConnections()
 void FreeModeWidget::onImageSelected(int index)
 {
     QStringList imagePaths = {
-        "F:/CODE/QtProject/SmallTerm/JigsawMaster/images/thirdperson.jpg",
-        "F:/CODE/QtProject/SmallTerm/JigsawMaster/images/firstperson.jpg",
-        "F:/CODE/QtProject/SmallTerm/JigsawMaster/images/secondperson.jpg",
-        "F:/CODE/QtProject/SmallTerm/JigsawMaster/images/fourthperson.jpg",
-        "F:/CODE/QtProject/SmallTerm/JigsawMaster/images/fifthperson.jpg"
+        "://images/images/boat.jpg",
+        "://images/images/cable.jpg",
+        "://images/images/coastal.jpg",
+        "://images/images/cobblestone.jpg",
+        "://images/images/eagle.jpg",
+        "://images/images/flamingo.jpg"
+        "://images/images/man.jpg"
     };
     currentImagePath = imagePaths[index];
     QPixmap pixmap(currentImagePath);

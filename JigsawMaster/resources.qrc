@@ -1,12 +1,15 @@
 <RCC>
     <qresource prefix="/images">
-        <file>images/firstperson.jpg</file>
-        <file>images/secondperson.jpg</file>
-        <file>images/thirdperson.jpg</file>
-        <file>images/fourthperson.jpg</file>
-        <file>images/fifthperson.jpg</file>
-        <file>C:/Users/chenxinyu/Desktop/puzzle-main/001_PuzzleGames/res/img/2.jpg</file>
-        <file>C:/Users/chenxinyu/Desktop/puzzle-main/001_PuzzleGames/res/img/3.jpg</file>
+        <file>images/boat.jpg</file>
+        <file>images/cable.jpg</file>
+        <file>images/coastal.jpg</file>
+        <file>images/cobblestone.jpg</file>
+        <file>images/eagle.jpg</file>
+        <file>images/flamingo.jpg</file>
+        <file>images/man.jpg</file>
+        <file>images/star.jpg</file>
+        <file>images/wallpiece.jpg</file>
+        <file>images/youth.jpg</file>
     </qresource>
     <qresource prefix="/fonts">
         <file>fonts/GreatVibes-Regular.ttf</file>
