@@ -32,6 +32,7 @@ private slots:
     void onSocketReadyRead();
 
 private:
+    QLabel *titleLabel;
     QComboBox *roleCombo; // 角色选择
     QLineEdit *accountEdit; // 账号（患者：手机号，医生：工号）
     QLineEdit *passwordEdit;

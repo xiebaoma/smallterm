@@ -216,16 +216,7 @@ void RegisterWindow::onSubmitClicked()
 {
     QString role = roleCombo->currentText();
     QMap<QString, QString> parameters;
-    QString dirPath = "F:/CODE/QtProject/HospitalDatabase/";
 
-    // Ensure directory exists
-    QDir dir(dirPath);
-    if (!dir.exists()) {
-        if (!dir.mkpath(".")) {
-            QMessageBox::warning(this, "保存失败", "无法创建目录: " + dirPath);
-            return;
-        }
-    }
     if (role == "患者") {
         QString name = patientNameEdit->text();
         QString username = patientUsernameEdit->text();
@@ -279,21 +270,6 @@ void RegisterWindow::onSubmitClicked()
         parameters["手机号"] = phone;
         parameters["邮箱"] = email;
 
-        // 保存到文件
-        QString filename = "patient_parameters.txt";
-        QFile file(dirPath + filename);
-        if (file.open(QIODevice::Append | QIODevice::Text)) {
-            QTextStream out(&file);
-            out << "---- 新记录 ----\n";
-            for (auto it = parameters.constBegin(); it != parameters.constEnd(); ++it) {
-                out << it.key() << ": " << it.value() << "\n";
-            }
-            file.close();
-            QMessageBox::information(this, "保存成功", "参数已保存到 " + dirPath + filename);
-        } else {
-            QMessageBox::warning(this, "保存失败", "无法写入文件 " + dirPath + filename + ": " + file.errorString());
-            return;
-        }
 
 
 
@@ -335,21 +311,7 @@ void RegisterWindow::onSubmitClicked()
             parameters["照片"] = photoPath;
         }
 
-        // 保存到文件
-        QString filename = "doctor_parameters.txt";
-        QFile file(dirPath + filename);
-        if (file.open(QIODevice::Append | QIODevice::Text)) {
-            QTextStream out(&file);
-            out << "---- 新记录 ----\n";
-            for (auto it = parameters.constBegin(); it != parameters.constEnd(); ++it) {
-                out << it.key() << ": " << it.value() << "\n";
-            }
-            file.close();
-            QMessageBox::information(this, "保存成功", "参数已保存到 " + dirPath + filename);
-        } else {
-            QMessageBox::warning(this, "保存失败", "无法写入文件 " + dirPath + filename + ": " + file.errorString());
-            return;
-        }
+
 
         // TODO: 保存医生注册信息到数据库
         // - 字段：name, username, password, employee_id, department, photo_path

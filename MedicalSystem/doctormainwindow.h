@@ -12,18 +12,13 @@
 #include <QLineEdit>
 #include <QTextEdit>
 #include <QMessageBox>
+#include <QGraphicsEffect>
 
 class AdmissionStatusWindow;
 class RegistrationInfoWindow;
 class PatientInfoWindow;
 class PunchLeaveWindow;
 class ReceptionWindow;
-
-
-
-
-
-
 
 class DoctorMainWindow : public QMainWindow
 {
@@ -41,14 +36,16 @@ private slots:
     void onReceptionClicked();
 
 private:
-    QLabel *imageLabel;
+
+    QLabel *titleLabel;
+    QWidget *banner;
+    QLabel *buttonTitleLabel;
     QPushButton *admissionStatusButton;
     QPushButton *registerInformationButton;
     QPushButton *patientInformationButton;
     QPushButton *punchAndAskForLeaveButton;
     QPushButton *receptionButton;
 };
-
 
 
 
