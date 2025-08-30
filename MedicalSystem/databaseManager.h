@@ -11,12 +11,15 @@
 #include<QSqlRecord>
 #include<QMap>
 #include<QFile>
+#include<QJsonObject>
+#include<QJsonDocument>
 class databaseManager{
     QSqlDatabase m_database;
 public:
     bool openDatabase(const QString dbname);
     bool insertData(const QString tableName, const QMap<QString, QVariant> &data);
     QString QueryFromtable(QString tablename,QString id,QString key);
-    QMap<QString,QVariant> makeQmap (const QString &filename);
+    QMap<QString,QVariant> makeQmapbytxt (const QString &filename);
+    QMap<QString,QVariant>makeQmapbyJson(const QString &filename);
 #endif // DATABASEMANAGER_H
 };

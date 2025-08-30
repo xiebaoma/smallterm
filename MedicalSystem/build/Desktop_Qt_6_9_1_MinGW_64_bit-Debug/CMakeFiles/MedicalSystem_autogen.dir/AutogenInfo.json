@@ -658,6 +658,12 @@
 			"MU",
 			"EWIEGA46WW/moc_mainwindow_patient.cpp",
 			null
+		],
+		[
+			"H:/grade3/project/SmallTerm/MedicalSystem/sendAndReceive.h",
+			"MU",
+			"EWIEGA46WW/moc_sendAndReceive.cpp",
+			null
 		]
 	],
 	"HEADER_EXTENSIONS" : [ "h", "hh", "h++", "hm", "hpp", "hxx", "in", "txx" ],
@@ -788,6 +794,11 @@
 		],
 		[
 			"H:/grade3/project/SmallTerm/MedicalSystem/resetpasswordwindow.cpp",
+			"MU",
+			null
+		],
+		[
+			"H:/grade3/project/SmallTerm/MedicalSystem/sendAndReceive.cpp",
 			"MU",
 			null
 		]

@@ -44,6 +44,9 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         mainwindow_patient.ui
         databaseManager.h
         databaseManager.cpp
+        sendAndReceive.h
+        sendAndReceive.cpp
+
 
 
 

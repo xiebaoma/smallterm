@@ -125,3 +125,63 @@ QMap<QString,QVariant> databaseManager::makeQmap(const QString &filepath){
     return resultmap;
 }
 
+QMap<QString,QVariant> databaseManager::makeQmapbyJson(const QString &filename){
+    QMap<QString, QVariant> resultMap;
+
+    // 打开文件
+    QFile file(filePath);
+    if (!file.open(QIODevice::ReadOnly)) {
+        qWarning() << "无法打开文件:" << filePath;
+        return resultMap;
+    }
+
+    // 读取文件内容
+    QByteArray jsonData = file.readAll();
+    file.close();
+
+    // 解析JSON
+    QJsonParseError parseError;
+    QJsonDocument jsonDoc = QJsonDocument::fromJson(jsonData, &parseError);
+
+    if (parseError.error != QJsonParseError::NoError) {
+        qWarning() << "JSON解析错误:" << parseError.errorString();
+        return resultMap;
+    }
+
+    // 检查JSON是否为对象
+    if (!jsonDoc.isObject()) {
+        qWarning() << "JSON文件不包含对象";
+        return resultMap;
+    }
+
+    // 获取JSON对象
+    QJsonObject jsonObject = jsonDoc.object();
+
+    // 遍历JSON对象的所有键
+    QStringList keys = jsonObject.keys();
+    for (const QString &key : keys) {
+        QJsonValue value = jsonObject.value(key);
+
+        // 只处理简单值类型
+        if (value.isString()) {
+            resultMap[key] = value.toString();
+        } else if (value.isDouble()) {
+            // 检查是否为整数
+            double dValue = value.toDouble();
+            if (dValue == static_cast<int>(dValue)) {
+                resultMap[key] = static_cast<int>(dValue);
+            } else {
+                resultMap[key] = dValue;
+            }
+        } else if (value.isBool()) {
+            resultMap[key] = value.toBool();
+        } else if (value.isNull()) {
+            resultMap[key] = NULL; // 空值
+        } else {
+            qWarning() << "跳过复杂类型键:" << key;
+        }
+    }
+
+    return resultMap;
+}
+}

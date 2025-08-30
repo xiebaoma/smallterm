@@ -153,6 +153,14 @@ build CMakeFiles/MedicalSystem.dir/databaseManager.cpp.obj: CXX_COMPILER__Medica
   OBJECT_DIR = CMakeFiles\MedicalSystem.dir
   OBJECT_FILE_DIR = CMakeFiles\MedicalSystem.dir
 
+build CMakeFiles/MedicalSystem.dir/sendAndReceive.cpp.obj: CXX_COMPILER__MedicalSystem_unscanned_Debug H$:/grade3/project/SmallTerm/MedicalSystem/sendAndReceive.cpp || cmake_object_order_depends_target_MedicalSystem
+  DEFINES = -DMINGW_HAS_SECURE_API=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NEEDS_QMAIN -DQT_NETWORK_LIB -DQT_SQL_LIB -DQT_WIDGETS_LIB -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64
+  DEP_FILE = CMakeFiles\MedicalSystem.dir\sendAndReceive.cpp.obj.d
+  FLAGS = -DQT_QML_DEBUG -g -std=gnu++17 -fdiagnostics-color=always
+  INCLUDES = -IH:/grade3/project/SmallTerm/MedicalSystem/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/MedicalSystem_autogen/include -isystem H:/qt/6.9.1/mingw_64/include/QtCore -isystem H:/qt/6.9.1/mingw_64/include -isystem H:/qt/6.9.1/mingw_64/mkspecs/win32-g++ -isystem H:/qt/6.9.1/mingw_64/include/QtWidgets -isystem H:/qt/6.9.1/mingw_64/include/QtGui -isystem H:/qt/6.9.1/mingw_64/include/QtNetwork -isystem H:/qt/6.9.1/mingw_64/include/QtSql
+  OBJECT_DIR = CMakeFiles\MedicalSystem.dir
+  OBJECT_FILE_DIR = CMakeFiles\MedicalSystem.dir
+
 
 # =============================================================================
 # Link build statements for EXECUTABLE target MedicalSystem
@@ -161,7 +169,7 @@ build CMakeFiles/MedicalSystem.dir/databaseManager.cpp.obj: CXX_COMPILER__Medica
 #############################################
 # Link the executable MedicalSystem.exe
 
-build MedicalSystem.exe: CXX_EXECUTABLE_LINKER__MedicalSystem_Debug CMakeFiles/MedicalSystem.dir/MedicalSystem_autogen/mocs_compilation.cpp.obj CMakeFiles/MedicalSystem.dir/loginwindow.cpp.obj CMakeFiles/MedicalSystem.dir/main.cpp.obj CMakeFiles/MedicalSystem.dir/registerwindow.cpp.obj CMakeFiles/MedicalSystem.dir/resetpasswordwindow.cpp.obj CMakeFiles/MedicalSystem.dir/admissionstatuswindow.cpp.obj CMakeFiles/MedicalSystem.dir/doctormainwindow.cpp.obj CMakeFiles/MedicalSystem.dir/patientinfowindow.cpp.obj CMakeFiles/MedicalSystem.dir/punchleavewindow.cpp.obj CMakeFiles/MedicalSystem.dir/receptionwindow.cpp.obj CMakeFiles/MedicalSystem.dir/registrationinfowindow.cpp.obj CMakeFiles/MedicalSystem.dir/mainwindow_patient.cpp.obj CMakeFiles/MedicalSystem.dir/databaseManager.cpp.obj | H$:/qt/6.9.1/mingw_64/lib/libQt6Widgets.a H$:/qt/6.9.1/mingw_64/lib/libQt6Network.a H$:/qt/6.9.1/mingw_64/lib/libQt6Sql.a H$:/qt/6.9.1/mingw_64/lib/libQt6Gui.a H$:/qt/6.9.1/mingw_64/lib/libQt6Core.a H$:/qt/6.9.1/mingw_64/lib/libQt6EntryPoint.a || MedicalSystem_autogen MedicalSystem_autogen_timestamp_deps
+build MedicalSystem.exe: CXX_EXECUTABLE_LINKER__MedicalSystem_Debug CMakeFiles/MedicalSystem.dir/MedicalSystem_autogen/mocs_compilation.cpp.obj CMakeFiles/MedicalSystem.dir/loginwindow.cpp.obj CMakeFiles/MedicalSystem.dir/main.cpp.obj CMakeFiles/MedicalSystem.dir/registerwindow.cpp.obj CMakeFiles/MedicalSystem.dir/resetpasswordwindow.cpp.obj CMakeFiles/MedicalSystem.dir/admissionstatuswindow.cpp.obj CMakeFiles/MedicalSystem.dir/doctormainwindow.cpp.obj CMakeFiles/MedicalSystem.dir/patientinfowindow.cpp.obj CMakeFiles/MedicalSystem.dir/punchleavewindow.cpp.obj CMakeFiles/MedicalSystem.dir/receptionwindow.cpp.obj CMakeFiles/MedicalSystem.dir/registrationinfowindow.cpp.obj CMakeFiles/MedicalSystem.dir/mainwindow_patient.cpp.obj CMakeFiles/MedicalSystem.dir/databaseManager.cpp.obj CMakeFiles/MedicalSystem.dir/sendAndReceive.cpp.obj | H$:/qt/6.9.1/mingw_64/lib/libQt6Widgets.a H$:/qt/6.9.1/mingw_64/lib/libQt6Network.a H$:/qt/6.9.1/mingw_64/lib/libQt6Sql.a H$:/qt/6.9.1/mingw_64/lib/libQt6Gui.a H$:/qt/6.9.1/mingw_64/lib/libQt6Core.a H$:/qt/6.9.1/mingw_64/lib/libQt6EntryPoint.a || MedicalSystem_autogen MedicalSystem_autogen_timestamp_deps
   FLAGS = -DQT_QML_DEBUG -g
   LINK_FLAGS = -mwindows
   LINK_LIBRARIES = H:/qt/6.9.1/mingw_64/lib/libQt6Widgets.a  H:/qt/6.9.1/mingw_64/lib/libQt6Network.a  H:/qt/6.9.1/mingw_64/lib/libQt6Sql.a  H:/qt/6.9.1/mingw_64/lib/libQt6Gui.a  -ld3d11  -ldxgi  -ldxguid  -ld3d12  -lws2_32  H:/qt/6.9.1/mingw_64/lib/libQt6Core.a  -lmpr  -luserenv  -lmingw32  H:/qt/6.9.1/mingw_64/lib/libQt6EntryPoint.a  -lshell32  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
