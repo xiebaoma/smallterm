@@ -1,0 +1,18 @@
+# ninja log v6
+3	4550	7782252794960895	MedicalSystem_autogen/timestamp	64751f73bfd2d32c
+4553	50770	7782252799822043	CMakeFiles/MedicalSystem.dir/MedicalSystem_autogen/mocs_compilation.cpp.obj	9e34a4507857dacc
+5870	50783	7782252812993245	CMakeFiles/MedicalSystem.dir/registerwindow.cpp.obj	f0d716376da46809
+9874	53220	7782252853025297	CMakeFiles/MedicalSystem.dir/registrationinfowindow.cpp.obj	afaedca446db6b1c
+3	4550	7782252794960895	MedicalSystem_autogen/mocs_compilation.cpp	64751f73bfd2d32c
+3	4550	7782252794960895	H:/grade3/project/SmallTerm/MedicalSystem/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/MedicalSystem_autogen/timestamp	64751f73bfd2d32c
+3	4550	7782252794960895	H:/grade3/project/SmallTerm/MedicalSystem/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/MedicalSystem_autogen/mocs_compilation.cpp	64751f73bfd2d32c
+5383	50771	7782252808121626	CMakeFiles/MedicalSystem.dir/main.cpp.obj	a56962d1e3be6c43
+4955	50771	7782252803846775	CMakeFiles/MedicalSystem.dir/loginwindow.cpp.obj	e3861f999dac9bbb
+6313	50784	7782252817420592	CMakeFiles/MedicalSystem.dir/resetpasswordwindow.cpp.obj	1c1765c34cbe2de1
+6791	50785	7782252822207325	CMakeFiles/MedicalSystem.dir/admissionstatuswindow.cpp.obj	cf35bbc4c964cd6c
+7206	50785	7782252826345322	CMakeFiles/MedicalSystem.dir/doctormainwindow.cpp.obj	1c7972716b9ef4e5
+7662	50950	7782252830916469	CMakeFiles/MedicalSystem.dir/patientinfowindow.cpp.obj	802febe717de114b
+8177	51947	7782252836060378	CMakeFiles/MedicalSystem.dir/punchleavewindow.cpp.obj	5efad16490fe1124
+9041	52682	7782252844703260	CMakeFiles/MedicalSystem.dir/receptionwindow.cpp.obj	bb45ef760754121a
+49895	53758	7782253253241592	CMakeFiles/MedicalSystem.dir/mainwindow_patient.cpp.obj	b7d9edacd2d28e8e
+53758	55794	7782253291869945	MedicalSystem.exe	52de55a9557f1d92
