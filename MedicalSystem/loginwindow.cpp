@@ -16,53 +16,68 @@ LoginWindow::LoginWindow(QWidget *parent)
     : QMainWindow(parent)
 {
     // 设置窗口标题和大小、样式
-    setWindowTitle("用户登录");
+    setWindowTitle("北京理工大学第二医院");
     resize(400, 400);
-    setStyleSheet("QMainWindow { background-color: #f0f4f8; }");
+    setStyleSheet("QMainWindow { background-color: white; }");
 
     // 创建中心部件和主垂直布局
     QWidget *centralWidget = new QWidget(this);
     QVBoxLayout *mainLayout = new QVBoxLayout(centralWidget);
     mainLayout->setContentsMargins(20, 20, 20, 20);
-    mainLayout->setSpacing(10);
+    mainLayout->setSpacing(15);
 
     // 创建表单布局
     QFormLayout *formLayout = new QFormLayout();
-    formLayout->setSpacing(10);
+    formLayout->setSpacing(15);
 
+
+    titleLabel = new QLabel("账号登录", centralWidget);
+    titleLabel->setAlignment(Qt::AlignCenter);
+    titleLabel->setStyleSheet("QLabel { "
+                              "font-size: 26px; "
+                              "font-weight: bold;"
+                              "font-family: FangSong; "
+                              "color: black; "
+                              "margin: 20px 0px; "
+                              "}");
+    formLayout->addRow(titleLabel);
     // 角色选择
     roleCombo = new QComboBox(centralWidget);
     roleCombo->addItems({"患者", "医生"});
-    roleCombo->setStyleSheet("QComboBox { border: 1px solid #ccc; border-radius: 5px; padding: 5px; }");
-    formLayout->addRow("角色:", roleCombo);
+    roleCombo->setStyleSheet(
+        "QComboBox { border: 1px solid #ccc; border-radius: 5px; padding: 5px; color: #808080;}");
+    QLabel *roleLabel = new QLabel("角色:", centralWidget);
+    roleLabel->setStyleSheet("QLabel { color: black; }");
+    formLayout->addRow(roleLabel, roleCombo);
 
     // 账号输入框
     accountLabel = new QLabel("手机号:", centralWidget);
-    accountLabel->setStyleSheet("font: 14px 'Arial'; color: #333;");
+    accountLabel->setStyleSheet("font: 14px 'Arial'; color: black;");
     accountEdit = new QLineEdit(centralWidget);
     accountEdit->setPlaceholderText("请输入手机号");
+    accountEdit->setStyleSheet("font:color:black;");
     accountEdit->setStyleSheet(
-        "QLineEdit { border: 1px solid #ccc; border-radius: 5px; padding: 5px; }"
+        "QLineEdit { border: 1px solid #ccc; border-radius: 5px; padding: 5px; color: black;}"
         "QLineEdit:focus { border-color: #007bff; }");
     formLayout->addRow(accountLabel, accountEdit);
 
     // 密码输入框
     QLabel *passwordLabel = new QLabel("密码:", centralWidget);
-    passwordLabel->setStyleSheet("font: 14px 'Arial'; color: #333;");
+    passwordLabel->setStyleSheet("font: 14px 'Arial'; color: black;");
     passwordEdit = new QLineEdit(centralWidget);
     passwordEdit->setEchoMode(QLineEdit::Password);
     passwordEdit->setPlaceholderText("请输入密码");
     passwordEdit->setStyleSheet(
-        "QLineEdit { border: 1px solid #ccc; border-radius: 5px; padding: 5px; }"
+        "QLineEdit { border: 1px solid #ccc; border-radius: 5px; padding: 5px;}"
         "QLineEdit:focus { border-color: #007bff; }");
     formLayout->addRow(passwordLabel, passwordEdit);
 
     // 登录按钮
     loginButton = new QPushButton("登录", centralWidget);
     loginButton->setStyleSheet(
-        "QPushButton { background-color: #007bff; color: white; border-radius: 5px; padding: 8px; font: 14px 'Arial'; }"
-        "QPushButton:hover { background-color: #0056b3; }"
-        "QPushButton:pressed { background-color: #003d80; }");
+        "QPushButton { background-color: #FF6200; color: white; border-radius: 5px; padding: 8px; font: 14px 'Arial'; }"
+        "QPushButton:hover { background-color: #FF9800; }"
+        "QPushButton:pressed { background-color: #FF8C00; }");
     formLayout->addRow(loginButton);
 
     // 注册按钮
@@ -76,15 +91,15 @@ LoginWindow::LoginWindow(QWidget *parent)
     // 重置密码按钮
     resetPasswordButton = new QPushButton("重置密码", centralWidget);
     resetPasswordButton->setStyleSheet(
-        "QPushButton { background-color: #dc3545; color: white; border-radius: 5px; padding: 8px; font: 14px 'Arial'; }"
-        "QPushButton:hover { background-color: #c82333; }"
-        "QPushButton:pressed { background-color: #bd2130; }");
+        "QPushButton { background-color: #9E9E9E; color: white; border-radius: 5px; padding: 8px; font: 14px 'Arial'; }"
+        "QPushButton:hover { background-color: #4A4A4A; }"
+        "QPushButton:pressed { background-color: #808080; }");
     formLayout->addRow(resetPasswordButton);
 
     // 居中布局、设置中心部件
-    mainLayout->addStretch();
+    mainLayout->addStretch(1);
     mainLayout->addLayout(formLayout);
-    mainLayout->addStretch();
+    mainLayout->addStretch(3);
     setCentralWidget(centralWidget);
 
     // 连接信号和槽
@@ -113,7 +128,7 @@ void LoginWindow::onRoleChanged(const QString &role)
         accountLabel->setText("手机号:");
         accountEdit->setPlaceholderText("请输入手机号");
     } else {
-        accountLabel->setText("工号:");
+        accountLabel->setText("工号:   "); //这里的三个空格是为了切换角色时对话框相对位置不发生改变，这是最简单的方法了，虽然不优雅
         accountEdit->setPlaceholderText("请输入工号");
     }
 }
@@ -124,12 +139,24 @@ void LoginWindow::onLoginClicked()
     QString account = accountEdit->text();
     QString password = passwordEdit->text();
 
+    //格式验证逻辑，后续账号改成手机号和工号的验证
     if (account.isEmpty() || password.isEmpty()) {
         QMessageBox::warning(this, "输入错误", "账号或密码不能为空！");
         return;
     }
     /*
-    *const QString serverIP = "192.168.1.100";
+    if(account.length()<3){
+        QMessageBox::warning(this,"输入格式错误","账号长度不能小于3位");
+    }
+    if(password.length()<6){
+        QMessageBox::warning(this,"输入格式错误","密码长度不能小于6位");
+    }
+    */
+
+
+
+    /*
+    const QString serverIP = "192.168.1.100";
     const quint16 serverPort = 8888;
     // 如果 socket 已经连接，先断开
     if (tcpSocket->state() == QAbstractSocket::ConnectedState) {
