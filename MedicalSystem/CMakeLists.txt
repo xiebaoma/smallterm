@@ -12,7 +12,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
 find_package(Qt${QT_VERSION_MAJOR} COMPONENTS Core Gui Widgets Network REQUIRED)
-find_package(Qt6 REQUIRED COMPONENTS Core Sql)
+
 
 set(PROJECT_SOURCES
 
@@ -42,22 +42,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         mainwindow_patient.h
         mainwindow_patient.cpp
         mainwindow_patient.ui
-<<<<<<< HEAD
         resources.qrc
-=======
-        databaseManager.h
-        databaseManager.cpp
-        sendAndReceive.h
-        sendAndReceive.cpp
-
-
-
-
-
-
-
-
->>>>>>> 6497977bd4811e49f572a882f17504bf9ef1fa20
     )
 # Define target properties for Android with Qt 6 as:
 #    set_property(TARGET loginAndRegister APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR
@@ -78,7 +63,7 @@ else()
 endif()
 
 target_link_libraries(MedicalSystem PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::Network)
-target_link_libraries(MedicalSystem PRIVATE Qt6::Core Qt6::Sql)
+
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
 # If you are developing for iOS or macOS you should consider setting an
 # explicit, fixed bundle identifier manually though.
