@@ -1,4 +1,5 @@
 #include "loginwindow.h"
+#include "sendandreceive.h"
 #include <QMessageBox>
 #include <QFormLayout>
 #include <QVBoxLayout>
@@ -270,15 +271,6 @@ void RegisterWindow::onSubmitClicked()
         parameters["手机号"] = phone;
         parameters["邮箱"] = email;
 
-
-
-
-        // TODO: 保存患者注册信息到数据库
-        // - 字段：name, username, password, birthdate, idcard, phone, email
-
-
-
-        QMessageBox::information(this, "注册成功", "患者注册成功（已保存到 patient_parameters.txt）！");
     } else {
         QString name = doctorNameEdit->text();
         QString username = doctorUsernameEdit->text();
@@ -311,12 +303,30 @@ void RegisterWindow::onSubmitClicked()
             parameters["照片"] = photoPath;
         }
 
-
-
-        // TODO: 保存医生注册信息到数据库
-        // - 字段：name, username, password, employee_id, department, photo_path
-        QMessageBox::information(this, "注册成功", "医生注册成功（已保存到 doctor_parameters.txt）！");
     }
+    //文件格式转换与数据库连接
+
+    // 将用户输入数据组织成 QMap
+    QMap<QString, QVariant> variantMap;
+    for (auto it = parameters.constBegin(); it != parameters.constEnd(); ++it) {
+        variantMap.insert(it.key(), QVariant(it.value()));
+    }
+
+    // 将 QMap 转换为 JSON 格式的 QByteArray
+    QJsonObject jsonObject = QJsonObject::fromVariantMap(variantMap);
+    QJsonDocument jsonDocument(jsonObject);
+    QByteArray dataToSend = jsonDocument.toJson(QJsonDocument::Compact);
+
+    // 发送 JSON 数据到服务器
+    QString serverAddress = "8.140.225.6"; // 服务器地址
+    quint16 port = 55000; // 服务器端口
+    if (sendJsonData(serverAddress, port, dataToSend, "doctor.json")) {
+        qDebug() << "JSON 数据发送成功";
+    } else {
+        qDebug() << "JSON 数据发送失败";
+    }
+
+    QMessageBox::information(this,"注册成功","恭喜，已注册");
 }
 
 void RegisterWindow::onBackToLoginClicked()

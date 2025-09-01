@@ -45,6 +45,7 @@ private:
     QPushButton *patientInformationButton;
     QPushButton *punchAndAskForLeaveButton;
     QPushButton *receptionButton;
+    QPushButton *chatButton;
 };
 
 

@@ -22,7 +22,7 @@ DoctorMainWindow::DoctorMainWindow(QWidget *parent)
     //创建中心容器，总体垂直堆叠，从上到下依次为：标题、横幅、按钮标题、按钮
     QWidget *centralWidget = new QWidget(this);
     QVBoxLayout *vLayout = new QVBoxLayout(centralWidget);
-    vLayout->setContentsMargins(0, 10, 0, 10);
+    vLayout->setContentsMargins(0, 10, 0, 20);
     vLayout->setSpacing(0);
     vLayout->setAlignment(Qt::AlignTop);
 
@@ -153,6 +153,14 @@ DoctorMainWindow::DoctorMainWindow(QWidget *parent)
     formLayout->addRow(receptionButton);
     receptionButton->setFixedSize(334, 64);
     receptionButton->setStyleSheet(
+        "QPushButton { background-color: #5f9cd3; color: white; border-radius: 5px; padding: 8px; font: 24px '庞门正道粗书体'; }"
+        "QPushButton:hover { background-color: #339af0; }"
+        "QPushButton:pressed { background-color: #228be6; }");
+
+    chatButton = new QPushButton("医患交流", buttonWidget);
+    formLayout->addRow(chatButton);
+    chatButton->setFixedSize(334, 64);
+    chatButton->setStyleSheet(
         "QPushButton { background-color: #5f9cd3; color: white; border-radius: 5px; padding: 8px; font: 24px '庞门正道粗书体'; }"
         "QPushButton:hover { background-color: #339af0; }"
         "QPushButton:pressed { background-color: #228be6; }");

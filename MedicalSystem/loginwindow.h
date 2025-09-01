@@ -11,6 +11,17 @@
 #include <QFileDialog>
 #include <QtNetwork/QTcpSocket>
 
+#include <QWidget>
+#include <QMessageBox>
+#include <QFormLayout>
+#include <QFile>
+#include <QTextStream>
+#include <QHostAddress>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QDebug>
+
+
 class LoginWindow : public QMainWindow
 {
     Q_OBJECT
@@ -25,9 +36,13 @@ private slots:
     void onResetPasswordClicked();
     //医患沟通测试
     void onChatClicked();
-    void onRoleChanged(const QString &role);    // 角色切换槽函数
+
+    // 角色切换槽函数
+    void onRoleChanged(const QString &role);
     void jumpToDoctorWindow(); //跳转到医生界面
     void jumpToPatientWindow(); //跳转到患者界面
+
+
     void onSocketConnected();
     void onSocketDisconnected();
     void onSocketError(QAbstractSocket::SocketError socketError);
@@ -42,6 +57,7 @@ private:
     QPushButton *registerButton;
     QPushButton *resetPasswordButton;
     QPushButton *chatButton;
+
     QLabel *accountLabel; // 动态更新标签（手机号/工号）
     QTcpSocket* tcpSocket;
 };
