@@ -1,5 +1,6 @@
 #include "loginwindow.h"
 #include "doctormainwindow.h"
+#include "./chatSrc/chatsysteminit.h"
 #include "mainwindow_patient.h"
 #include <QWidget>
 #include <QMessageBox>
@@ -11,7 +12,6 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QDebug>
-
 LoginWindow::LoginWindow(QWidget *parent)
     : QMainWindow(parent)
 {
@@ -96,6 +96,14 @@ LoginWindow::LoginWindow(QWidget *parent)
         "QPushButton:pressed { background-color: #808080; }");
     formLayout->addRow(resetPasswordButton);
 
+    // 医患沟通按钮（测试用）
+    chatButton = new QPushButton("医患沟通", centralWidget);
+    chatButton->setStyleSheet(
+        "QPushButton { background-color: #9E9E9E; color: white; border-radius: 5px; padding: 8px; font: 14px 'Arial'; }"
+        "QPushButton:hover { background-color: #4A4A4A; }"
+        "QPushButton:pressed { background-color: #808080; }");
+    formLayout->addRow(chatButton);
+
     // 居中布局、设置中心部件
     mainLayout->addStretch(1);
     mainLayout->addLayout(formLayout);
@@ -107,6 +115,9 @@ LoginWindow::LoginWindow(QWidget *parent)
     connect(registerButton, &QPushButton::clicked, this, &LoginWindow::onRegisterClicked);
     connect(resetPasswordButton, &QPushButton::clicked, this, &LoginWindow::onResetPasswordClicked);
     connect(roleCombo, &QComboBox::currentTextChanged, this, &LoginWindow::onRoleChanged);
+    //医患沟通按钮测试
+    connect(chatButton, &QPushButton::clicked, this, &LoginWindow::onChatClicked);
+
 
     tcpSocket = new QTcpSocket(this);
     connect(tcpSocket, &QTcpSocket::connected, this, &LoginWindow::onSocketConnected);
@@ -119,7 +130,13 @@ LoginWindow::~LoginWindow()
 {
 }
 
-
+//医患沟通按钮测试
+void LoginWindow::onChatClicked(){
+    qDebug() << "clicked";
+    // 使用 new 创建对象，确保生命周期
+    ChatSystemInit *chatinit = new ChatSystemInit("QiDianban", "Doctor", this);
+    qDebug() << "after";
+}
 
 void LoginWindow::onRoleChanged(const QString &role)
 {
