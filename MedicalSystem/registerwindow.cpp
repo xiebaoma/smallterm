@@ -263,13 +263,13 @@ void RegisterWindow::onSubmitClicked()
         }
 
         // 收集参数
-        parameters["姓名"] = name;
-        parameters["用户名"] = username;
-        parameters["密码"] = password;
-        parameters["出生日期"] = birthdate;
-        parameters["身份证号"] = idcard;
-        parameters["手机号"] = phone;
-        parameters["邮箱"] = email;
+        parameters["table_name"]= "doctors";
+        parameters["name"] = name;
+        parameters["password"] = password;
+        parameters["birth_date"] = birthdate;
+        parameters["id_card"] = idcard;
+        parameters["phone"] = phone;
+        parameters["email"] = email;
 
     } else {
         QString name = doctorNameEdit->text();
@@ -294,13 +294,13 @@ void RegisterWindow::onSubmitClicked()
         }
 
         // 收集参数
-        parameters["姓名"] = name;
-        parameters["用户名"] = username;
-        parameters["密码"] = password;
-        parameters["工号"] = employeeId;
-        parameters["科室"] = department;
+        parameters["table_name"] = "patients";
+        parameters["name"] = name;
+        parameters["password"] = password;
+        parameters["employee_id"] = employeeId;
+        parameters["department"] = department;
         if (!photoPath.isEmpty()) {
-            parameters["照片"] = photoPath;
+            parameters["photo_path"] = photoPath;
         }
 
     }

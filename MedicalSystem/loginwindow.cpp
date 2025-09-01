@@ -177,7 +177,7 @@ void LoginWindow::onLoginClicked()
 
     // 将用户输入数据组织成 QMap
     QMap<QString, QString> parameters;
-    parameters["role"] = role;
+    parameters["table_name"] = "users";
     parameters["account"] = account;
     parameters["password"] = password;
     QMap<QString, QVariant> variantMap;
