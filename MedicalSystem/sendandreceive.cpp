@@ -1,4 +1,4 @@
-#include "sendAndReceive.h"
+#include "sendandreceive.h"
 
 
 bool sendJsonData(const QString &serverAddress, quint16 port, const QByteArray &jsonData, const QString &fileName)

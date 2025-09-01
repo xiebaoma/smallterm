@@ -7,7 +7,7 @@
 #include <QLabel>
 #include <QVBoxLayout>
 #include <QMessageBox>
-#include "MessageClient.h"
+#include "messageclient.h"
 
 namespace Ui {
 class ChatInitWindow;
