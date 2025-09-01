@@ -90,6 +90,7 @@ PatientInfoWindow::PatientInfoWindow(QWidget *parent) : QMainWindow(parent)
         "    font-weight: bold;"
         "}"
         );
+
     medicalRecordEdit = new QTextEdit();
     medicalRecordEdit->setMinimumHeight(100);
     prescriptionEdit = new QTextEdit();

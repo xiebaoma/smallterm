@@ -66,6 +66,14 @@ ResetPasswordWindow::ResetPasswordWindow(QWidget *parent)
     patientBirthdateEdit->setStyleSheet("QLineEdit { border: 1px solid #ccc; border-radius: 5px; padding: 5px; }");
     patientLayout->addRow(patientBirthdateLabel, patientBirthdateEdit);
 
+    patientOldPasswordLabel = new QLabel("原密码:", centralWidget);
+    patientOldPasswordLabel->setStyleSheet("font: 14px 'Arial'; color: #333;");
+    patientOldPasswordEdit = new QLineEdit(centralWidget);
+    patientOldPasswordEdit->setEchoMode(QLineEdit::Password);
+    patientOldPasswordEdit->setPlaceholderText("请输入原密码");
+    patientOldPasswordEdit->setStyleSheet("QLineEdit { border: 1px solid #ccc; border-radius: 5px; padding: 5px; }");
+    patientLayout->addRow(patientOldPasswordLabel, patientOldPasswordEdit);
+
     patientNewPasswordLabel = new QLabel("新密码:", centralWidget);
     patientNewPasswordLabel->setStyleSheet("font: 14px 'Arial'; color: #333;");
     patientNewPasswordEdit = new QLineEdit(centralWidget);
@@ -108,6 +116,14 @@ ResetPasswordWindow::ResetPasswordWindow(QWidget *parent)
     doctorAdminCodeEdit->setPlaceholderText("请输入验证码");
     doctorAdminCodeEdit->setStyleSheet("QLineEdit { border: 1px solid #ccc; border-radius: 5px; padding: 5px; }");
     doctorLayout->addRow(doctorAdminCodeLabel, doctorAdminCodeEdit);
+
+    doctorOldPasswordLabel = new QLabel("原密码:", centralWidget);
+    doctorOldPasswordLabel->setStyleSheet("font: 14px 'Arial'; color: #333;");
+    doctorOldPasswordEdit = new QLineEdit(centralWidget);
+    doctorOldPasswordEdit->setEchoMode(QLineEdit::Password);
+    doctorOldPasswordEdit->setPlaceholderText("请输入原密码");
+    doctorOldPasswordEdit->setStyleSheet("QLineEdit { border: 1px solid #ccc; border-radius: 5px; padding: 5px; }");
+    doctorLayout->addRow(doctorOldPasswordLabel, doctorOldPasswordEdit);
 
     doctorNewPasswordLabel = new QLabel("新密码:", centralWidget);
     doctorNewPasswordLabel->setStyleSheet("font: 14px 'Arial'; color: #333;");
@@ -178,6 +194,7 @@ void ResetPasswordWindow::onSubmitClicked()
         QString idcard = patientIdCardEdit->text();
         QString phone = patientPhoneEdit->text();
         QString birthdate = patientBirthdateEdit->text();
+        QString oldPassword = patientOldPasswordEdit->text();
         QString newPassword = patientNewPasswordEdit->text();
 
         // 验证空输入
@@ -203,11 +220,12 @@ void ResetPasswordWindow::onSubmitClicked()
         }
 
         // 收集参数
-        parameters["reset_name"] = "1";
+        parameters["reset_password"] = "1";
         parameters["name"] = name;
         parameters["id_card"] = idcard;
         parameters["phone"] = phone;
         parameters["birth_date"] = birthdate;
+        parameters["old_password"] = oldPassword;
         parameters["new_password"] = newPassword;
 
         // 保存到文件
@@ -230,6 +248,7 @@ void ResetPasswordWindow::onSubmitClicked()
         QString employeeId = doctorEmployeeIdEdit->text();
         QString department = doctorDepartmentCombo->currentText();
         QString adminCode = doctorAdminCodeEdit->text();
+        QString oldPassword = doctorOldPasswordEdit->text();
         QString newPassword = doctorNewPasswordEdit->text();
 
         // 验证空输入
@@ -245,10 +264,11 @@ void ResetPasswordWindow::onSubmitClicked()
         }
 
         // 收集参数
-        parameters["reset_name"] = "1";
+        parameters["reset_password"] = "1";
         parameters["name"] = name;
         parameters["employee_id"] = employeeId;
         parameters["department"] = department;
+        parameters["old_password"] = oldPassword;
         parameters["new_password"] = newPassword;
 
     }
