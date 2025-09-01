@@ -4,9 +4,11 @@
 ChatMainWindow::ChatMainWindow(const QString &userId, MessageClient *client, QWidget *parent)
     : QMainWindow(parent), ui(new Ui::ChatMainWindow), currentUserId(userId), client(client), currentSender("")
 {
+    qDebug() << "Creating ChatMainWindow for user:" << userId;
     ui->setupUi(this);
+    setFixedSize(716,415);
     setWindowTitle("消息系统 - " + userId);
-
+    //setAttribute(Qt::WA_DeleteOnClose);
     // 连接信号槽
     connect(ui->sendButton, &QPushButton::clicked, this, &ChatMainWindow::onSendClicked);
     connect(ui->replyButton, &QPushButton::clicked, this, &ChatMainWindow::onReplyClicked);

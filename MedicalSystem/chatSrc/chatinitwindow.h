@@ -18,7 +18,9 @@ class ChatInitWindow : public QWidget
     Q_OBJECT
 
 public:
-    explicit ChatInitWindow(QWidget *parent = nullptr);
+    explicit ChatInitWindow(QWidget *parent = nullptr,
+                            QString loginID = "",
+                            QString loginRole = "");
     ~ChatInitWindow();
 
     MessageClient* getClient() const { return client; }
@@ -33,8 +35,11 @@ private slots:
     void onErrorOccurred(const QString &error);
 
 private:
-    Ui::ChatInitWindow *ui;
     MessageClient *client;
+    Ui::ChatInitWindow *ui;
+    QString loginID;
+    QString loginRole;
+    void inputInfo();
 };
 
 #endif // CHATINITWINDOW_H
