@@ -1,4 +1,5 @@
 #include "loginwindow.h"
+#include "sendandreceive.h"
 #include <QMessageBox>
 #include <QFormLayout>
 #include <QVBoxLayout>
@@ -202,11 +203,12 @@ void ResetPasswordWindow::onSubmitClicked()
         }
 
         // 收集参数
-        parameters["姓名"] = name;
-        parameters["身份证号"] = idcard;
-        parameters["手机号"] = phone;
-        parameters["出生日期"] = birthdate;
-        parameters["新密码"] = newPassword;
+        parameters["reset_name"] = "1";
+        parameters["name"] = name;
+        parameters["id_card"] = idcard;
+        parameters["phone"] = phone;
+        parameters["birth_date"] = birthdate;
+        parameters["new_password"] = newPassword;
 
         // 保存到文件
         QString filename = "patient_parameters.txt";
@@ -223,11 +225,6 @@ void ResetPasswordWindow::onSubmitClicked()
             QMessageBox::warning(this, "保存失败", "无法写入文件 " + dirPath + filename + ": " + file.errorString());
             return;
         }
-
-        // TODO: 验证患者信息并更新密码到数据库
-        // - 验证字段：name, idcard, phone, birthdate
-        // - 更新：newPassword
-        QMessageBox::information(this, "重置成功", "患者密码重置成功");
     } else {
         QString name = doctorNameEdit->text();
         QString employeeId = doctorEmployeeIdEdit->text();
@@ -248,33 +245,36 @@ void ResetPasswordWindow::onSubmitClicked()
         }
 
         // 收集参数
-        parameters["姓名"] = name;
-        parameters["工号"] = employeeId;
-        parameters["科室"] = department;
-        parameters["管理员验证码"] = adminCode;
-        parameters["新密码"] = newPassword;
+        parameters["reset_name"] = "1";
+        parameters["name"] = name;
+        parameters["employee_id"] = employeeId;
+        parameters["department"] = department;
+        parameters["new_password"] = newPassword;
 
-        // 保存到文件
-        QString filename = "doctor_parameters.txt";
-        QFile file(dirPath + filename);
-        if (file.open(QIODevice::Append | QIODevice::Text)) {
-            QTextStream out(&file);
-            out << "---- 新记录 ----\n";
-            for (auto it = parameters.constBegin(); it != parameters.constEnd(); ++it) {
-                out << it.key() << ": " << it.value() << "\n";
-            }
-            file.close();
-            QMessageBox::information(this, "保存成功", "参数已保存到 " + dirPath + filename);
-        } else {
-            QMessageBox::warning(this, "保存失败", "无法写入文件 " + dirPath + filename + ": " + file.errorString());
-            return;
-        }
-
-        // TODO: 验证医生信息并更新密码到数据库
-        // - 验证字段：name, employee_id, department
-        // - 更新：newPassword
-        QMessageBox::information(this, "重置成功", "医生密码重置成功");
     }
+    //文件格式转换与数据库连接
+
+    // 将用户输入数据组织成 QMap
+    QMap<QString, QVariant> variantMap;
+    for (auto it = parameters.constBegin(); it != parameters.constEnd(); ++it) {
+        variantMap.insert(it.key(), QVariant(it.value()));
+    }
+
+    // 将 QMap 转换为 JSON 格式的 QByteArray
+    QJsonObject jsonObject = QJsonObject::fromVariantMap(variantMap);
+    QJsonDocument jsonDocument(jsonObject);
+    QByteArray dataToSend = jsonDocument.toJson(QJsonDocument::Compact);
+
+    // 发送 JSON 数据到服务器
+    QString serverAddress = "8.140.225.6"; // 服务器地址
+    quint16 port = 55000; // 服务器端口
+    if (sendJsonData(serverAddress, port, dataToSend, "doctor.json")) {
+        qDebug() << "JSON 数据发送成功";
+    } else {
+        qDebug() << "JSON 数据发送失败";
+    }
+
+    QMessageBox::information(this, "重置成功", "医生密码重置成功");
 }
 
 void ResetPasswordWindow::onBackToLoginClicked()

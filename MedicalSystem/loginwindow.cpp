@@ -1,7 +1,8 @@
 #include "loginwindow.h"
 #include "doctormainwindow.h"
-#include "./chatSrc/chatsysteminit.h"
 #include "mainwindow_patient.h"
+#include "./chatSrc/chatsysteminit.h"
+#include "sendandreceive.h"
 #include <QWidget>
 #include <QMessageBox>
 #include <QFormLayout>
@@ -12,6 +13,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QDebug>
+
 LoginWindow::LoginWindow(QWidget *parent)
     : QMainWindow(parent)
 {
@@ -115,10 +117,12 @@ LoginWindow::LoginWindow(QWidget *parent)
     connect(registerButton, &QPushButton::clicked, this, &LoginWindow::onRegisterClicked);
     connect(resetPasswordButton, &QPushButton::clicked, this, &LoginWindow::onResetPasswordClicked);
     connect(roleCombo, &QComboBox::currentTextChanged, this, &LoginWindow::onRoleChanged);
+
+
     //医患沟通按钮测试
     connect(chatButton, &QPushButton::clicked, this, &LoginWindow::onChatClicked);
 
-
+    //数据库连接槽函数
     tcpSocket = new QTcpSocket(this);
     connect(tcpSocket, &QTcpSocket::connected, this, &LoginWindow::onSocketConnected);
     connect(tcpSocket, &QTcpSocket::disconnected, this, &LoginWindow::onSocketDisconnected);
@@ -130,7 +134,6 @@ LoginWindow::~LoginWindow()
 {
 }
 
-//医患沟通按钮测试
 void LoginWindow::onChatClicked(){
     qDebug() << "clicked";
     // 使用 new 创建对象，确保生命周期
@@ -170,29 +173,11 @@ void LoginWindow::onLoginClicked()
     }
     */
 
-
-
-    /*
-    const QString serverIP = "192.168.1.100";
-    const quint16 serverPort = 8888;
-    // 如果 socket 已经连接，先断开
-    if (tcpSocket->state() == QAbstractSocket::ConnectedState) {
-        tcpSocket->disconnectFromHost();
-        if (tcpSocket->state() != QAbstractSocket::UnconnectedState) {
-            tcpSocket->waitForDisconnected(1000); // 等待断开连接
-        }
-    }
-    // 连接到服务器
-    tcpSocket->connectToHost(serverIP, serverPort);
-    // 等待连接建立，超时5秒
-    if (!tcpSocket->waitForConnected(5000)) {
-        QMessageBox::warning(this, "网络错误", "无法连接到服务器：" + tcpSocket->errorString());
-        return;
-    }
+    //文件格式转换与数据库连接
 
     // 将用户输入数据组织成 QMap
     QMap<QString, QString> parameters;
-    parameters["role"] = role;
+    parameters["table_name"] = "users";
     parameters["account"] = account;
     parameters["password"] = password;
     QMap<QString, QVariant> variantMap;
@@ -205,12 +190,14 @@ void LoginWindow::onLoginClicked()
     QJsonDocument jsonDocument(jsonObject);
     QByteArray dataToSend = jsonDocument.toJson(QJsonDocument::Compact);
 
-    // 发送数据
-    tcpSocket->write(dataToSend);
-    tcpSocket->flush(); // 确保数据立即发送
-
-    QMessageBox::information(this, "数据已发送", "登录信息已发送到服务器。请等待验证结果。");
-    */
+    // 发送 JSON 数据到服务器
+    QString serverAddress = "8.140.225.6"; // 服务器地址
+    quint16 port = 55000; // 服务器端口
+    if (sendJsonData(serverAddress, port, dataToSend, "doctor.json")) {
+        qDebug() << "JSON 数据发送成功";
+    } else {
+        qDebug() << "JSON 数据发送失败";
+    }
 
     // TODO: 患者：验证手机号和密码
     // TODO: 医生：验证工号和密码
