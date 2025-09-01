@@ -50,6 +50,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         chatSrc/messageclient.h chatSrc/messageclient.cpp
         chatSrc/chatinitwindow.h chatSrc/chatinitwindow.cpp chatSrc/chatinitwindow.ui
         chatSrc/chatmainwindow.h chatSrc/chatmainwindow.cpp chatSrc/chatmainwindow.ui
+        doctorinfowindow.cpp
 
 
 

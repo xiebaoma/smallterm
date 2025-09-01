@@ -27,11 +27,13 @@ class DoctorMainWindow : public QMainWindow
 public:
     DoctorMainWindow(QWidget *parent = nullptr);
     ~DoctorMainWindow();
+    QString returnAccount();
 
 private slots:
     void onAdmissionStatusClicked();
     void onRegisterInformationClicked();
     void onPatientInformationClicked();
+    void onDoctorInformationClicked();
     void onPunchAndAskForLeaveClicked();
     void onReceptionClicked();
 
@@ -43,6 +45,7 @@ private:
     QPushButton *admissionStatusButton;
     QPushButton *registerInformationButton;
     QPushButton *patientInformationButton;
+    QPushButton *doctorInformationButton;
     QPushButton *punchAndAskForLeaveButton;
     QPushButton *receptionButton;
     QPushButton *chatButton;
@@ -115,7 +118,20 @@ private:
     QPushButton *endVisitButton;
 };
 
+class DoctorInfoWindow : public QMainWindow
+{
+    Q_OBJECT
 
+public:
+    DoctorInfoWindow(QWidget *parent = nullptr);
+
+private slots:
+
+
+private:
+    QLabel *employeeIDLabel;
+    QLineEdit *employeeIDEdit;
+};
 
 
 

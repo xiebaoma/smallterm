@@ -156,7 +156,7 @@ void LoginWindow::onRoleChanged(const QString &role)
 void LoginWindow::onLoginClicked()
 {
     QString role = roleCombo->currentText();
-    QString account = accountEdit->text();
+    account = accountEdit->text();
     QString password = passwordEdit->text();
 
     //格式验证逻辑，后续账号改成手机号和工号的验证

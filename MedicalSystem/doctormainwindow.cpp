@@ -1,4 +1,5 @@
 #include "doctormainwindow.h"
+#include "loginwindow.h"
 #include <QFontDatabase>
 #include <QDebug>
 
@@ -6,7 +7,7 @@ DoctorMainWindow::DoctorMainWindow(QWidget *parent)
     : QMainWindow(parent)
 {
     setWindowTitle("Doctor");
-    resize(400, 600);
+    resize(500, 600);
     setStyleSheet("QMainWindow { background-color: #f0f4f8; }");
 
     // 加载字体
@@ -18,6 +19,8 @@ DoctorMainWindow::DoctorMainWindow(QWidget *parent)
     if (ziKuFontId == -1) {
         qWarning() << "Failed to load ZiKuTangHuangZiYuanKaiTi font";
     }
+
+    DoctorMainWindow::returnAccount();
 
     //创建中心容器，总体垂直堆叠，从上到下依次为：标题、横幅、按钮标题、按钮
     QWidget *centralWidget = new QWidget(this);
@@ -121,7 +124,7 @@ DoctorMainWindow::DoctorMainWindow(QWidget *parent)
     formLayout->addRow(admissionStatusButton);
     admissionStatusButton->setFixedSize(334, 64);
     admissionStatusButton->setStyleSheet(
-        "QPushButton { background-color: #5f9cd3; color: white; border-radius: 5px; padding: 8px; font: 24px '庞门正道粗书体'; }"
+        "QPushButton { background-color: #5f9cd3; color: white; border-radius: 5px; padding: 8px; font: 20px '庞门正道粗书体'; }"
         "QPushButton:hover { background-color: #339af0; }"
         "QPushButton:pressed { background-color: #228be6; }");
 
@@ -129,7 +132,7 @@ DoctorMainWindow::DoctorMainWindow(QWidget *parent)
     formLayout->addRow(registerInformationButton);
     registerInformationButton->setFixedSize(334, 64);
     registerInformationButton->setStyleSheet(
-        "QPushButton { background-color: #5f9cd3; color: white; border-radius: 5px; padding: 8px; font: 24px '庞门正道粗书体'; }"
+        "QPushButton { background-color: #5f9cd3; color: white; border-radius: 5px; padding: 8px; font: 20px '庞门正道粗书体'; }"
         "QPushButton:hover { background-color: #339af0; }"
         "QPushButton:pressed { background-color: #228be6; }");
 
@@ -137,7 +140,15 @@ DoctorMainWindow::DoctorMainWindow(QWidget *parent)
     formLayout->addRow(patientInformationButton);
     patientInformationButton->setFixedSize(334, 64);
     patientInformationButton->setStyleSheet(
-        "QPushButton { background-color: #5f9cd3; color: white; border-radius: 5px; padding: 8px; font: 24px '庞门正道粗书体'; }"
+        "QPushButton { background-color: #5f9cd3; color: white; border-radius: 5px; padding: 8px; font: 20px '庞门正道粗书体'; }"
+        "QPushButton:hover { background-color: #339af0; }"
+        "QPushButton:pressed { background-color: #228be6; }");
+
+    doctorInformationButton = new QPushButton("个人信息", buttonWidget);
+    formLayout->addRow(doctorInformationButton);
+    doctorInformationButton->setFixedSize(334, 64);
+    doctorInformationButton->setStyleSheet(
+        "QPushButton { background-color: #5f9cd3; color: white; border-radius: 5px; padding: 8px; font: 20px '庞门正道粗书体'; }"
         "QPushButton:hover { background-color: #339af0; }"
         "QPushButton:pressed { background-color: #228be6; }");
 
@@ -145,7 +156,7 @@ DoctorMainWindow::DoctorMainWindow(QWidget *parent)
     formLayout->addRow(punchAndAskForLeaveButton);
     punchAndAskForLeaveButton->setFixedSize(334, 64);
     punchAndAskForLeaveButton->setStyleSheet(
-        "QPushButton { background-color: #5f9cd3; color: white; border-radius: 5px; padding: 8px; font: 24px '庞门正道粗书体'; }"
+        "QPushButton { background-color: #5f9cd3; color: white; border-radius: 5px; padding: 8px; font: 20px '庞门正道粗书体'; }"
         "QPushButton:hover { background-color: #339af0; }"
         "QPushButton:pressed { background-color: #228be6; }");
 
@@ -153,7 +164,7 @@ DoctorMainWindow::DoctorMainWindow(QWidget *parent)
     formLayout->addRow(receptionButton);
     receptionButton->setFixedSize(334, 64);
     receptionButton->setStyleSheet(
-        "QPushButton { background-color: #5f9cd3; color: white; border-radius: 5px; padding: 8px; font: 24px '庞门正道粗书体'; }"
+        "QPushButton { background-color: #5f9cd3; color: white; border-radius: 5px; padding: 8px; font: 20px '庞门正道粗书体'; }"
         "QPushButton:hover { background-color: #339af0; }"
         "QPushButton:pressed { background-color: #228be6; }");
 
@@ -161,7 +172,7 @@ DoctorMainWindow::DoctorMainWindow(QWidget *parent)
     formLayout->addRow(chatButton);
     chatButton->setFixedSize(334, 64);
     chatButton->setStyleSheet(
-        "QPushButton { background-color: #5f9cd3; color: white; border-radius: 5px; padding: 8px; font: 24px '庞门正道粗书体'; }"
+        "QPushButton { background-color: #5f9cd3; color: white; border-radius: 5px; padding: 8px; font: 20px '庞门正道粗书体'; }"
         "QPushButton:hover { background-color: #339af0; }"
         "QPushButton:pressed { background-color: #228be6; }");
 
@@ -180,6 +191,7 @@ DoctorMainWindow::DoctorMainWindow(QWidget *parent)
     connect(admissionStatusButton, &QPushButton::clicked, this, &DoctorMainWindow::onAdmissionStatusClicked);
     connect(registerInformationButton, &QPushButton::clicked, this, &DoctorMainWindow::onRegisterInformationClicked);
     connect(patientInformationButton, &QPushButton::clicked, this, &DoctorMainWindow::onPatientInformationClicked);
+    connect(doctorInformationButton, &QPushButton::clicked, this, &DoctorMainWindow::onDoctorInformationClicked);
     connect(punchAndAskForLeaveButton, &QPushButton::clicked, this, &DoctorMainWindow::onPunchAndAskForLeaveClicked);
     connect(receptionButton, &QPushButton::clicked, this, &DoctorMainWindow::onReceptionClicked);
 }
@@ -207,6 +219,13 @@ void DoctorMainWindow::onPatientInformationClicked()
     this->hide();
 }
 
+void DoctorMainWindow::onDoctorInformationClicked()
+{
+    DoctorInfoWindow *window = new DoctorInfoWindow(this);
+    window->show();
+    this->hide();
+}
+
 void DoctorMainWindow::onPunchAndAskForLeaveClicked()
 {
     PunchLeaveWindow *window = new PunchLeaveWindow(this);
@@ -219,4 +238,13 @@ void DoctorMainWindow::onReceptionClicked()
     ReceptionWindow *window = new ReceptionWindow(this);
     window->show();
     this->hide();
+}
+
+QString DoctorMainWindow::returnAccount()
+{
+    //returnAccount 是一个普通的成员函数，不是构造函数，无法直接访问构造函数的 parent 参数,所以用parent(),可以动态调用
+    LoginWindow *loginWindow = qobject_cast<LoginWindow *>(parent());
+    QString doctorAccount = loginWindow->account;
+    //qDebug() << "测试信息："<< doctorAccount;
+    return doctorAccount;
 }

@@ -29,6 +29,7 @@ class LoginWindow : public QMainWindow
 public:
     LoginWindow(QWidget *parent = nullptr);
     ~LoginWindow();
+    QString account;
 
 private slots:
     void onLoginClicked();
@@ -149,6 +150,8 @@ private:
     QLineEdit *patientBirthdateEdit;
     QLabel *patientNewPasswordLabel;
     QLineEdit *patientNewPasswordEdit;
+    QLabel *patientOldPasswordLabel;
+    QLineEdit *patientOldPasswordEdit;
 
     // 医生重置字段
     QLabel *doctorNameLabel;
@@ -161,6 +164,8 @@ private:
     QLineEdit *doctorAdminCodeEdit;
     QLabel *doctorNewPasswordLabel;
     QLineEdit *doctorNewPasswordEdit;
+    QLabel *doctorOldPasswordLabel;
+    QLineEdit *doctorOldPasswordEdit;
 
     QPushButton *submitButton;
     QPushButton *returnLoginButton;
