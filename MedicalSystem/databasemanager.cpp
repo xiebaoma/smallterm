@@ -176,7 +176,7 @@ QMap<QString,QVariant> databaseManager::makeQmapbyJson(const QString &filename){
         } else if (value.isBool()) {
             resultMap[key] = value.toBool();
         } else if (value.isNull()) {
-            resultMap[key] = NULL; // 空值
+            resultMap[key] = QVariant(); // 空值
         } else {
             qWarning() << "跳过复杂类型键:" << key;
         }
