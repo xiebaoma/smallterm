@@ -1,4 +1,4 @@
-#include"databaseManager.h"
+#include"databasemanager.h"
 #include<qvariant.h>
 bool databaseManager::openDatabase(const QString dbname){
     m_database = QSqlDatabase::addDatabase("QSQLITE");

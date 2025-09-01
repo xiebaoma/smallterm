@@ -1,4 +1,4 @@
-#include"sendAndReceive.h"
+#include"sendandreceive.h"
 #include <QUuid>
 // 8.140.225.6
 // 55000

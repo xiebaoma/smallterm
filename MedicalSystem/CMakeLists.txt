@@ -45,6 +45,18 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         resources.qrc
         databasemanager.h databasemanager.cpp
         sendandreceive.h sendandreceive.cpp
+        chatSrc/chatsysteminit.h chatSrc/chatsysteminit.cpp
+
+        chatSrc/messageclient.h chatSrc/messageclient.cpp
+        chatSrc/chatinitwindow.h chatSrc/chatinitwindow.cpp chatSrc/chatinitwindow.ui
+        chatSrc/chatmainwindow.h chatSrc/chatmainwindow.cpp chatSrc/chatmainwindow.ui
+
+
+
+
+
+
+
     )
 # Define target properties for Android with Qt 6 as:
 #    set_property(TARGET loginAndRegister APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR
