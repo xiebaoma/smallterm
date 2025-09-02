@@ -19,7 +19,7 @@ HealthAnalysisDialog::HealthAnalysisDialog(QWidget *parent)
     setWindowFlags(windowFlags() & ~Qt::WindowContextHelpButtonHint);
     setModal(true);
 
-    // 初始化按钮组，不设置父对象
+    // 初始化按钮组
     optionGroup->setExclusive(true);
 
     // 连接信号槽
@@ -28,7 +28,7 @@ HealthAnalysisDialog::HealthAnalysisDialog(QWidget *parent)
     connect(ui->submitButton, &QPushButton::clicked, this, &HealthAnalysisDialog::onSubmitButtonClicked);
     connect(ui->closeButton, &QPushButton::clicked, this, &HealthAnalysisDialog::accept);
 
-    // 使用Qt5连接语法避免问题
+    // 连接健康分析信号
     connect(healthAnalysis, &HealthAnalysis::adviceReady, this, &HealthAnalysisDialog::onAdviceReady);
     connect(healthAnalysis, &HealthAnalysis::apiError, this, &HealthAnalysisDialog::onApiError);
 
@@ -60,7 +60,7 @@ void HealthAnalysisDialog::cleanupOptions()
         // 不要在这里删除button，因为布局会管理它们
     }
 
-    // 清理布局中的项目
+    // 清理布局中的项目 - 注意：optionsLayout现在是verticalLayout_4的子布局
     if (ui->optionsLayout) {
         QLayoutItem* item;
         while ((item = ui->optionsLayout->takeAt(0)) != nullptr) {
@@ -96,7 +96,7 @@ void HealthAnalysisDialog::showQuestion(int index)
     // 添加新选项
     for (int i = 0; i < question.options.size(); ++i) {
         qDebug() << "Creating option" << i << ":" << question.options[i].text;
-        QRadioButton *radio = new QRadioButton(question.options[i].text, this);
+        QRadioButton *radio = new QRadioButton(question.options[i].text);
 
         // 设置样式
         radio->setStyleSheet(
@@ -131,16 +131,13 @@ void HealthAnalysisDialog::showQuestion(int index)
         if (userAnswers[index] == i) {
             radio->setChecked(true);
         }
-
-        // 确保按钮可见
-        radio->show();
     }
 
     // 添加弹性空间
     ui->optionsLayout->addStretch();
 
     // 强制更新布局
-    ui->optionsLayout->update();
+    ui->scrollAreaWidgetContents->adjustSize();
     ui->scrollArea->viewport()->update();
 
     updateNavigationButtons();

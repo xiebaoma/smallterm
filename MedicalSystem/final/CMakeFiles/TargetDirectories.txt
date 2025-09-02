@@ -1,0 +1,9 @@
+E:/QtProject/final/SmallTerm/MedicalSystem/final/CMakeFiles/MedicalSystem.dir
+E:/QtProject/final/SmallTerm/MedicalSystem/final/CMakeFiles/edit_cache.dir
+E:/QtProject/final/SmallTerm/MedicalSystem/final/CMakeFiles/rebuild_cache.dir
+E:/QtProject/final/SmallTerm/MedicalSystem/final/CMakeFiles/list_install_components.dir
+E:/QtProject/final/SmallTerm/MedicalSystem/final/CMakeFiles/install.dir
+E:/QtProject/final/SmallTerm/MedicalSystem/final/CMakeFiles/install/local.dir
+E:/QtProject/final/SmallTerm/MedicalSystem/final/CMakeFiles/install/strip.dir
+E:/QtProject/final/SmallTerm/MedicalSystem/final/CMakeFiles/MedicalSystem_autogen_timestamp_deps.dir
+E:/QtProject/final/SmallTerm/MedicalSystem/final/CMakeFiles/MedicalSystem_autogen.dir

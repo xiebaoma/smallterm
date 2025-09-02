@@ -4,4 +4,7 @@
         <file>fonts/Regattia-Bold.otf</file>
         <file>fonts/庞门正道粗书体.ttf</file>
     </qresource>
+    <qresource prefix="/new/prefix1">
+        <file>pimages/OIP-C (1).jpg</file>
+    </qresource>
 </RCC>
