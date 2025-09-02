@@ -2,7 +2,7 @@
 #include "loginwindow.h"
 #include <QFontDatabase>
 #include <QDebug>
-
+#include "./chatSrc/chatsysteminit.h"
 DoctorMainWindow::DoctorMainWindow(QWidget *parent)
     : QMainWindow(parent)
 {
@@ -144,7 +144,7 @@ DoctorMainWindow::DoctorMainWindow(QWidget *parent)
         "QPushButton:hover { background-color: #339af0; }"
         "QPushButton:pressed { background-color: #228be6; }");
 
-    doctorInformationButton = new QPushButton("个人信息修改", buttonWidget);
+    doctorInformationButton = new QPushButton("个人信息", buttonWidget);
     formLayout->addRow(doctorInformationButton);
     doctorInformationButton->setFixedSize(334, 64);
     doctorInformationButton->setStyleSheet(
@@ -194,9 +194,18 @@ DoctorMainWindow::DoctorMainWindow(QWidget *parent)
     connect(doctorInformationButton, &QPushButton::clicked, this, &DoctorMainWindow::onDoctorInformationClicked);
     connect(punchAndAskForLeaveButton, &QPushButton::clicked, this, &DoctorMainWindow::onPunchAndAskForLeaveClicked);
     connect(receptionButton, &QPushButton::clicked, this, &DoctorMainWindow::onReceptionClicked);
+    connect(chatButton, &QPushButton::clicked, this, &DoctorMainWindow::onChatClicked);
 }
 
 DoctorMainWindow::~DoctorMainWindow() {}
+
+//医患沟通按钮
+void DoctorMainWindow::onChatClicked(){
+    qDebug() << "clicked";
+    // 使用 new 创建对象，确保生命周期
+    ChatSystemInit *chatinit = new ChatSystemInit(DoctorMainWindow::returnAccount(), "Doctor", this);
+    qDebug() << "after";
+}
 
 void DoctorMainWindow::onAdmissionStatusClicked()
 {

@@ -50,6 +50,7 @@ private slots:
     void onDoctorInformationClicked();
     void onPunchAndAskForLeaveClicked();
     void onReceptionClicked();
+    void onChatClicked();
 
 private:
 
@@ -140,7 +141,7 @@ public:
     DoctorInfoWindow(QWidget *parent = nullptr);
 
 private slots:
-    void returnMainWindow();
+
 
     void onSocketConnected();
     void onSocketDisconnected();
@@ -151,10 +152,6 @@ private slots:
 
 private:
     QLabel *employeeIDLabel;
-    QLabel *departmentLabel;
-    QLabel *workTimeLabel;
-    QLabel *registeredFeeLabel;
-    QLabel *doctorPhotoLabel;
     QLineEdit *employeeIDEdit;
     QLineEdit *departmentEdit;
     QLineEdit *workTimeEdit;
