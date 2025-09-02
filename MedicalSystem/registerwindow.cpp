@@ -45,6 +45,13 @@ RegisterWindow::RegisterWindow(QWidget *parent)
     patientNameEdit->setStyleSheet("QLineEdit { border: 1px solid #ccc; border-radius: 5px; padding: 5px; }");
     patientLayout->addRow(patientNameLabel, patientNameEdit);
 
+    patientUsernameLabel = new QLabel("用户名:", centralWidget);
+    patientUsernameLabel->setStyleSheet("font: 14px 'Arial'; color: #333;");
+    patientUsernameEdit = new QLineEdit(centralWidget);
+    patientUsernameEdit->setPlaceholderText("请输入用户名");
+    patientUsernameEdit->setStyleSheet("QLineEdit { border: 1px solid #ccc; border-radius: 5px; padding: 5px; }");
+    patientLayout->addRow(patientUsernameLabel, patientUsernameEdit);
+
     patientPasswordLabel = new QLabel("密码:", centralWidget);
     patientPasswordLabel->setStyleSheet("font: 14px 'Arial'; color: #333;");
     patientPasswordEdit = new QLineEdit(centralWidget);
@@ -102,6 +109,13 @@ RegisterWindow::RegisterWindow(QWidget *parent)
     doctorNameEdit->setPlaceholderText("请输入姓名");
     doctorNameEdit->setStyleSheet("QLineEdit { border: 1px solid #ccc; border-radius: 5px; padding: 5px; }");
     doctorLayout->addRow(doctorNameLabel, doctorNameEdit);
+
+    doctorUsernameLabel = new QLabel("用户名:", centralWidget);
+    doctorUsernameLabel->setStyleSheet("font: 14px 'Arial'; color: #333;");
+    doctorUsernameEdit = new QLineEdit(centralWidget);
+    doctorUsernameEdit->setPlaceholderText("请输入用户名");
+    doctorUsernameEdit->setStyleSheet("QLineEdit { border: 1px solid #ccc; border-radius: 5px; padding: 5px; }");
+    doctorLayout->addRow(doctorUsernameLabel, doctorUsernameEdit);
 
     doctorPasswordLabel = new QLabel("密码:", centralWidget);
     doctorPasswordLabel->setStyleSheet("font: 14px 'Arial'; color: #333;");
@@ -180,12 +194,6 @@ RegisterWindow::RegisterWindow(QWidget *parent)
     connect(submitButton, &QPushButton::clicked, this, &RegisterWindow::onSubmitClicked);
     connect(returnLoginButton, &QPushButton::clicked, this, &RegisterWindow::onBackToLoginClicked);
     connect(photoButton, &QPushButton::clicked, this, &RegisterWindow::onSelectPhoto);
-
-    //数据库连接槽函数
-    tcpSocket = new QTcpSocket(this);
-    connect(tcpSocket, &QTcpSocket::connected, this, &RegisterWindow::onSocketConnected);
-    connect(tcpSocket, &QTcpSocket::disconnected, this, &RegisterWindow::onSocketDisconnected);
-    connect(tcpSocket, &QTcpSocket::errorOccurred, this, &RegisterWindow::onSocketError);
 }
 
 RegisterWindow::~RegisterWindow()
@@ -208,10 +216,11 @@ void RegisterWindow::onSelectPhoto()
 void RegisterWindow::onSubmitClicked()
 {
     QString role = roleCombo->currentText();
-    QMap<QString, QVariant> variantMap;
+    QMap<QString, QString> parameters;
 
     if (role == "患者") {
         QString name = patientNameEdit->text();
+        QString username = patientUsernameEdit->text();
         QString password = patientPasswordEdit->text();
         QString confirmPassword = patientConfirmPasswordEdit->text();
         QString birthdate = patientBirthdateEdit->text();
@@ -220,7 +229,7 @@ void RegisterWindow::onSubmitClicked()
         QString email = patientEmailEdit->text();
 
         // 验证空输入
-        if (name.isEmpty()  || password.isEmpty() || confirmPassword.isEmpty() ||
+        if (name.isEmpty() || username.isEmpty() || password.isEmpty() || confirmPassword.isEmpty() ||
             birthdate.isEmpty() || idcard.isEmpty() || phone.isEmpty() || email.isEmpty()) {
             QMessageBox::warning(this, "输入错误", "所有字段均为必填项！");
             return;
@@ -253,17 +262,18 @@ void RegisterWindow::onSubmitClicked()
             return;
         }
 
-        // 将患者输入数据组织成 QMap
-        variantMap["register_doctor"]= "1";
-        variantMap["name"] = name;
-        variantMap["password"] = password;
-        variantMap["birth_date"] = birthdate;
-        variantMap["id_card"] = idcard;
-        variantMap["phone"] = phone;
-        variantMap["email"] = email;
+        // 收集参数
+        parameters["table_name"]= "doctors";
+        parameters["name"] = name;
+        parameters["password"] = password;
+        parameters["birth_date"] = birthdate;
+        parameters["id_card"] = idcard;
+        parameters["phone"] = phone;
+        parameters["email"] = email;
 
     } else {
         QString name = doctorNameEdit->text();
+        QString username = doctorUsernameEdit->text();
         QString password = doctorPasswordEdit->text();
         QString confirmPassword = doctorConfirmPasswordEdit->text();
         QString employeeId = doctorEmployeeIdEdit->text();
@@ -271,7 +281,7 @@ void RegisterWindow::onSubmitClicked()
         QString photoPath = doctorPhotoEdit->text();
 
         // 验证空输入
-        if (name.isEmpty()  || password.isEmpty() || confirmPassword.isEmpty() ||
+        if (name.isEmpty() || username.isEmpty() || password.isEmpty() || confirmPassword.isEmpty() ||
             employeeId.isEmpty() || department.isEmpty()) {
             QMessageBox::warning(this, "输入错误", "除照片外，所有字段均为必填项！");
             return;
@@ -283,104 +293,44 @@ void RegisterWindow::onSubmitClicked()
             return;
         }
 
-        // 将医生输入数据组织成 QMap
-        variantMap["register_patient"] = "1";
-        variantMap["name"] = name;
-        variantMap["password"] = password;
-        variantMap["employee_id"] = employeeId;
-        variantMap["department"] = department;
+        // 收集参数
+        parameters["table_name"] = "patients";
+        parameters["name"] = name;
+        parameters["password"] = password;
+        parameters["employee_id"] = employeeId;
+        parameters["department"] = department;
         if (!photoPath.isEmpty()) {
-            variantMap["photo_path"] = photoPath;
+            parameters["photo_path"] = photoPath;
         }
 
     }
-//文件格式转换与数据库连接
+    //文件格式转换与数据库连接
+
+    // 将用户输入数据组织成 QMap
+    QMap<QString, QVariant> variantMap;
+    for (auto it = parameters.constBegin(); it != parameters.constEnd(); ++it) {
+        variantMap.insert(it.key(), QVariant(it.value()));
+    }
 
     // 将 QMap 转换为 JSON 格式的 QByteArray
     QJsonObject jsonObject = QJsonObject::fromVariantMap(variantMap);
     QJsonDocument jsonDocument(jsonObject);
     QByteArray dataToSend = jsonDocument.toJson(QJsonDocument::Compact);
 
-    QString serverAddress = "8.140.225.6";
-    quint16 port = 55000;
-    qDebug() << "发送的 JSON 数据:" << QString(dataToSend);
-
-    if (sendJsonData(tcpSocket, serverAddress, port, dataToSend, "login.json")) {
-        qDebug() << "数据发送成功";
-
-        QByteArray responseData = readResponse(tcpSocket);
-        if (!responseData.isEmpty()) {
-            qDebug() << "收到服务器响应:" << QString(responseData);
-
-            QJsonDocument jsonResponse = QJsonDocument::fromJson(responseData);
-            if (jsonResponse.isNull() || !jsonResponse.isObject()) {
-                qDebug() << "响应解析失败，收到数据:" << QString(responseData);
-                qDebug() << "响应十六进制数据:" << responseData.toHex();
-                QMessageBox::critical(this, "服务器响应错误", "无效响应格式");
-                tcpSocket->disconnectFromHost();
-                return;
-            }
-
-            QJsonObject responseObject = jsonResponse.object();
-            qDebug() << "解析后的 JSON 对象:" << responseObject;
-            QString status = responseObject.value("status").toString();
-            QString message = responseObject.value("error").toString();
-
-            if (status == "success") {
-                QMessageBox::information(this, "注册成功", "欢迎！注册成功");
-
-            } else {
-                QMessageBox::warning(this, "注册失败", message.isEmpty() ? "未知错误" : message);
-            }
-        } else {
-            qDebug() << "读取响应失败，错误:" << tcpSocket->errorString();
-            QMessageBox::critical(this, "网络错误", "未收到服务器响应，错误：" + tcpSocket->errorString());
-        }
-
-        tcpSocket->disconnectFromHost();
+    // 发送 JSON 数据到服务器
+    QString serverAddress = "8.140.225.6"; // 服务器地址
+    quint16 port = 55000; // 服务器端口
+    if (sendJsonData(serverAddress, port, dataToSend, "doctor.json")) {
+        qDebug() << "JSON 数据发送成功";
     } else {
-        qDebug() << "数据发送失败，错误:" << tcpSocket->errorString();
-        QMessageBox::critical(this, "网络错误", "数据发送失败：" + tcpSocket->errorString());
+        qDebug() << "JSON 数据发送失败";
     }
-}
 
+    QMessageBox::information(this,"注册成功","恭喜，已注册");
+}
 
 void RegisterWindow::onBackToLoginClicked()
 {
     parentWidget()->show();
     this->close();
-}
-
-void LoginWindow::onSocketConnected()
-{
-    qDebug() << "Successfully connected to the server.";
-    // 可以在这里做一些界面提示，比如状态栏信息
-}
-
-void LoginWindow::onSocketDisconnected()
-{
-    qDebug() << "Disconnected from the server.";
-}
-
-void LoginWindow::onSocketError(QAbstractSocket::SocketError socketError) {
-    QString errorMsg;
-    switch (socketError) {
-    case QAbstractSocket::RemoteHostClosedError:
-        errorMsg = "服务器关闭了连接，检查是否已接收响应";
-        if (!tcpSocket->readAll().isEmpty()) {
-            qDebug() << "忽略 RemoteHostClosedError，缓冲区仍有数据";
-            return;
-        }
-        break;
-    case QAbstractSocket::ConnectionRefusedError:
-        errorMsg = "连接被拒绝，请确认服务器地址和端口";
-        break;
-    default:
-        errorMsg = "网络错误：" + tcpSocket->errorString();
-        break;
-    }
-    qDebug() << "Socket error:" << socketError << ", 描述:" << tcpSocket->errorString();
-    qDebug() << "Socket 状态:" << tcpSocket->state();
-    qDebug() << "缓冲区数据:" << QString(tcpSocket->readAll());
-    QMessageBox::critical(this, "网络错误", errorMsg);
 }

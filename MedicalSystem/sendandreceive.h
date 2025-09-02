@@ -12,8 +12,5 @@
 #include <QString>
 #include <QByteArray>
 
-bool sendJsonData(QTcpSocket* socket, const QString &serverAddress, quint16 port,
-                  const QByteArray &jsonData, const QString &fileName); ;
-QByteArray readResponse(QTcpSocket* socket);
-
+bool sendJsonData(const QString &serverAddress, quint16 port, const QByteArray &jsonData, const QString &fileName);
 #endif // SEND_AND_RECEIVE_H

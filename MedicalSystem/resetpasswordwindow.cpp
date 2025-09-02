@@ -164,12 +164,6 @@ ResetPasswordWindow::ResetPasswordWindow(QWidget *parent)
     connect(roleCombo, &QComboBox::currentTextChanged, this, &ResetPasswordWindow::onRoleChanged);
     connect(submitButton, &QPushButton::clicked, this, &ResetPasswordWindow::onSubmitClicked);
     connect(returnLoginButton, &QPushButton::clicked, this, &ResetPasswordWindow::onBackToLoginClicked);
-
-    //数据库连接槽函数
-    tcpSocket = new QTcpSocket(this);
-    connect(tcpSocket, &QTcpSocket::connected, this, &ResetPasswordWindow::onSocketConnected);
-    connect(tcpSocket, &QTcpSocket::disconnected, this, &ResetPasswordWindow::onSocketDisconnected);
-    connect(tcpSocket, &QTcpSocket::errorOccurred, this, &ResetPasswordWindow::onSocketError);
 }
 
 ResetPasswordWindow::~ResetPasswordWindow()
@@ -184,7 +178,7 @@ void ResetPasswordWindow::onRoleChanged(const QString &role)
 void ResetPasswordWindow::onSubmitClicked()
 {
     QString role = roleCombo->currentText();
-    QMap<QString, QVariant> parameters;
+    QMap<QString, QString> parameters;
     QString dirPath = "F:/CODE/QtProject/HospitalDatabase/";
 
     QDir dir(dirPath);
@@ -234,6 +228,21 @@ void ResetPasswordWindow::onSubmitClicked()
         parameters["old_password"] = oldPassword;
         parameters["new_password"] = newPassword;
 
+        // 保存到文件
+        QString filename = "patient_parameters.txt";
+        QFile file(dirPath + filename);
+        if (file.open(QIODevice::Append | QIODevice::Text)) {
+            QTextStream out(&file);
+            out << "---- 新记录 ----\n";
+            for (auto it = parameters.constBegin(); it != parameters.constEnd(); ++it) {
+                out << it.key() << ": " << it.value() << "\n";
+            }
+            file.close();
+            QMessageBox::information(this, "保存成功", "参数已保存到 " + dirPath + filename);
+        } else {
+            QMessageBox::warning(this, "保存失败", "无法写入文件 " + dirPath + filename + ": " + file.errorString());
+            return;
+        }
     } else {
         QString name = doctorNameEdit->text();
         QString employeeId = doctorEmployeeIdEdit->text();
@@ -264,91 +273,32 @@ void ResetPasswordWindow::onSubmitClicked()
 
     }
     //文件格式转换与数据库连接
+
+    // 将用户输入数据组织成 QMap
+    QMap<QString, QVariant> variantMap;
+    for (auto it = parameters.constBegin(); it != parameters.constEnd(); ++it) {
+        variantMap.insert(it.key(), QVariant(it.value()));
+    }
+
     // 将 QMap 转换为 JSON 格式的 QByteArray
-    QJsonObject jsonObject = QJsonObject::fromVariantMap(parameters);
+    QJsonObject jsonObject = QJsonObject::fromVariantMap(variantMap);
     QJsonDocument jsonDocument(jsonObject);
     QByteArray dataToSend = jsonDocument.toJson(QJsonDocument::Compact);
 
-    QString serverAddress = "8.140.225.6";
-    quint16 port = 55000;
-    qDebug() << "发送的 JSON 数据:" << QString(dataToSend);
-
-    if (sendJsonData(tcpSocket, serverAddress, port, dataToSend, "login.json")) {
-        qDebug() << "数据发送成功";
-
-        QByteArray responseData = readResponse(tcpSocket);
-        if (!responseData.isEmpty()) {
-            qDebug() << "收到服务器响应:" << QString(responseData);
-
-            QJsonDocument jsonResponse = QJsonDocument::fromJson(responseData);
-            if (jsonResponse.isNull() || !jsonResponse.isObject()) {
-                qDebug() << "响应解析失败，收到数据:" << QString(responseData);
-                qDebug() << "响应十六进制数据:" << responseData.toHex();
-                QMessageBox::critical(this, "服务器响应错误", "无效响应格式");
-                tcpSocket->disconnectFromHost();
-                return;
-            }
-
-            QJsonObject responseObject = jsonResponse.object();
-            qDebug() << "解析后的 JSON 对象:" << responseObject;
-            QString status = responseObject.value("status").toString();
-            QString message = responseObject.value("error").toString();
-
-            if (status == "success") {
-                QMessageBox::information(this, "修改成功", "欢迎！修改成功");
-
-            } else {
-                QMessageBox::warning(this, "修改失败", message.isEmpty() ? "未知错误" : message);
-            }
-        } else {
-            qDebug() << "读取响应失败，错误:" << tcpSocket->errorString();
-            QMessageBox::critical(this, "网络错误", "未收到服务器响应，错误：" + tcpSocket->errorString());
-        }
-
-        tcpSocket->disconnectFromHost();
+    // 发送 JSON 数据到服务器
+    QString serverAddress = "8.140.225.6"; // 服务器地址
+    quint16 port = 55000; // 服务器端口
+    if (sendJsonData(serverAddress, port, dataToSend, "doctor.json")) {
+        qDebug() << "JSON 数据发送成功";
     } else {
-        qDebug() << "数据发送失败，错误:" << tcpSocket->errorString();
-        QMessageBox::critical(this, "网络错误", "数据发送失败：" + tcpSocket->errorString());
+        qDebug() << "JSON 数据发送失败";
     }
 
+    QMessageBox::information(this, "重置成功", "医生密码重置成功");
 }
 
 void ResetPasswordWindow::onBackToLoginClicked()
 {
     parentWidget()->show();
     this->close();
-}
-
-void ResetPasswordWindow::onSocketConnected()
-{
-    qDebug() << "Successfully connected to the server.";
-    // 可以在这里做一些界面提示，比如状态栏信息
-}
-
-void ResetPasswordWindow::onSocketDisconnected()
-{
-    qDebug() << "Disconnected from the server.";
-}
-
-void ResetPasswordWindow::onSocketError(QAbstractSocket::SocketError socketError) {
-    QString errorMsg;
-    switch (socketError) {
-    case QAbstractSocket::RemoteHostClosedError:
-        errorMsg = "服务器关闭了连接，检查是否已接收响应";
-        if (!tcpSocket->readAll().isEmpty()) {
-            qDebug() << "忽略 RemoteHostClosedError，缓冲区仍有数据";
-            return;
-        }
-        break;
-    case QAbstractSocket::ConnectionRefusedError:
-        errorMsg = "连接被拒绝，请确认服务器地址和端口";
-        break;
-    default:
-        errorMsg = "网络错误：" + tcpSocket->errorString();
-        break;
-    }
-    qDebug() << "Socket error:" << socketError << ", 描述:" << tcpSocket->errorString();
-    qDebug() << "Socket 状态:" << tcpSocket->state();
-    qDebug() << "缓冲区数据:" << QString(tcpSocket->readAll());
-    QMessageBox::critical(this, "网络错误", errorMsg);
 }

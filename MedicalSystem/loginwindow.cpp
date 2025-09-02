@@ -136,6 +136,7 @@ LoginWindow::LoginWindow(QWidget *parent)
     connect(tcpSocket, &QTcpSocket::connected, this, &LoginWindow::onSocketConnected);
     connect(tcpSocket, &QTcpSocket::disconnected, this, &LoginWindow::onSocketDisconnected);
     connect(tcpSocket, &QTcpSocket::errorOccurred, this, &LoginWindow::onSocketError);
+    connect(tcpSocket, &QTcpSocket::readyRead, this, &LoginWindow::onSocketReadyRead);
 }
 
 LoginWindow::~LoginWindow()
@@ -168,73 +169,68 @@ void LoginWindow::onRoleChanged(const QString &role)
     }
 }
 
-void LoginWindow::onLoginClicked() {
+void LoginWindow::onLoginClicked()
+{
     QString role = roleCombo->currentText();
-    QString username = accountEdit->text();
+    account = accountEdit->text();
     QString password = passwordEdit->text();
 
-    if (username.isEmpty() || password.isEmpty()) {
+    //格式验证逻辑，后续账号改成手机号和工号的验证
+    if (account.isEmpty() || password.isEmpty()) {
         QMessageBox::warning(this, "输入错误", "账号或密码不能为空！");
         return;
     }
+    /*
+    if(account.length()<3){
+        QMessageBox::warning(this,"输入格式错误","账号长度不能小于3位");
+    }
+    if(password.length()<6){
+        QMessageBox::warning(this,"输入格式错误","密码长度不能小于6位");
+    }
+    */
 
+    //文件格式转换与数据库连接
+
+    // 将用户输入数据组织成 QMap
+    QMap<QString, QString> parameters;
+    parameters["table_name"] = "users";
+    parameters["account"] = account;
+    parameters["password"] = password;
     QMap<QString, QVariant> variantMap;
-    variantMap["login"] = "true";
-    variantMap["username"] = username;
-    variantMap["password_hash"] = password;
+    for (auto it = parameters.constBegin(); it != parameters.constEnd(); ++it) {
+        variantMap.insert(it.key(), QVariant(it.value()));
+    }
 
+    // 将 QMap 转换为 JSON 格式的 QByteArray
     QJsonObject jsonObject = QJsonObject::fromVariantMap(variantMap);
     QJsonDocument jsonDocument(jsonObject);
     QByteArray dataToSend = jsonDocument.toJson(QJsonDocument::Compact);
 
-    QString serverAddress = "8.140.225.6";
-    quint16 port = 55000;
-    qDebug() << "发送的 JSON 数据:" << QString(dataToSend);
-
-    if (sendJsonData(tcpSocket, serverAddress, port, dataToSend, "login.json")) {
-        qDebug() << "数据发送成功";
-
-        QByteArray responseData = readResponse(tcpSocket);
-        if (!responseData.isEmpty()) {
-            qDebug() << "收到服务器响应:" << QString(responseData);
-
-            QJsonDocument jsonResponse = QJsonDocument::fromJson(responseData);
-            if (jsonResponse.isNull() || !jsonResponse.isObject()) {
-                qDebug() << "响应解析失败，收到数据:" << QString(responseData);
-                qDebug() << "响应十六进制数据:" << responseData.toHex();
-                QMessageBox::critical(this, "服务器响应错误", "无效响应格式");
-                tcpSocket->disconnectFromHost();
-                return;
-            }
-
-            QJsonObject responseObject = jsonResponse.object();
-            qDebug() << "解析后的 JSON 对象:" << responseObject;
-            QString status = responseObject.value("status").toString();
-            QString message = responseObject.value("error").toString();
-
-            if (status == "success") {
-                QMessageBox::information(this, "登录成功", "欢迎！进入主页面（角色：" + role + "）");
-                if (role == "医生") {
-                    jumpToDoctorWindow();
-                } else {
-                    jumpToPatientWindow();
-                }
-            } else {
-                QMessageBox::warning(this, "登录失败", message.isEmpty() ? "未知错误" : message);
-            }
-        } else {
-            qDebug() << "读取响应失败，错误:" << tcpSocket->errorString();
-            QMessageBox::critical(this, "网络错误", "未收到服务器响应，错误：" + tcpSocket->errorString());
-        }
-
-        tcpSocket->disconnectFromHost();
+    // 发送 JSON 数据到服务器
+    QString serverAddress = "8.140.225.6"; // 服务器地址
+    quint16 port = 55000; // 服务器端口
+    if (sendJsonData(serverAddress, port, dataToSend, "doctor.json")) {
+        qDebug() << "JSON 数据发送成功";
     } else {
-        qDebug() << "数据发送失败，错误:" << tcpSocket->errorString();
-        QMessageBox::critical(this, "网络错误", "数据发送失败：" + tcpSocket->errorString());
+        qDebug() << "JSON 数据发送失败";
     }
+
+    // TODO: 患者：验证手机号和密码
+    // TODO: 医生：验证工号和密码
+    // 登录信息
+
+    //TODO：验证失败
+    //跳转到患者/医生界面
+    if(role == "医生"){
+        LoginWindow::jumpToDoctorWindow();
+    }
+
+    if(role == "患者"){
+        LoginWindow::jumpToPatientWindow();
+    }
+
+
 }
-
-
 
 void LoginWindow::onRegisterClicked()
 {
@@ -275,26 +271,40 @@ void LoginWindow::onSocketDisconnected()
     qDebug() << "Disconnected from the server.";
 }
 
-void LoginWindow::onSocketError(QAbstractSocket::SocketError socketError) {
-    QString errorMsg;
-    switch (socketError) {
-    case QAbstractSocket::RemoteHostClosedError:
-        errorMsg = "服务器关闭了连接，检查是否已接收响应";
-        if (!tcpSocket->readAll().isEmpty()) {
-            qDebug() << "忽略 RemoteHostClosedError，缓冲区仍有数据";
-            return;
-        }
-        break;
-    case QAbstractSocket::ConnectionRefusedError:
-        errorMsg = "连接被拒绝，请确认服务器地址和端口";
-        break;
-    default:
-        errorMsg = "网络错误：" + tcpSocket->errorString();
-        break;
-    }
-    qDebug() << "Socket error:" << socketError << ", 描述:" << tcpSocket->errorString();
-    qDebug() << "Socket 状态:" << tcpSocket->state();
-    qDebug() << "缓冲区数据:" << QString(tcpSocket->readAll());
-    QMessageBox::critical(this, "网络错误", errorMsg);
+void LoginWindow::onSocketError(QAbstractSocket::SocketError socketError)
+{
+    Q_UNUSED(socketError);
+    QMessageBox::critical(this, "网络错误", "发生套接字错误：" + tcpSocket->errorString());
+    qDebug() << "Socket error:" << tcpSocket->errorString();
 }
 
+void LoginWindow::onSocketReadyRead()
+{
+    // 从服务器接收数据
+    QByteArray responseData = tcpSocket->readAll();
+    qDebug() << "Server response:" << responseData;
+
+    // 解析服务器返回的 JSON 数据
+    QJsonDocument jsonResponse = QJsonDocument::fromJson(responseData);
+    if (jsonResponse.isNull() || !jsonResponse.isObject()) {
+        QMessageBox::critical(this, "服务器响应错误", "服务器返回了无效数据。");
+        return;
+    }
+
+    QJsonObject responseObject = jsonResponse.object();
+    bool success = responseObject.value("success").toBool();
+    QString message = responseObject.value("message").toString();
+
+    // 根据服务器返回的 success 字段判断登录是否成功
+    if (success) {
+        QMessageBox::information(this, "登录成功", "欢迎！进入主页面（角色：" + roleCombo->currentText() + "）");
+        if(roleCombo->currentText() == "医生"){
+            jumpToDoctorWindow();
+        } else {
+            jumpToPatientWindow();
+        }
+        this->hide();
+    } else {
+        QMessageBox::warning(this, "登录失败", message);
+    }
+}
