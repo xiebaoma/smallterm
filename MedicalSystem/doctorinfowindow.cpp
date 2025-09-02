@@ -170,10 +170,10 @@ void DoctorInfoWindow::onSubmitClicked()
 
     // 将医生输入数据组织成 QMap
     variantMap["information_doctor"] = "1";
-    variantMap["employee-id"] = newEmployeeID;
+    variantMap["employee_id"] = newEmployeeID;
     variantMap["department"] = newDepartment;
     variantMap["work_time"] = newWorkTime;
-    variantMap["register_fee"] =  newRegisteredFee;
+    variantMap["fee"] =  newRegisteredFee;
     if (!newPhotoPath.isEmpty()) {
         variantMap["photo_path"] = newPhotoPath;
     }
