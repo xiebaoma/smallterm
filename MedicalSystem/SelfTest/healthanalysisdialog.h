@@ -24,7 +24,6 @@ private slots:
     void onNextButtonClicked();
     void onPrevButtonClicked();
     void onSubmitButtonClicked();
-    void onCloseButtonClicked();  // 新增：关闭按钮的槽函数
     void onAdviceReady(const QString &advice);
     void onApiError(const QString &errorMessage);
 
