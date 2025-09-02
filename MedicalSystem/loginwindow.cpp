@@ -2,6 +2,7 @@
 #include "doctormainwindow.h"
 #include "mainwindow_patient.h"
 #include "./chatSrc/chatsysteminit.h"
+#include "./SelfTest/testinit.h"
 #include "sendandreceive.h"
 #include <QWidget>
 #include <QMessageBox>
@@ -98,6 +99,14 @@ LoginWindow::LoginWindow(QWidget *parent)
         "QPushButton:pressed { background-color: #808080; }");
     formLayout->addRow(resetPasswordButton);
 
+    // 健康自查按钮
+    testButton = new QPushButton("健康自查", centralWidget);
+    testButton->setStyleSheet(
+        "QPushButton { background-color: #9E9E9E; color: white; border-radius: 5px; padding: 8px; font: 14px 'Arial'; }"
+        "QPushButton:hover { background-color: #4A4A4A; }"
+        "QPushButton:pressed { background-color: #808080; }");
+    formLayout->addRow(testButton);
+
     // 医患沟通按钮（测试用）
     chatButton = new QPushButton("医患沟通", centralWidget);
     chatButton->setStyleSheet(
@@ -117,7 +126,7 @@ LoginWindow::LoginWindow(QWidget *parent)
     connect(registerButton, &QPushButton::clicked, this, &LoginWindow::onRegisterClicked);
     connect(resetPasswordButton, &QPushButton::clicked, this, &LoginWindow::onResetPasswordClicked);
     connect(roleCombo, &QComboBox::currentTextChanged, this, &LoginWindow::onRoleChanged);
-
+    connect(testButton,&QPushButton::clicked, this, &LoginWindow::onTestClicked);
 
     //医患沟通按钮测试
     connect(chatButton, &QPushButton::clicked, this, &LoginWindow::onChatClicked);
@@ -132,6 +141,13 @@ LoginWindow::LoginWindow(QWidget *parent)
 
 LoginWindow::~LoginWindow()
 {
+}
+
+void LoginWindow::onTestClicked(){
+    qDebug() << "clicked";
+    // 使用 new 创建对象，确保生命周期
+    TestInit *testinit = new TestInit();
+    qDebug() << "after";
 }
 
 void LoginWindow::onChatClicked(){
