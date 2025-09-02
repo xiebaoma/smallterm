@@ -67,9 +67,9 @@ DoctorInfoWindow::DoctorInfoWindow(QWidget *parent) : QMainWindow(parent)
         );
 
     QWidget *centralWidget = new QWidget(this);
-    QVBoxLayout *layout = new QVBoxLayout(centralWidget);
-    layout->setContentsMargins(20, 20, 20, 20);
-    layout->setSpacing(15);
+    QVBoxLayout *vlayout = new QVBoxLayout(centralWidget);
+    vlayout->setContentsMargins(20, 20, 20, 20);
+    vlayout->setSpacing(15);
 
     QFormLayout *mainLayout = new QFormLayout(centralWidget);
 
@@ -80,12 +80,12 @@ DoctorInfoWindow::DoctorInfoWindow(QWidget *parent) : QMainWindow(parent)
     employeeIDEdit->setStyleSheet("QLineEdit { border: 1px solid #ccc; border-radius: 5px; padding: 5px; }");
     mainLayout->addRow(employeeIDLabel, employeeIDEdit);
 
-    employeeIDLabel = new QLabel("科室:", centralWidget);
-    employeeIDLabel->setStyleSheet("font: 14px 'Arial'; color: #333;");
-    employeeIDEdit = new QLineEdit(centralWidget);
-    employeeIDEdit->setPlaceholderText("请输入新科室");
-    employeeIDEdit->setStyleSheet("QLineEdit { border: 1px solid #ccc; border-radius: 5px; padding: 5px; }");
-    mainLayout->addRow(employeeIDLabel, employeeIDEdit);
+    departmentLabel = new QLabel("科室:", centralWidget);
+    departmentLabel->setStyleSheet("font: 14px 'Arial'; color: #333;");
+    departmentEdit = new QLineEdit(centralWidget);
+    departmentEdit->setPlaceholderText("请输入新科室");
+    departmentEdit->setStyleSheet("QLineEdit { border: 1px solid #ccc; border-radius: 5px; padding: 5px; }");
+    mainLayout->addRow(departmentLabel, departmentEdit);
 
 
     workTimeLabel = new QLabel("上班时间:", centralWidget);
@@ -155,28 +155,28 @@ void DoctorInfoWindow::onSubmitClicked()
 {
     QMap<QString, QVariant> variantMap;
 
-        QString newEmployeeID = employeeIDEdit->text();
-        QString newDepartment = departmentEdit->text();
-        QString newWorkTime = workTimeEdit->text();
-        QString newRegisteredFee = registeredFeeEdit->text();
-        QString newPhotoPath = doctorPhotoEdit->text();
+    QString newEmployeeID = employeeIDEdit->text();
+    QString newDepartment = departmentEdit->text();
+    QString newWorkTime = workTimeEdit->text();
+    QString newRegisteredFee = registeredFeeEdit->text();
+    QString newPhotoPath = doctorPhotoEdit->text();
 
-        // 验证空输入
-        if (newEmployeeID.isEmpty()  || newDepartment.isEmpty() || newDepartment.isEmpty() ||
-            newRegisteredFee.isEmpty()) {
-            QMessageBox::warning(this, "输入错误", "除照片外，所有字段均为必填项！");
-            return;
-        }
+    // 验证空输入
+    if (newEmployeeID.isEmpty()  || newDepartment.isEmpty() || newDepartment.isEmpty() ||
+        newRegisteredFee.isEmpty()) {
+        QMessageBox::warning(this, "输入错误", "除照片外，所有字段均为必填项！");
+        return;
+    }
 
-        // 将医生输入数据组织成 QMap
-        variantMap["information_doctor"] = "1";
-        variantMap["employee-id"] = newEmployeeID;
-        variantMap["department"] = newDepartment;
-        variantMap["work_time"] = newWorkTime;
-        variantMap["register_fee"] =  newRegisteredFee;
-        if (!newPhotoPath.isEmpty()) {
-            variantMap["photo_path"] = newPhotoPath;
-        }
+    // 将医生输入数据组织成 QMap
+    variantMap["information_doctor"] = "1";
+    variantMap["employee-id"] = newEmployeeID;
+    variantMap["department"] = newDepartment;
+    variantMap["work_time"] = newWorkTime;
+    variantMap["register_fee"] =  newRegisteredFee;
+    if (!newPhotoPath.isEmpty()) {
+        variantMap["photo_path"] = newPhotoPath;
+    }
 
 
     //文件格式转换与数据库连接
