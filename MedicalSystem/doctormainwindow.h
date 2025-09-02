@@ -127,11 +127,23 @@ public:
     DoctorInfoWindow(QWidget *parent = nullptr);
 
 private slots:
-
+    void returnMainWindow();
 
 private:
     QLabel *employeeIDLabel;
+    QLabel *departmentLabel;
+    QLabel *workTimeLabel;
+    QLabel *registeredFeeLabel;
+    QLabel *doctorPhotoLabel;
     QLineEdit *employeeIDEdit;
+    QLineEdit *departmentEdit;
+    QLineEdit *workTimeEdit;
+    QLineEdit *registeredFeeEdit;
+    QLineEdit *doctorPhotoEdit;
+
+    QPushButton *photoButton;
+    QPushButton *submitButton;
+    QPushButton *returnButton;
 };
 
 

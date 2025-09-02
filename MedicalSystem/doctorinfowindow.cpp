@@ -66,9 +66,9 @@ DoctorInfoWindow::DoctorInfoWindow(QWidget *parent) : QMainWindow(parent)
         );
 
     QWidget *centralWidget = new QWidget(this);
-    QVBoxLayout *layout = new QVBoxLayout(centralWidget);
-    layout->setContentsMargins(20, 20, 20, 20);
-    layout->setSpacing(15);
+    QVBoxLayout *vlayout = new QVBoxLayout(centralWidget);
+    vlayout->setContentsMargins(20, 20, 20, 20);
+    vlayout->setSpacing(15);
 
     QFormLayout *mainLayout = new QFormLayout(centralWidget);
 
@@ -79,12 +79,65 @@ DoctorInfoWindow::DoctorInfoWindow(QWidget *parent) : QMainWindow(parent)
     employeeIDEdit->setStyleSheet("QLineEdit { border: 1px solid #ccc; border-radius: 5px; padding: 5px; }");
     mainLayout->addRow(employeeIDLabel, employeeIDEdit);
 
-    employeeIDLabel = new QLabel("科室:", centralWidget);
-    employeeIDLabel->setStyleSheet("font: 14px 'Arial'; color: #333;");
-    employeeIDEdit = new QLineEdit(centralWidget);
-    employeeIDEdit->setPlaceholderText("请输入新科室");
-    employeeIDEdit->setStyleSheet("QLineEdit { border: 1px solid #ccc; border-radius: 5px; padding: 5px; }");
-    mainLayout->addRow(employeeIDLabel, employeeIDEdit);
+    departmentLabel = new QLabel("科室:", centralWidget);
+    departmentLabel->setStyleSheet("font: 14px 'Arial'; color: #333;");
+    departmentEdit = new QLineEdit(centralWidget);
+    departmentEdit->setPlaceholderText("请输入新科室");
+    departmentEdit->setStyleSheet("QLineEdit { border: 1px solid #ccc; border-radius: 5px; padding: 5px; }");
+    mainLayout->addRow(departmentLabel, departmentEdit);
 
+
+    workTimeLabel = new QLabel("上班时间:", centralWidget);
+    workTimeLabel->setStyleSheet("font: 14px 'Arial'; color: #333;");
+    workTimeEdit = new QLineEdit(centralWidget);
+    workTimeEdit->setPlaceholderText("请输入上班时间");
+    workTimeEdit->setStyleSheet("QLineEdit { border: 1px solid #ccc; border-radius: 5px; padding: 5px; }");
+    mainLayout->addRow(workTimeLabel, workTimeEdit);
+
+    registeredFeeLabel = new QLabel("挂号费用:", centralWidget);
+    registeredFeeLabel->setStyleSheet("font: 14px 'Arial'; color: #333;");
+    registeredFeeEdit = new QLineEdit(centralWidget);
+    registeredFeeEdit->setPlaceholderText("挂号费用");
+    registeredFeeEdit->setStyleSheet("QLineEdit { border: 1px solid #ccc; border-radius: 5px; padding: 5px; }");
+    mainLayout->addRow(registeredFeeLabel, registeredFeeEdit);
+
+    doctorPhotoLabel = new QLabel("照片:", centralWidget);
+    doctorPhotoLabel->setStyleSheet("font: 14px 'Arial'; color: #333;");
+    doctorPhotoEdit = new QLineEdit(centralWidget);
+    doctorPhotoEdit->setPlaceholderText("选择照片文件");
+    doctorPhotoEdit->setStyleSheet("QLineEdit { border: 1px solid #ccc; border-radius: 5px; padding: 5px; }");
+    photoButton = new QPushButton("选择", centralWidget);
+    photoButton->setStyleSheet(
+        "QPushButton { background-color: #6c757d; color: white; border-radius: 5px; padding: 8px; font: 14px 'Arial'; }"
+        "QPushButton:hover { background-color: #5a6268; }"
+        "QPushButton:pressed { background-color: #4b545c; }");
+    QHBoxLayout *photoLayout = new QHBoxLayout();
+    photoLayout->addWidget(doctorPhotoEdit);
+    photoLayout->addWidget(photoButton);
+    mainLayout->addRow(doctorPhotoLabel, photoLayout);
+
+    submitButton = new QPushButton("选择", centralWidget);
+    submitButton->setStyleSheet(
+        "QPushButton { background-color: #6c757d; color: white; border-radius: 5px; padding: 8px; font: 14px 'Arial'; }"
+        "QPushButton:hover { background-color: #5a6268; }"
+        "QPushButton:pressed { background-color: #4b545c; }");
+    mainLayout->addRow(submitButton);
+
+    returnButton = new QPushButton("返回", centralWidget);
+    mainLayout->addRow(returnButton);
+
+    vlayout->addStretch();
+    vlayout->addLayout(mainLayout);
+    vlayout->addStretch();
+
+    setCentralWidget(centralWidget);
+
+    connect(returnButton,&QPushButton::clicked,this,&DoctorInfoWindow::returnMainWindow);
 
 }
+
+void DoctorInfoWindow::returnMainWindow()
+{
+    parentWidget()->show();
+    this->hide();
+};
