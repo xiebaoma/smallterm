@@ -334,3 +334,37 @@ void RegisterWindow::onBackToLoginClicked()
     parentWidget()->show();
     this->close();
 }
+
+void RegisterWindow::onSocketConnected()
+{
+    qDebug() << "Successfully connected to the server.";
+    // 可以在这里做一些界面提示，比如状态栏信息
+}
+
+void RegisterWindow::onSocketDisconnected()
+{
+    qDebug() << "Disconnected from the server.";
+}
+
+void RegisterWindow::onSocketError(QAbstractSocket::SocketError socketError) {
+    QString errorMsg;
+    switch (socketError) {
+    case QAbstractSocket::RemoteHostClosedError:
+        errorMsg = "服务器关闭了连接，检查是否已接收响应";
+        if (!tcpSocket->readAll().isEmpty()) {
+            qDebug() << "忽略 RemoteHostClosedError，缓冲区仍有数据";
+            return;
+        }
+        break;
+    case QAbstractSocket::ConnectionRefusedError:
+        errorMsg = "连接被拒绝，请确认服务器地址和端口";
+        break;
+    default:
+        errorMsg = "网络错误：" + tcpSocket->errorString();
+        break;
+    }
+    qDebug() << "Socket error:" << socketError << ", 描述:" << tcpSocket->errorString();
+    qDebug() << "Socket 状态:" << tcpSocket->state();
+    qDebug() << "缓冲区数据:" << QString(tcpSocket->readAll());
+    QMessageBox::critical(this, "网络错误", errorMsg);
+}

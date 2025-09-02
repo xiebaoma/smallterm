@@ -1,4 +1,10 @@
 #include "sendandreceive.h"
+#include <QDataStream>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QDebug>
+#include <QTime>
+#include <QElapsedTimer>
 
 
 bool sendJsonData(const QString &serverAddress, quint16 port, const QByteArray &jsonData, const QString &fileName)
