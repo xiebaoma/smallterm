@@ -36,6 +36,7 @@ private slots:
     void onDoctorInformationClicked();
     void onPunchAndAskForLeaveClicked();
     void onReceptionClicked();
+    void onChatClicked();
 
 private:
 

@@ -35,6 +35,7 @@ private slots:
     void onLoginClicked();
     void onRegisterClicked();
     void onResetPasswordClicked();
+    void onTestClicked();
     //医患沟通测试
     void onChatClicked();
 
@@ -57,6 +58,7 @@ private:
     QPushButton *registerButton;
     QPushButton *resetPasswordButton;
     QPushButton *chatButton;
+    QPushButton *testButton;
 
     QLabel *accountLabel; // 动态更新标签（手机号/工号）
     QTcpSocket* tcpSocket;
