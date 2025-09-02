@@ -19,7 +19,7 @@
      <rect>
       <x>10</x>
       <y>10</y>
-      <width>1071</width>
+      <width>1081</width>
       <height>651</height>
      </rect>
     </property>
@@ -29,6 +29,10 @@
       <verstretch>0</verstretch>
      </sizepolicy>
     </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: #E0F2E9; 
+color: #2C5F4E; </string>
+    </property>
     <property name="frameShape">
      <enum>QFrame::Shape::StyledPanel</enum>
     </property>
@@ -36,6 +40,18 @@
      <enum>QFrame::Shadow::Raised</enum>
     </property>
     <layout class="QHBoxLayout" name="horizontalLayout_2">
+     <property name="leftMargin">
+      <number>0</number>
+     </property>
+     <property name="topMargin">
+      <number>0</number>
+     </property>
+     <property name="rightMargin">
+      <number>0</number>
+     </property>
+     <property name="bottomMargin">
+      <number>0</number>
+     </property>
      <item>
       <widget class="QFrame" name="frame">
        <property name="sizePolicy">
@@ -53,11 +69,46 @@
        <widget class="QFrame" name="frame_4">
         <property name="geometry">
          <rect>
-          <x>10</x>
-          <y>9</y>
-          <width>181</width>
-          <height>611</height>
+          <x>0</x>
+          <y>-1</y>
+          <width>221</width>
+          <height>651</height>
          </rect>
+        </property>
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QFrame#frame_4{
+background-color: #3EB489;
+border-radius: 15px;
+}
+
+QFrame#frame_4 QPushButton {
+    background-color: #3EB489;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;   
+    font-size: 14px;
+}
+
+QFrame#frame_4 QPushButton:hover {
+    background-color: #36A17D;
+    padding: 14px 26px;    
+}
+
+QFrame#frame_4 QPushButton:pressed {
+    background-color: #2C5F4E;
+    padding: 10px 22px !important;  
+}
+
+
+
+</string>
         </property>
         <property name="frameShape">
          <enum>QFrame::Shape::StyledPanel</enum>
@@ -68,6 +119,9 @@
         <layout class="QVBoxLayout" name="verticalLayout">
          <item>
           <widget class="QPushButton" name="home_btn">
+           <property name="styleSheet">
+            <string notr="true">font: 16pt &quot;Microsoft YaHei UI&quot;;</string>
+           </property>
            <property name="text">
             <string>主页</string>
            </property>
@@ -75,6 +129,9 @@
          </item>
          <item>
           <widget class="QPushButton" name="info_btn">
+           <property name="styleSheet">
+            <string notr="true">font: 16pt &quot;Microsoft YaHei UI&quot;;</string>
+           </property>
            <property name="text">
             <string>个人信息</string>
            </property>
@@ -82,6 +139,9 @@
          </item>
          <item>
           <widget class="QPushButton" name="regist_btn">
+           <property name="styleSheet">
+            <string notr="true">font: 16pt &quot;Microsoft YaHei UI&quot;;</string>
+           </property>
            <property name="text">
             <string>挂号信息</string>
            </property>
@@ -89,6 +149,9 @@
          </item>
          <item>
           <widget class="QPushButton" name="history_btn">
+           <property name="styleSheet">
+            <string notr="true">font: 16pt &quot;Microsoft YaHei UI&quot;;</string>
+           </property>
            <property name="text">
             <string>病历信息</string>
            </property>
@@ -96,6 +159,9 @@
          </item>
          <item>
           <widget class="QPushButton" name="advice_btn">
+           <property name="styleSheet">
+            <string notr="true">font: 16pt &quot;Microsoft YaHei UI&quot;;</string>
+           </property>
            <property name="text">
             <string>医嘱信息</string>
            </property>
@@ -103,6 +169,9 @@
          </item>
          <item>
           <widget class="QPushButton" name="presciption_btn">
+           <property name="styleSheet">
+            <string notr="true">font: 16pt &quot;Microsoft YaHei UI&quot;;</string>
+           </property>
            <property name="text">
             <string>处方信息</string>
            </property>
@@ -110,6 +179,9 @@
          </item>
          <item>
           <widget class="QPushButton" name="com_btn">
+           <property name="styleSheet">
+            <string notr="true">font: 16pt &quot;Microsoft YaHei UI&quot;;</string>
+           </property>
            <property name="text">
             <string>医患沟通</string>
            </property>
@@ -127,6 +199,9 @@
          <verstretch>0</verstretch>
         </sizepolicy>
        </property>
+       <property name="styleSheet">
+        <string notr="true"/>
+       </property>
        <property name="frameShape">
         <enum>QFrame::Shape::StyledPanel</enum>
        </property>
@@ -136,14 +211,17 @@
        <widget class="QStackedWidget" name="stackedWidget">
         <property name="geometry">
          <rect>
-          <x>10</x>
+          <x>0</x>
           <y>0</y>
-          <width>811</width>
-          <height>611</height>
+          <width>861</width>
+          <height>651</height>
          </rect>
         </property>
+        <property name="styleSheet">
+         <string notr="true"/>
+        </property>
         <property name="currentIndex">
-         <number>5</number>
+         <number>8</number>
         </property>
         <widget class="QWidget" name="page_home">
          <widget class="QLabel" name="label_home">
@@ -155,8 +233,27 @@
             <height>181</height>
            </rect>
           </property>
+          <property name="styleSheet">
+           <string notr="true">color: rgb(0, 194, 142);</string>
+          </property>
           <property name="text">
-           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:36pt;&quot;&gt;用户您好&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:36pt; font-weight:700;&quot;&gt;用户您好&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
+         </widget>
+         <widget class="QLabel" name="label">
+          <property name="geometry">
+           <rect>
+            <x>380</x>
+            <y>40</y>
+            <width>471</width>
+            <height>481</height>
+           </rect>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">image: url(:/new/prefix1/pimages/OIP-C (1).jpg);</string>
+          </property>
+          <property name="text">
+           <string/>
           </property>
          </widget>
         </widget>
@@ -166,7 +263,7 @@
            <rect>
             <x>0</x>
             <y>9</y>
-            <width>801</width>
+            <width>851</width>
             <height>1991</height>
            </rect>
           </property>
@@ -184,7 +281,7 @@
             <rect>
              <x>0</x>
              <y>0</y>
-             <width>782</width>
+             <width>832</width>
              <height>2300</height>
             </rect>
            </property>
@@ -350,9 +447,9 @@
             <property name="geometry">
              <rect>
               <x>130</x>
-              <y>480</y>
+              <y>490</y>
               <width>421</width>
-              <height>391</height>
+              <height>381</height>
              </rect>
             </property>
             <property name="frameShape">
@@ -402,6 +499,26 @@
             <height>561</height>
            </rect>
           </property>
+          <property name="styleSheet">
+           <string notr="true">QFrame#frame_8 QPushButton{
+background-color: #3EB489; 
+color: white;
+border: none;
+border-radius: 8px;
+font: 18pt &quot;Microsoft YaHei UI&quot;;
+}
+
+QFrame#frame_8 QPushButton:hover {
+    background-color: #36A17D;
+}
+
+QFrame#frame_8 QPushButton:pressed{
+   padding-left:5px;
+   padding-top:5px;
+}
+
+</string>
+          </property>
           <property name="frameShape">
            <enum>QFrame::Shape::StyledPanel</enum>
           </property>
@@ -409,19 +526,6 @@
            <enum>QFrame::Shadow::Raised</enum>
           </property>
           <layout class="QVBoxLayout" name="verticalLayout_5">
-           <item>
-            <widget class="QPushButton" name="pushButton_reg_appoint">
-             <property name="minimumSize">
-              <size>
-               <width>0</width>
-               <height>40</height>
-              </size>
-             </property>
-             <property name="text">
-              <string>预约挂号</string>
-             </property>
-            </widget>
-           </item>
            <item>
             <widget class="QPushButton" name="pushButton_reg_window">
              <property name="minimumSize">
@@ -431,7 +535,7 @@
               </size>
              </property>
              <property name="text">
-              <string>窗口挂号</string>
+              <string>查看挂号信息</string>
              </property>
             </widget>
            </item>
@@ -456,6 +560,9 @@
                <height>40</height>
               </size>
              </property>
+             <property name="styleSheet">
+              <string notr="true"/>
+             </property>
              <property name="text">
               <string>返回</string>
              </property>
@@ -468,8 +575,8 @@
          <widget class="QScrollArea" name="scrollArea_2">
           <property name="geometry">
            <rect>
-            <x>-11</x>
-            <y>-1</y>
+            <x>10</x>
+            <y>10</y>
             <width>821</width>
             <height>611</height>
            </rect>
@@ -504,7 +611,7 @@
              <rect>
               <x>9</x>
               <y>59</y>
-              <width>771</width>
+              <width>801</width>
               <height>551</height>
              </rect>
             </property>
@@ -514,99 +621,45 @@
             <property name="frameShadow">
              <enum>QFrame::Shadow::Raised</enum>
             </property>
-            <widget class="QLabel" name="label_daoctor_pic">
+            <widget class="QTableWidget" name="tableWidget_doctorinfo">
              <property name="geometry">
               <rect>
-               <x>10</x>
-               <y>0</y>
-               <width>141</width>
-               <height>181</height>
-              </rect>
-             </property>
-             <property name="text">
-              <string>照片</string>
-             </property>
-            </widget>
-            <widget class="QFrame" name="frame_10">
-             <property name="geometry">
-              <rect>
-               <x>170</x>
+               <x>20</x>
                <y>20</y>
-               <width>241</width>
-               <height>161</height>
+               <width>771</width>
+               <height>491</height>
               </rect>
              </property>
-             <property name="frameShape">
-              <enum>QFrame::Shape::StyledPanel</enum>
-             </property>
-             <property name="frameShadow">
-              <enum>QFrame::Shadow::Raised</enum>
-             </property>
-             <widget class="QLabel" name="label_doctor_office">
-              <property name="geometry">
-               <rect>
-                <x>20</x>
-                <y>20</y>
-                <width>69</width>
-                <height>19</height>
-               </rect>
-              </property>
+             <column>
               <property name="text">
                <string>科室</string>
               </property>
-             </widget>
-             <widget class="QLabel" name="label_doctor_name">
-              <property name="geometry">
-               <rect>
-                <x>20</x>
-                <y>70</y>
-                <width>69</width>
-                <height>19</height>
-               </rect>
-              </property>
+             </column>
+             <column>
               <property name="text">
-               <string>姓名</string>
+               <string>工号</string>
               </property>
-             </widget>
-             <widget class="QLabel" name="label_doctor_office_2">
-              <property name="geometry">
-               <rect>
-                <x>140</x>
-                <y>20</y>
-                <width>69</width>
-                <height>19</height>
-               </rect>
-              </property>
+             </column>
+             <column>
               <property name="text">
-               <string>TextLabel</string>
+               <string>医生姓名</string>
               </property>
-             </widget>
-             <widget class="QLabel" name="label_doctor_name_2">
-              <property name="geometry">
-               <rect>
-                <x>140</x>
-                <y>70</y>
-                <width>69</width>
-                <height>19</height>
-               </rect>
-              </property>
+             </column>
+             <column>
               <property name="text">
-               <string>TextLabel</string>
+               <string>上班时间</string>
               </property>
-             </widget>
-             <widget class="QPushButton" name="pushButton_docdetail">
-              <property name="geometry">
-               <rect>
-                <x>130</x>
-                <y>120</y>
-                <width>93</width>
-                <height>28</height>
-               </rect>
-              </property>
+             </column>
+             <column>
               <property name="text">
-               <string>详情信息</string>
+               <string>挂号费用</string>
               </property>
-             </widget>
+             </column>
+             <column>
+              <property name="text">
+               <string>单日患者上限</string>
+              </property>
+             </column>
             </widget>
            </widget>
            <widget class="QPushButton" name="pushButton_regdoctor_back">
@@ -813,7 +866,7 @@
            </rect>
           </property>
           <property name="text">
-           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:18pt;&quot;&gt;窗口挂号&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:18pt;&quot;&gt;挂号信息&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
           </property>
          </widget>
          <widget class="QTableWidget" name="tableWidget_window">
@@ -1143,27 +1196,33 @@
          <widget class="QPushButton" name="pushButton_advicedetail">
           <property name="geometry">
            <rect>
-            <x>682</x>
+            <x>662</x>
             <y>457</y>
-            <width>111</width>
+            <width>131</width>
             <height>61</height>
            </rect>
           </property>
           <property name="text">
            <string>查看详情信息</string>
           </property>
+          <property name="icon">
+           <iconset theme="QIcon::ThemeIcon::SystemSearch"/>
+          </property>
          </widget>
          <widget class="QPushButton" name="pushButton_advice_back">
           <property name="geometry">
            <rect>
-            <x>682</x>
+            <x>662</x>
             <y>540</y>
-            <width>111</width>
-            <height>28</height>
+            <width>131</width>
+            <height>41</height>
            </rect>
           </property>
           <property name="text">
            <string>返回</string>
+          </property>
+          <property name="icon">
+           <iconset theme="QIcon::ThemeIcon::DocumentRevert"/>
           </property>
          </widget>
         </widget>

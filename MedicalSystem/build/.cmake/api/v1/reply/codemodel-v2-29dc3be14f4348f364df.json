@@ -1,0 +1,79 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-Debug-aa4929e99ae7cfa397ba.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "MedicalSystem",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "MedicalSystem::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-MedicalSystem-Debug-9d5f9bb01cce05e2a2a4.json",
+					"name" : "MedicalSystem",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "MedicalSystem_autogen::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-MedicalSystem_autogen-Debug-7e36f4ef5dff06c41257.json",
+					"name" : "MedicalSystem_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "MedicalSystem_autogen_timestamp_deps::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-MedicalSystem_autogen_timestamp_deps-Debug-9d8ae05cd4a66207224e.json",
+					"name" : "MedicalSystem_autogen_timestamp_deps",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "E:/QtProject/final/SmallTerm/MedicalSystem/build",
+		"source" : "E:/QtProject/final/SmallTerm/MedicalSystem"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 7
+	}
+}
