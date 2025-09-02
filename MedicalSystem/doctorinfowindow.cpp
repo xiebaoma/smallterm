@@ -1,4 +1,5 @@
 #include "doctormainwindow.h"
+#include "sendandreceive.h"
 
 DoctorInfoWindow::DoctorInfoWindow(QWidget *parent) : QMainWindow(parent)
 {
@@ -132,7 +133,15 @@ DoctorInfoWindow::DoctorInfoWindow(QWidget *parent) : QMainWindow(parent)
 
     setCentralWidget(centralWidget);
 
+
+    connect(submitButton, &QPushButton::clicked, this, &DoctorInfoWindow::onSubmitClicked);
     connect(returnButton,&QPushButton::clicked,this,&DoctorInfoWindow::returnMainWindow);
+
+    //数据库连接槽函数
+    tcpSocket = new QTcpSocket(this);
+    connect(tcpSocket, &QTcpSocket::connected, this, &DoctorInfoWindow::onSocketConnected);
+    connect(tcpSocket, &QTcpSocket::disconnected, this, &DoctorInfoWindow::onSocketDisconnected);
+    connect(tcpSocket, &QTcpSocket::errorOccurred, this, &DoctorInfoWindow::onSocketError);
 
 }
 
@@ -141,3 +150,117 @@ void DoctorInfoWindow::returnMainWindow()
     parentWidget()->show();
     this->hide();
 };
+
+void DoctorInfoWindow::onSubmitClicked()
+{
+    QMap<QString, QVariant> variantMap;
+
+        QString newEmployeeID = employeeIDEdit->text();
+        QString newDepartment = departmentEdit->text();
+        QString newWorkTime = workTimeEdit->text();
+        QString newRegisteredFee = registeredFeeEdit->text();
+        QString newPhotoPath = doctorPhotoEdit->text();
+
+        // 验证空输入
+        if (newEmployeeID.isEmpty()  || newDepartment.isEmpty() || newDepartment.isEmpty() ||
+            newRegisteredFee.isEmpty()) {
+            QMessageBox::warning(this, "输入错误", "除照片外，所有字段均为必填项！");
+            return;
+        }
+
+        // 将医生输入数据组织成 QMap
+        variantMap["information_doctor"] = "1";
+        variantMap["employee-id"] = newEmployeeID;
+        variantMap["department"] = newDepartment;
+        variantMap["work_time"] = newWorkTime;
+        variantMap["register_fee"] =  newRegisteredFee;
+        if (!newPhotoPath.isEmpty()) {
+            variantMap["photo_path"] = newPhotoPath;
+        }
+
+
+    //文件格式转换与数据库连接
+
+    // 将 QMap 转换为 JSON 格式的 QByteArray
+    QJsonObject jsonObject = QJsonObject::fromVariantMap(variantMap);
+    QJsonDocument jsonDocument(jsonObject);
+    QByteArray dataToSend = jsonDocument.toJson(QJsonDocument::Compact);
+
+    QString serverAddress = "8.140.225.6";
+    quint16 port = 55000;
+    qDebug() << "发送的 JSON 数据:" << QString(dataToSend);
+
+    if (sendJsonData(tcpSocket, serverAddress, port, dataToSend, "login.json")) {
+        qDebug() << "数据发送成功";
+
+        QByteArray responseData = readResponse(tcpSocket);
+        if (!responseData.isEmpty()) {
+            qDebug() << "收到服务器响应:" << QString(responseData);
+
+            QJsonDocument jsonResponse = QJsonDocument::fromJson(responseData);
+            if (jsonResponse.isNull() || !jsonResponse.isObject()) {
+                qDebug() << "响应解析失败，收到数据:" << QString(responseData);
+                qDebug() << "响应十六进制数据:" << responseData.toHex();
+                QMessageBox::critical(this, "服务器响应错误", "无效响应格式");
+                tcpSocket->disconnectFromHost();
+                return;
+            }
+
+            QJsonObject responseObject = jsonResponse.object();
+            qDebug() << "解析后的 JSON 对象:" << responseObject;
+            QString status = responseObject.value("status").toString();
+            QString message = responseObject.value("error").toString();
+
+            if (status == "success") {
+                QMessageBox::information(this, "注册成功", "欢迎！注册成功");
+
+            } else {
+                QMessageBox::warning(this, "注册失败", message.isEmpty() ? "未知错误" : message);
+            }
+        } else {
+            qDebug() << "读取响应失败，错误:" << tcpSocket->errorString();
+            QMessageBox::critical(this, "网络错误", "未收到服务器响应，错误：" + tcpSocket->errorString());
+        }
+
+        tcpSocket->disconnectFromHost();
+    }
+    else {
+        qDebug() << "数据发送失败，错误:" << tcpSocket->errorString();
+        QMessageBox::critical(this, "网络错误", "数据发送失败：" + tcpSocket->errorString());
+    }
+}
+
+void DoctorInfoWindow::onSocketConnected()
+{
+    qDebug() << "Successfully connected to the server.";
+    // 可以在这里做一些界面提示，比如状态栏信息
+}
+
+void DoctorInfoWindow::onSocketDisconnected()
+{
+    qDebug() << "Disconnected from the server.";
+}
+
+void DoctorInfoWindow::onSocketError(QAbstractSocket::SocketError socketError) {
+    QString errorMsg;
+    switch (socketError) {
+    case QAbstractSocket::RemoteHostClosedError:
+        errorMsg = "服务器关闭了连接，检查是否已接收响应";
+        if (!tcpSocket->readAll().isEmpty()) {
+            qDebug() << "忽略 RemoteHostClosedError，缓冲区仍有数据";
+            return;
+        }
+        break;
+    case QAbstractSocket::ConnectionRefusedError:
+        errorMsg = "连接被拒绝，请确认服务器地址和端口";
+        break;
+    default:
+        errorMsg = "网络错误：" + tcpSocket->errorString();
+        break;
+    }
+    qDebug() << "Socket error:" << socketError << ", 描述:" << tcpSocket->errorString();
+    qDebug() << "Socket 状态:" << tcpSocket->state();
+    qDebug() << "缓冲区数据:" << QString(tcpSocket->readAll());
+    QMessageBox::critical(this, "网络错误", errorMsg);
+}
+

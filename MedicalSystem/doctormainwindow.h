@@ -14,6 +14,20 @@
 #include <QMessageBox>
 #include <QGraphicsEffect>
 
+
+#include <QComboBox>
+#include <QStackedWidget>
+#include <QFileDialog>
+#include <QtNetwork/QTcpSocket>
+
+#include <QWidget>
+#include <QFile>
+#include <QTextStream>
+#include <QHostAddress>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QDebug>
+
 class AdmissionStatusWindow;
 class RegistrationInfoWindow;
 class PatientInfoWindow;
@@ -128,6 +142,13 @@ public:
 private slots:
     void returnMainWindow();
 
+    void onSocketConnected();
+    void onSocketDisconnected();
+    void onSocketError(QAbstractSocket::SocketError socketError);
+
+    void onSubmitClicked();
+
+
 private:
     QLabel *employeeIDLabel;
     QLabel *departmentLabel;
@@ -143,6 +164,8 @@ private:
     QPushButton *photoButton;
     QPushButton *submitButton;
     QPushButton *returnButton;
+
+    QTcpSocket* tcpSocket;
 };
 
 

@@ -1,4 +1,4 @@
-#include "sendAndReceive.h"
+#include "sendandreceive.h"
 #include <QDataStream>
 #include <QJsonDocument>
 #include <QJsonObject>

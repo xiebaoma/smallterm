@@ -351,18 +351,18 @@ void RegisterWindow::onBackToLoginClicked()
     this->close();
 }
 
-void LoginWindow::onSocketConnected()
+void RegisterWindow::onSocketConnected()
 {
     qDebug() << "Successfully connected to the server.";
     // 可以在这里做一些界面提示，比如状态栏信息
 }
 
-void LoginWindow::onSocketDisconnected()
+void RegisterWindow::onSocketDisconnected()
 {
     qDebug() << "Disconnected from the server.";
 }
 
-void LoginWindow::onSocketError(QAbstractSocket::SocketError socketError) {
+void RegisterWindow::onSocketError(QAbstractSocket::SocketError socketError) {
     QString errorMsg;
     switch (socketError) {
     case QAbstractSocket::RemoteHostClosedError:

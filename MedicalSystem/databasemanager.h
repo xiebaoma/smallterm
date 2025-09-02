@@ -7,7 +7,6 @@
 #include<QSqlQuery>
 #include<QSqlError>
 #include<QString>
-#include<string>
 #include<QSqlRecord>
 #include<QMap>
 #include<QFile>
