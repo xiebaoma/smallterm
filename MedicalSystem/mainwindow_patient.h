@@ -37,17 +37,17 @@ private slots:
     void on_pushButton_info_back_clicked();
 
     // 挂号信息页面
-    void on_pushButton_reg_appoint_clicked();
+    //void on_pushButton_reg_appoint_clicked();
     void on_pushButton_reg_window_clicked();
     void on_pushButton_reg_doctor_clicked();
     void on_pushButton_reg_back_clicked();
 
     // 医生信息页面
-    void on_pushButton_docdetail_clicked();
+    //void on_pushButton_docdetail_clicked();
     void on_pushButton_regdoctor_back_clicked();
 
     // 医生详情页面
-    void on_pushButton_doctor_close_clicked();
+    //void on_pushButton_doctor_close_clicked();
 
     // 窗口挂号页面
     void on_pushButton_window_confirm_clicked();

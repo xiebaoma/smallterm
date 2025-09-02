@@ -41,17 +41,17 @@ void MainWindow_patient::setupConnections()
     connect(ui->pushButton_info_back, &QPushButton::clicked, this, &MainWindow_patient::on_pushButton_info_back_clicked);
 
     // 连接挂号信息页面按钮
-    connect(ui->pushButton_reg_appoint, &QPushButton::clicked, this, &MainWindow_patient::on_pushButton_reg_appoint_clicked);
+    //connect(ui->pushButton_reg_appoint, &QPushButton::clicked, this, &MainWindow_patient::on_pushButton_reg_appoint_clicked);
     connect(ui->pushButton_reg_window, &QPushButton::clicked, this, &MainWindow_patient::on_pushButton_reg_window_clicked);
     connect(ui->pushButton_reg_doctor, &QPushButton::clicked, this, &MainWindow_patient::on_pushButton_reg_doctor_clicked);
     connect(ui->pushButton_reg_back, &QPushButton::clicked, this, &MainWindow_patient::on_pushButton_reg_back_clicked);
 
     // 连接医生信息页面按钮
-    connect(ui->pushButton_docdetail, &QPushButton::clicked, this, &MainWindow_patient::on_pushButton_docdetail_clicked);
+    //connect(ui->pushButton_docdetail, &QPushButton::clicked, this, &MainWindow_patient::on_pushButton_docdetail_clicked);
     connect(ui->pushButton_regdoctor_back, &QPushButton::clicked, this, &MainWindow_patient::on_pushButton_regdoctor_back_clicked);
 
     // 连接医生详情页面按钮
-    connect(ui->pushButton_doctor_close, &QPushButton::clicked, this, &MainWindow_patient::on_pushButton_doctor_close_clicked);
+    //connect(ui->pushButton_doctor_close, &QPushButton::clicked, this, &MainWindow_patient::on_pushButton_doctor_close_clicked);
 
     // 连接窗口挂号页面按钮
     connect(ui->pushButton_window_confirm, &QPushButton::clicked, this, &MainWindow_patient::on_pushButton_window_confirm_clicked);
@@ -113,10 +113,11 @@ void MainWindow_patient::on_pushButton_info_back_clicked()
 }
 
 // 挂号信息页面
-void MainWindow_patient::on_pushButton_reg_appoint_clicked()
+/*void MainWindow_patient::on_pushButton_reg_appoint_clicked()
 {
     ui->stackedWidget->setCurrentIndex(6); // 切换到预约挂号页面
 }
+*/
 
 void MainWindow_patient::on_pushButton_reg_window_clicked()
 {
@@ -134,10 +135,10 @@ void MainWindow_patient::on_pushButton_reg_back_clicked()
 }
 
 // 医生信息页面
-void MainWindow_patient::on_pushButton_docdetail_clicked()
+/*void MainWindow_patient::on_pushButton_docdetail_clicked()
 {
     ui->stackedWidget->setCurrentIndex(4); // 切换到医生详情页面
-}
+}*/
 
 void MainWindow_patient::on_pushButton_regdoctor_back_clicked()
 {
@@ -145,10 +146,10 @@ void MainWindow_patient::on_pushButton_regdoctor_back_clicked()
 }
 
 // 医生详情页面
-void MainWindow_patient::on_pushButton_doctor_close_clicked()
+/*void MainWindow_patient::on_pushButton_doctor_close_clicked()
 {
     ui->stackedWidget->setCurrentIndex(3); // 返回医生信息页面
-}
+}*/
 
 // 窗口挂号页面
 void MainWindow_patient::on_pushButton_window_confirm_clicked()
