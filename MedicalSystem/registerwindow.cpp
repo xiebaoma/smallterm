@@ -45,13 +45,6 @@ RegisterWindow::RegisterWindow(QWidget *parent)
     patientNameEdit->setStyleSheet("QLineEdit { border: 1px solid #ccc; border-radius: 5px; padding: 5px; }");
     patientLayout->addRow(patientNameLabel, patientNameEdit);
 
-    patientUsernameLabel = new QLabel("用户名:", centralWidget);
-    patientUsernameLabel->setStyleSheet("font: 14px 'Arial'; color: #333;");
-    patientUsernameEdit = new QLineEdit(centralWidget);
-    patientUsernameEdit->setPlaceholderText("请输入用户名");
-    patientUsernameEdit->setStyleSheet("QLineEdit { border: 1px solid #ccc; border-radius: 5px; padding: 5px; }");
-    patientLayout->addRow(patientUsernameLabel, patientUsernameEdit);
-
     patientPasswordLabel = new QLabel("密码:", centralWidget);
     patientPasswordLabel->setStyleSheet("font: 14px 'Arial'; color: #333;");
     patientPasswordEdit = new QLineEdit(centralWidget);
@@ -269,9 +262,9 @@ void RegisterWindow::onSubmitClicked()
         }
 
         // 将患者输入数据组织成 QMap
-        variantMap["register_doctor"]= "1";
+        variantMap["register_patient"]= "1";
         variantMap["name"] = name;
-        variantMap["password"] = password;
+        variantMap["password_hash"] = password;
         variantMap["birth_date"] = birthdate;
         variantMap["id_card"] = idcard;
         variantMap["phone"] = phone;
@@ -300,9 +293,9 @@ void RegisterWindow::onSubmitClicked()
         }
 
         // 将医生输入数据组织成 QMap
-        variantMap["register_patient"] = "1";
+        variantMap["register_doctor"] = "1";
         variantMap["name"] = name;
-        variantMap["password"] = password;
+        variantMap["password_hash"] = password;
         variantMap["employee_id"] = employeeId;
         variantMap["department"] = department;
         if (!photoPath.isEmpty()) {
