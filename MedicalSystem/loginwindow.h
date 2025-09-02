@@ -47,7 +47,6 @@ private slots:
     void onSocketConnected();
     void onSocketDisconnected();
     void onSocketError(QAbstractSocket::SocketError socketError);
-    void onSocketReadyRead();
 
 private:
     QLabel *titleLabel;
@@ -77,9 +76,15 @@ private slots:
     void onRoleChanged(const QString &role); // 角色切换槽函数
     void onSelectPhoto(); // 选择照片
 
+    void onSocketConnected();
+    void onSocketDisconnected();
+    void onSocketError(QAbstractSocket::SocketError socketError);
+
 private:
     QComboBox *roleCombo; // 角色选择
     QStackedWidget *stackedWidget; // 动态切换患者/医生输入区域
+
+    QTcpSocket* tcpSocket;
 
     // 患者注册字段
     QLabel *patientNameLabel;
@@ -133,11 +138,16 @@ private slots:
     void onSubmitClicked();
     void onBackToLoginClicked();
     void onRoleChanged(const QString &role);
-    // 角色切换槽函数
+
+    void onSocketConnected();
+    void onSocketDisconnected();
+    void onSocketError(QAbstractSocket::SocketError socketError);
 
 private:
     QComboBox *roleCombo; // 角色选择
     QStackedWidget *stackedWidget; // 动态切换患者/医生输入区域
+
+    QTcpSocket* tcpSocket;
 
     // 患者重置字段
     QLabel *patientNameLabel;
