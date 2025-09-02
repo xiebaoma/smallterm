@@ -144,7 +144,7 @@ DoctorMainWindow::DoctorMainWindow(QWidget *parent)
         "QPushButton:hover { background-color: #339af0; }"
         "QPushButton:pressed { background-color: #228be6; }");
 
-    doctorInformationButton = new QPushButton("个人信息修改", buttonWidget);
+    doctorInformationButton = new QPushButton("个人信息", buttonWidget);
     formLayout->addRow(doctorInformationButton);
     doctorInformationButton->setFixedSize(334, 64);
     doctorInformationButton->setStyleSheet(
