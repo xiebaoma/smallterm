@@ -91,8 +91,6 @@ private:
     // 患者注册字段
     QLabel *patientNameLabel;
     QLineEdit *patientNameEdit;
-    QLabel *patientUsernameLabel;
-    QLineEdit *patientUsernameEdit;
     QLabel *patientPasswordLabel;
     QLineEdit *patientPasswordEdit;
     QLabel *patientConfirmPasswordLabel;
@@ -109,8 +107,6 @@ private:
     // 医生注册字段
     QLabel *doctorNameLabel;
     QLineEdit *doctorNameEdit;
-    QLabel *doctorUsernameLabel;
-    QLineEdit *doctorUsernameEdit;
     QLabel *doctorPasswordLabel;
     QLineEdit *doctorPasswordEdit;
     QLabel *doctorConfirmPasswordLabel;

@@ -212,7 +212,6 @@ void RegisterWindow::onSubmitClicked()
 
     if (role == "患者") {
         QString name = patientNameEdit->text();
-        QString username = patientUsernameEdit->text();
         QString password = patientPasswordEdit->text();
         QString confirmPassword = patientConfirmPasswordEdit->text();
         QString birthdate = patientBirthdateEdit->text();
@@ -221,7 +220,7 @@ void RegisterWindow::onSubmitClicked()
         QString email = patientEmailEdit->text();
 
         // 验证空输入
-        if (name.isEmpty() || username.isEmpty() || password.isEmpty() || confirmPassword.isEmpty() ||
+        if (name.isEmpty() || password.isEmpty() || confirmPassword.isEmpty() ||
             birthdate.isEmpty() || idcard.isEmpty() || phone.isEmpty() || email.isEmpty()) {
             QMessageBox::warning(this, "输入错误", "所有字段均为必填项！");
             return;
@@ -265,7 +264,6 @@ void RegisterWindow::onSubmitClicked()
 
     } else {
         QString name = doctorNameEdit->text();
-        QString username = doctorUsernameEdit->text();
         QString password = doctorPasswordEdit->text();
         QString confirmPassword = doctorConfirmPasswordEdit->text();
         QString employeeId = doctorEmployeeIdEdit->text();
@@ -273,7 +271,7 @@ void RegisterWindow::onSubmitClicked()
         QString photoPath = doctorPhotoEdit->text();
 
         // 验证空输入
-        if (name.isEmpty() || username.isEmpty() || password.isEmpty() || confirmPassword.isEmpty() ||
+        if (name.isEmpty() || password.isEmpty() || confirmPassword.isEmpty() ||
             employeeId.isEmpty() || department.isEmpty()) {
             QMessageBox::warning(this, "输入错误", "除照片外，所有字段均为必填项！");
             return;

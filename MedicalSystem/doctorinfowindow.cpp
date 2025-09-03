@@ -180,12 +180,12 @@ void DoctorInfoWindow::onSubmitClicked()
 
     variantMap["old_employee_id"] = oldEmployeeID;
     variantMap["reset_doctor_information"] = "1";
-    variantMap["employee_id"] = newEmployeeID;
-    variantMap["department"] = newDepartment;
-    variantMap["work_schedule"] = newWorkTime;
-    variantMap["fee"] =  newRegisteredFee;
+    variantMap["new_employee_id"] = newEmployeeID;
+    variantMap["new_department"] = newDepartment;
+    variantMap["new_work_schedule"] = newWorkTime;
+    variantMap["new_fee"] =  newRegisteredFee;
     if (!newPhotoPath.isEmpty()) {
-        variantMap["photo_path"] = newPhotoPath;
+        variantMap["new_photo_path"] = newPhotoPath;
     }
 
 
@@ -222,10 +222,10 @@ void DoctorInfoWindow::onSubmitClicked()
             QString message = responseObject.value("error").toString();
 
             if (status == "success") {
-                QMessageBox::information(this, "注册成功", "欢迎！注册成功");
+                QMessageBox::information(this, "修改成功", "欢迎！修改成功");
 
             } else {
-                QMessageBox::warning(this, "注册失败", message.isEmpty() ? "未知错误" : message);
+                QMessageBox::warning(this, "修改失败", message.isEmpty() ? "未知错误" : message);
             }
         } else {
             qDebug() << "读取响应失败，错误:" << tcpSocket->errorString();
