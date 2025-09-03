@@ -20,7 +20,7 @@ ChatInitWindow::ChatInitWindow(QWidget *parent,QString ID,QString Role)
     connect(client, &MessageClient::connected, this, &ChatInitWindow::onConnected);
     connect(client, &MessageClient::errorOccurred, this, &ChatInitWindow::onErrorOccurred);
     //连接到本地服务器
-    client->connectToServer("119.3.255.213", 8080);
+    client->connectToServer("106.53.189.30", 8080);
     qDebug() << "client connect";
     loginID=ID;
     loginRole=Role;
