@@ -221,7 +221,7 @@ QFrame#frame_4 QPushButton:pressed {
          <string notr="true"/>
         </property>
         <property name="currentIndex">
-         <number>8</number>
+         <number>3</number>
         </property>
         <widget class="QWidget" name="page_home">
          <widget class="QLabel" name="label_home">
@@ -261,8 +261,8 @@ QFrame#frame_4 QPushButton:pressed {
          <widget class="QScrollArea" name="scrollArea">
           <property name="geometry">
            <rect>
-            <x>0</x>
-            <y>9</y>
+            <x>-10</x>
+            <y>0</y>
             <width>851</width>
             <height>1991</height>
            </rect>
@@ -304,51 +304,11 @@ QFrame#frame_4 QPushButton:pressed {
              <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:18pt;&quot;&gt;个人信息&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
             </property>
            </widget>
-           <widget class="QTableWidget" name="tableWidget_info">
-            <property name="geometry">
-             <rect>
-              <x>10</x>
-              <y>60</y>
-              <width>771</width>
-              <height>421</height>
-             </rect>
-            </property>
-            <column>
-             <property name="text">
-              <string>姓名</string>
-             </property>
-            </column>
-            <column>
-             <property name="text">
-              <string>性别</string>
-             </property>
-            </column>
-            <column>
-             <property name="text">
-              <string>出生日期</string>
-             </property>
-            </column>
-            <column>
-             <property name="text">
-              <string>身份证号</string>
-             </property>
-            </column>
-            <column>
-             <property name="text">
-              <string>手机号</string>
-             </property>
-            </column>
-            <column>
-             <property name="text">
-              <string>邮箱</string>
-             </property>
-            </column>
-           </widget>
            <widget class="QFrame" name="frame_5">
             <property name="geometry">
              <rect>
-              <x>660</x>
-              <y>740</y>
+              <x>640</x>
+              <y>370</y>
               <width>117</width>
               <height>122</height>
              </rect>
@@ -387,7 +347,7 @@ QFrame#frame_4 QPushButton:pressed {
             <property name="geometry">
              <rect>
               <x>20</x>
-              <y>490</y>
+              <y>80</y>
               <width>111</width>
               <height>361</height>
              </rect>
@@ -403,13 +363,6 @@ QFrame#frame_4 QPushButton:pressed {
               <widget class="QLabel" name="label_pname">
                <property name="text">
                 <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:12pt;&quot;&gt;姓名&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QLabel" name="label_pgender">
-               <property name="text">
-                <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:12pt;&quot;&gt;性别&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
                </property>
               </widget>
              </item>
@@ -446,8 +399,8 @@ QFrame#frame_4 QPushButton:pressed {
            <widget class="QFrame" name="frame_7">
             <property name="geometry">
              <rect>
-              <x>130</x>
-              <y>490</y>
+              <x>150</x>
+              <y>70</y>
               <width>421</width>
               <height>381</height>
              </rect>
@@ -460,17 +413,7 @@ QFrame#frame_4 QPushButton:pressed {
             </property>
             <layout class="QVBoxLayout" name="verticalLayout_4">
              <item>
-              <widget class="QLineEdit" name="lineEdit_pname">
-               <property name="minimumSize">
-                <size>
-                 <width>0</width>
-                 <height>0</height>
-                </size>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QLineEdit" name="lineEdit_pgender"/>
+              <widget class="QLineEdit" name="lineEdit_pname"/>
              </item>
              <item>
               <widget class="QLineEdit" name="lineEdit_pbirthdate"/>
@@ -485,6 +428,29 @@ QFrame#frame_4 QPushButton:pressed {
               <widget class="QLineEdit" name="lineEdit_pemail"/>
              </item>
             </layout>
+           </widget>
+           <widget class="QLabel" name="label_oldPhone">
+            <property name="geometry">
+             <rect>
+              <x>50</x>
+              <y>540</y>
+              <width>221</width>
+              <height>41</height>
+             </rect>
+            </property>
+            <property name="text">
+             <string>请输入要修改的个人相应手机号：</string>
+            </property>
+           </widget>
+           <widget class="QLineEdit" name="lineEdit_oldPhone">
+            <property name="geometry">
+             <rect>
+              <x>280</x>
+              <y>550</y>
+              <width>151</width>
+              <height>25</height>
+             </rect>
+            </property>
            </widget>
           </widget>
          </widget>
@@ -609,10 +575,10 @@ QFrame#frame_8 QPushButton:pressed{
            <widget class="QFrame" name="frame_9">
             <property name="geometry">
              <rect>
-              <x>9</x>
-              <y>59</y>
+              <x>10</x>
+              <y>60</y>
               <width>801</width>
-              <height>551</height>
+              <height>541</height>
              </rect>
             </property>
             <property name="frameShape">
@@ -621,45 +587,148 @@ QFrame#frame_8 QPushButton:pressed{
             <property name="frameShadow">
              <enum>QFrame::Shadow::Raised</enum>
             </property>
-            <widget class="QTableWidget" name="tableWidget_doctorinfo">
+            <widget class="QLabel" name="label_2">
              <property name="geometry">
               <rect>
-               <x>20</x>
-               <y>20</y>
-               <width>771</width>
-               <height>491</height>
+               <x>40</x>
+               <y>30</y>
+               <width>181</width>
+               <height>31</height>
               </rect>
              </property>
-             <column>
-              <property name="text">
-               <string>科室</string>
-              </property>
-             </column>
-             <column>
-              <property name="text">
-               <string>工号</string>
-              </property>
-             </column>
-             <column>
-              <property name="text">
-               <string>医生姓名</string>
-              </property>
-             </column>
-             <column>
-              <property name="text">
-               <string>上班时间</string>
-              </property>
-             </column>
-             <column>
-              <property name="text">
-               <string>挂号费用</string>
-              </property>
-             </column>
-             <column>
-              <property name="text">
-               <string>单日患者上限</string>
-              </property>
-             </column>
+             <property name="text">
+              <string>请输入要查询的医生信息：</string>
+             </property>
+            </widget>
+            <widget class="QFrame" name="frame_10">
+             <property name="geometry">
+              <rect>
+               <x>30</x>
+               <y>70</y>
+               <width>161</width>
+               <height>461</height>
+              </rect>
+             </property>
+             <property name="frameShape">
+              <enum>QFrame::Shape::StyledPanel</enum>
+             </property>
+             <property name="frameShadow">
+              <enum>QFrame::Shadow::Raised</enum>
+             </property>
+             <layout class="QVBoxLayout" name="verticalLayout_8">
+              <item>
+               <widget class="QLabel" name="label_3">
+                <property name="text">
+                 <string>姓名：</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="label_4">
+                <property name="text">
+                 <string>工号：</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="label_5">
+                <property name="text">
+                 <string>科室：</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="label_6">
+                <property name="text">
+                 <string>单日最大患者上限：</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="label_7">
+                <property name="text">
+                 <string>上班时间：</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="label_8">
+                <property name="text">
+                 <string>挂号费：</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+            <widget class="QFrame" name="frame_14">
+             <property name="geometry">
+              <rect>
+               <x>210</x>
+               <y>70</y>
+               <width>571</width>
+               <height>461</height>
+              </rect>
+             </property>
+             <property name="frameShape">
+              <enum>QFrame::Shape::StyledPanel</enum>
+             </property>
+             <property name="frameShadow">
+              <enum>QFrame::Shadow::Raised</enum>
+             </property>
+             <layout class="QVBoxLayout" name="verticalLayout_9">
+              <item>
+               <widget class="QLabel" name="Label_dname">
+                <property name="text">
+                 <string>TextLabel</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="Label_deID">
+                <property name="text">
+                 <string>TextLabel</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="Label_department">
+                <property name="text">
+                 <string>TextLabel</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="Label_max_patients">
+                <property name="text">
+                 <string>TextLabel</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="Label_work_schedule">
+                <property name="text">
+                 <string>TextLabel</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="Label_fee">
+                <property name="text">
+                 <string>TextLabel</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+            <widget class="QLineEdit" name="doctorsearchEdit">
+             <property name="geometry">
+              <rect>
+               <x>240</x>
+               <y>20</y>
+               <width>281</width>
+               <height>41</height>
+              </rect>
+             </property>
             </widget>
            </widget>
            <widget class="QPushButton" name="pushButton_regdoctor_back">
@@ -673,6 +742,19 @@ QFrame#frame_8 QPushButton:pressed{
             </property>
             <property name="text">
              <string>返回</string>
+            </property>
+           </widget>
+           <widget class="QPushButton" name="pushButton_searchdoctor">
+            <property name="geometry">
+             <rect>
+              <x>560</x>
+              <y>20</y>
+              <width>93</width>
+              <height>28</height>
+             </rect>
+            </property>
+            <property name="text">
+             <string>查询</string>
             </property>
            </widget>
           </widget>

@@ -8,6 +8,35 @@
 #include <QPushButton>
 #include <QLabel>
 #include <QFrame>
+#include <QObject>
+
+
+
+#include <QVBoxLayout>
+#include <QFormLayout>
+
+#include <QSpinBox>
+#include <QCheckBox>
+
+
+#include <QTextEdit>
+#include <QMessageBox>
+#include <QGraphicsEffect>
+
+
+#include <QComboBox>
+
+#include <QFileDialog>
+#include <QtNetwork/QTcpSocket>
+
+#include <QWidget>
+#include <QFile>
+#include <QTextStream>
+#include <QHostAddress>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QDebug>
+
 
 namespace Ui {
 class MainWindow_patient;
@@ -45,6 +74,7 @@ private slots:
     // 医生信息页面
     //void on_pushButton_docdetail_clicked();
     void on_pushButton_regdoctor_back_clicked();
+    void on_pushButton_searchdoctor_clicked();
 
     // 医生详情页面
     //void on_pushButton_doctor_close_clicked();
@@ -68,9 +98,15 @@ private slots:
     void on_pushButton_send_clicked();
     void on_pushButton_com_back_clicked();
 
+    void onSocketConnected();
+    void onSocketDisconnected();
+    void onSocketError(QAbstractSocket::SocketError socketError);
+
+
+
 private:
     Ui::MainWindow_patient *ui;
-
+    QTcpSocket *tcpSocket;
     // 初始化函数
     void initUI();
     void setupConnections();
