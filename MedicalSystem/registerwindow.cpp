@@ -103,13 +103,6 @@ RegisterWindow::RegisterWindow(QWidget *parent)
     doctorNameEdit->setStyleSheet("QLineEdit { border: 1px solid #ccc; border-radius: 5px; padding: 5px; }");
     doctorLayout->addRow(doctorNameLabel, doctorNameEdit);
 
-    doctorUsernameLabel = new QLabel("用户名:", centralWidget);
-    doctorUsernameLabel->setStyleSheet("font: 14px 'Arial'; color: #333;");
-    doctorUsernameEdit = new QLineEdit(centralWidget);
-    doctorUsernameEdit->setPlaceholderText("请输入用户名");
-    doctorUsernameEdit->setStyleSheet("QLineEdit { border: 1px solid #ccc; border-radius: 5px; padding: 5px; }");
-    doctorLayout->addRow(doctorUsernameLabel, doctorUsernameEdit);
-
     doctorPasswordLabel = new QLabel("密码:", centralWidget);
     doctorPasswordLabel->setStyleSheet("font: 14px 'Arial'; color: #333;");
     doctorPasswordEdit = new QLineEdit(centralWidget);

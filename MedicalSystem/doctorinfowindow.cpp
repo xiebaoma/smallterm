@@ -3,7 +3,7 @@
 
 DoctorInfoWindow::DoctorInfoWindow(QWidget *parent) : QMainWindow(parent)
 {
-    setWindowTitle("个人信息");
+    setWindowTitle("个人信息修改");
     resize(450, 600);
     setStyleSheet(
         "QMainWindow {"
@@ -73,6 +73,14 @@ DoctorInfoWindow::DoctorInfoWindow(QWidget *parent) : QMainWindow(parent)
 
     QFormLayout *mainLayout = new QFormLayout(centralWidget);
 
+    oldEmployeeIDLabel = new QLabel("旧工号:", centralWidget);
+    oldEmployeeIDLabel->setStyleSheet("font: 14px 'Arial'; color: #333;");
+    oldEmployeeIDEdit = new QLineEdit(centralWidget);
+    oldEmployeeIDEdit->setPlaceholderText("请输入旧工号");
+    oldEmployeeIDEdit->setStyleSheet("QLineEdit { border: 1px solid #ccc; border-radius: 5px; padding: 5px; }");
+    mainLayout->addRow(oldEmployeeIDLabel, oldEmployeeIDEdit);
+
+
     employeeIDLabel = new QLabel("工号:", centralWidget);
     employeeIDLabel->setStyleSheet("font: 14px 'Arial'; color: #333;");
     employeeIDEdit = new QLineEdit(centralWidget);
@@ -117,7 +125,7 @@ DoctorInfoWindow::DoctorInfoWindow(QWidget *parent) : QMainWindow(parent)
     photoLayout->addWidget(photoButton);
     mainLayout->addRow(doctorPhotoLabel, photoLayout);
 
-    submitButton = new QPushButton("选择", centralWidget);
+    submitButton = new QPushButton("提交", centralWidget);
     submitButton->setStyleSheet(
         "QPushButton { background-color: #6c757d; color: white; border-radius: 5px; padding: 8px; font: 14px 'Arial'; }"
         "QPushButton:hover { background-color: #5a6268; }"
@@ -154,7 +162,7 @@ void DoctorInfoWindow::returnMainWindow()
 void DoctorInfoWindow::onSubmitClicked()
 {
     QMap<QString, QVariant> variantMap;
-
+    QString oldEmployeeID = oldEmployeeIDEdit->text();
     QString newEmployeeID = employeeIDEdit->text();
     QString newDepartment = departmentEdit->text();
     QString newWorkTime = workTimeEdit->text();
@@ -169,10 +177,12 @@ void DoctorInfoWindow::onSubmitClicked()
     }
 
     // 将医生输入数据组织成 QMap
-    variantMap["information_doctor"] = "1";
+
+    variantMap["old_employee_id"] = oldEmployeeID;
+    variantMap["reset_doctor_information"] = "1";
     variantMap["employee_id"] = newEmployeeID;
     variantMap["department"] = newDepartment;
-    variantMap["work_time"] = newWorkTime;
+    variantMap["work_schedule"] = newWorkTime;
     variantMap["fee"] =  newRegisteredFee;
     if (!newPhotoPath.isEmpty()) {
         variantMap["photo_path"] = newPhotoPath;
@@ -263,4 +273,3 @@ void DoctorInfoWindow::onSocketError(QAbstractSocket::SocketError socketError) {
     qDebug() << "缓冲区数据:" << QString(tcpSocket->readAll());
     QMessageBox::critical(this, "网络错误", errorMsg);
 }
-

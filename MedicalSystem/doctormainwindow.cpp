@@ -251,9 +251,12 @@ void DoctorMainWindow::onReceptionClicked()
 
 QString DoctorMainWindow::returnAccount()
 {
-    //returnAccount 是一个普通的成员函数，不是构造函数，无法直接访问构造函数的 parent 参数,所以用parent(),可以动态调用
     LoginWindow *loginWindow = qobject_cast<LoginWindow *>(parent());
+    if (!loginWindow) {
+        qWarning() << "Failed to cast parent to LoginWindow";
+        return QString();
+    }
     QString doctorAccount = loginWindow->account;
-    //qDebug() << "测试信息："<< doctorAccount;
+    qDebug() << "DoctorMainWindow::returnAccount() returning:" << doctorAccount;
     return doctorAccount;
 }
