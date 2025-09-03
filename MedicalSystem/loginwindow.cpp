@@ -209,10 +209,10 @@ void LoginWindow::onLoginClicked() {
 
             QJsonObject responseObject = jsonResponse.object();
             qDebug() << "解析后的 JSON 对象:" << responseObject;
-            QString status = responseObject.value("status").toString();
+            QString status = responseObject.value("verificationSuccess").toString();
             QString message = responseObject.value("error").toString();
 
-            if (status == "success") {
+            if (status == "verificationSuccess") {
                 QMessageBox::information(this, "登录成功", "欢迎！进入主页面（角色：" + role + "）");
                 if (role == "医生") {
                     jumpToDoctorWindow();

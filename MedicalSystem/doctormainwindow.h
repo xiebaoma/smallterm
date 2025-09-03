@@ -125,6 +125,10 @@ private slots:
     void onSearchClicked();
     void onEndVisitClicked();
 
+    void onSocketConnected();
+    void onSocketDisconnected();
+    void onSocketError(QAbstractSocket::SocketError socketError);
+
 private:
     QLineEdit *searchEdit;
     QTableWidget *patientTable;
@@ -132,6 +136,18 @@ private:
     QTextEdit *prescriptionEdit;
     QPushButton *searchButton;
     QPushButton *endVisitButton;
+
+    QWidget *patientInfoWidget;
+
+    QLabel *nameLabel;
+    QLabel *phoneLabel;
+    QLabel *birthDateLabel;
+    QLabel *idCardLabel;
+    QLabel *emailLabel;
+    QLabel *medicalRecordLabel;
+    QLabel *prescriptionLabel;
+
+    QTcpSocket* tcpSocket;
 };
 
 class DoctorInfoWindow : public QMainWindow
@@ -140,6 +156,7 @@ class DoctorInfoWindow : public QMainWindow
 
 public:
     DoctorInfoWindow(QWidget *parent = nullptr);
+    QString returnAccount();
 
 private slots:
     void returnMainWindow();
@@ -152,8 +169,10 @@ private slots:
 
 
 private:
+    QLabel *oldEmployeeIDLabel;
     QLabel *employeeIDLabel;
     QLineEdit *employeeIDEdit;
+    QLineEdit *oldEmployeeIDEdit;
     QLineEdit *departmentEdit;
     QLineEdit *workTimeEdit;
     QLineEdit *registeredFeeEdit;
@@ -171,10 +190,6 @@ private:
 
     QTcpSocket* tcpSocket;
 };
-
-
-
-
 
 
 
