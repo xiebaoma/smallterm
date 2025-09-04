@@ -1,10 +1,10 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
-#include "puzzlecustomizationwidget.h"
-#include "freemodewidget.h"
-#include "pkmodewidget.h"
-#include "recordwidget.h"
-#include "gamemodewidget.h"
+#include "./ModePages/puzzlecustomizationwidget.h"
+#include "./ModePages/freemodewidget.h"
+#include "./ModePages/pkmodewidget.h"
+#include "./ModePages/recordwidget.h"
+#include "./ModePages/gamemodewidget.h"
 
 #include <QMainWindow>
 #include <QPushButton>

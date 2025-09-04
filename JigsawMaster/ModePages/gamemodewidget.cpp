@@ -1,7 +1,7 @@
 #include "gamemodewidget.h"
 #include <QFontDatabase>
 #include <QMessageBox>
-#include "challengemode.h"
+#include "../challengemode.h"
 GameModeWidget::GameModeWidget(QWidget *parent)
     : QWidget(parent)
     , mainLayout(nullptr)

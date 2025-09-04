@@ -2,7 +2,7 @@
 #include <QMessageBox>
 #include <QApplication>
 #include <QStandardPaths>
-#include "jigsaw33.h"
+#include "../JigsawPages/jigsaw33.h"
 PuzzleCustomizationWidget::PuzzleCustomizationWidget(QWidget *parent)
     : QWidget(parent)
     , mainLayout(nullptr)

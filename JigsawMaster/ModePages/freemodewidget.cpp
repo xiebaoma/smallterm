@@ -1,5 +1,5 @@
 #include "freemodewidget.h"
-#include "jigsaw33.h"
+#include "../JigsawPages/jigsaw33.h"
 #include <QMessageBox>
 
 FreeModeWidget::FreeModeWidget(QWidget *parent)

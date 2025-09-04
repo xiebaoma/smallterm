@@ -25,22 +25,10 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
     qt_add_executable(JigsawMaster
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
-        puzzlecustomizationwidget.h puzzlecustomizationwidget.cpp
-
-        jigsawpiecewidget.h jigsawpiecewidget.cpp
-        jigsaw33.h jigsaw33.cpp jigsaw33.ui
-        freemodewidget.h
-        freemodewidget.cpp
-
-
         resources.qrc
-        gamemodewidget.h
-        gamemodewidget.cpp
-        recordwidget.h
-        recordwidget.cpp
-        pkmodewidget.h
-        pkmode.cpp
         challengemode.h challengemode.cpp challengemode.ui
+        JigsawPages/jigsaw33.cpp JigsawPages/jigsaw33.h JigsawPages/jigsaw33.ui JigsawPages/jigsawpiecewidget.cpp JigsawPages/jigsawpiecewidget.h
+        ModePages/freemodewidget.cpp ModePages/freemodewidget.h ModePages/gamemodewidget.cpp ModePages/gamemodewidget.h ModePages/pkmode.cpp ModePages/pkmodewidget.h ModePages/puzzlecustomizationwidget.cpp ModePages/puzzlecustomizationwidget.h ModePages/recordwidget.cpp ModePages/recordwidget.h
 
 
 

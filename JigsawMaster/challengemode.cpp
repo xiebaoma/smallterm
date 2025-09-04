@@ -1,6 +1,6 @@
 #include "challengemode.h"
 #include "ui_challengemode.h"
-#include "jigsaw33.h"
+#include "./JigsawPages/jigsaw33.h"
 ChallengeMode::ChallengeMode(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::ChallengeMode)
