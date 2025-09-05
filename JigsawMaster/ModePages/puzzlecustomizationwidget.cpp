@@ -176,7 +176,7 @@ void PuzzleCustomizationWidget::setupDifficultySection()
     difficulty3x3 = new QRadioButton("3x3 (9块) - 简单", difficultyGroupBox);
     difficulty4x4 = new QRadioButton("4x4 (16块) - 中等", difficultyGroupBox);
     difficulty5x5 = new QRadioButton("5x5 (25块) - 困难", difficultyGroupBox);
-    difficulty6x6 = new QRadioButton("6x6 (36块) - 专家", difficultyGroupBox);
+    //difficulty6x6 = new QRadioButton("6x6 (36块) - 专家", difficultyGroupBox);
 
     // 设置单选按钮样式
     QString radioButtonStyle = "QRadioButton { "
@@ -202,13 +202,13 @@ void PuzzleCustomizationWidget::setupDifficultySection()
     difficulty3x3->setStyleSheet(radioButtonStyle);
     difficulty4x4->setStyleSheet(radioButtonStyle);
     difficulty5x5->setStyleSheet(radioButtonStyle);
-    difficulty6x6->setStyleSheet(radioButtonStyle);
+    //difficulty6x6->setStyleSheet(radioButtonStyle);
 
     // 添加到按钮组
     difficultyButtonGroup->addButton(difficulty3x3, 0);
     difficultyButtonGroup->addButton(difficulty4x4, 1);
     difficultyButtonGroup->addButton(difficulty5x5, 2);
-    difficultyButtonGroup->addButton(difficulty6x6, 3);
+    //difficultyButtonGroup->addButton(difficulty6x6, 3);
 
     // 默认选择3x3
     difficulty3x3->setChecked(true);
@@ -225,7 +225,7 @@ void PuzzleCustomizationWidget::setupDifficultySection()
     difficultyLayout->addWidget(difficulty3x3);
     difficultyLayout->addWidget(difficulty4x4);
     difficultyLayout->addWidget(difficulty5x5);
-    difficultyLayout->addWidget(difficulty6x6);
+    //difficultyLayout->addWidget(difficulty6x6);
     difficultyLayout->addWidget(difficultyInfoLabel);
 }
 
@@ -252,9 +252,9 @@ void PuzzleCustomizationWidget::setupShapeSection()
     // 形状选择下拉框
     shapeComboBox = new QComboBox(shapeGroupBox);
     shapeComboBox->addItem("经典拼图 - 传统拼图形状", "classic");
-    shapeComboBox->addItem("方形切割 - 简单方块", "square");
-    shapeComboBox->addItem("圆形切割 - 圆形碎片", "circle");
-    shapeComboBox->addItem("六边形 - 蜂巢形状", "hexagon");
+    shapeComboBox->addItem("三角形拼图 - 对角线切割", "triangle");
+    // shapeComboBox->addItem("圆形切割 - 圆形碎片", "circle");
+    // shapeComboBox->addItem("六边形 - 蜂巢形状", "hexagon");
 
     shapeComboBox->setStyleSheet("QComboBox { "
                                  "font-size: 14px; "
@@ -292,7 +292,7 @@ void PuzzleCustomizationWidget::setupShapeSection()
     shapePreviewLabel->setText("形状预览区域\n(待实现)");
 
     // 形状描述
-    shapeDescriptionLabel = new QLabel("经典拼图形状，具有凸起和凹陷的边缘，增加拼图挑战性。", shapeGroupBox);
+    shapeDescriptionLabel = new QLabel("经典拼图形状，方形拼图。", shapeGroupBox);
     shapeDescriptionLabel->setStyleSheet("QLabel { "
                                          "color: #7f8c8d; "
                                          "font-size: 13px; "
@@ -415,11 +415,11 @@ void PuzzleCustomizationWidget::onDifficultyChanged()
         difficultyText = "5x5";
         infoText = "当前选择: 5x5 (有挑战性)";
         break;
-    case 3:
-        currentDifficulty = "6x6";
-        difficultyText = "6x6";
-        infoText = "当前选择: 6x6 (专家级别)";
-        break;
+    // case 3:
+    //     currentDifficulty = "6x6";
+    //     difficultyText = "6x6";
+    //     infoText = "当前选择: 6x6 (专家级别)";
+    //     break;
     }
 
     difficultyInfoLabel->setText(infoText);
@@ -433,17 +433,17 @@ void PuzzleCustomizationWidget::onShapeChanged()
     QString description;
     switch (index) {
     case 0:
-        description = "经典拼图形状，具有凸起和凹陷的边缘，增加拼图挑战性。";
+        description = "经典拼图形状，方形拼图。";
         break;
     case 1:
-        description = "简单的方形切割，适合快速拼图和初学者。";
+        description = "简单的三角形切割。";
         break;
-    case 2:
-        description = "圆形切割，具有独特的视觉效果和中等难度。";
-        break;
-    case 3:
-        description = "六边形蜂巢形状，提供独特的拼图体验。";
-        break;
+    // case 2:
+    //     description = "圆形切割，具有独特的视觉效果和中等难度。";
+    //     break;
+    // case 3:
+    //     description = "六边形蜂巢形状，提供独特的拼图体验。";
+    //     break;
     }
 
     shapeDescriptionLabel->setText(description);

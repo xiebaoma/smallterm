@@ -113,7 +113,7 @@ void JigsawPieceWidget::mouseReleaseEvent(QMouseEvent* event)
         // 尝试吸附到任何合适的目标
         if (m_snapEnabled && !findAndSnapToBestTarget(event->globalPos())) {
             // 如果没有找到合适的目标，恢复位置
-            restorePosition();
+            //restorePosition();
         }
     }
 
