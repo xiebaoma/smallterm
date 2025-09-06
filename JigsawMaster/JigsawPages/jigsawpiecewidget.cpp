@@ -60,7 +60,7 @@ void JigsawPieceWidget::snapToTarget()
     m_isSnapped = true;
 
     // 改变样式表示已吸附
-    setStyleSheet("background-color: lightgreen; border: 2px solid green;");
+    setStyleSheet("background-color: lightgreen; border: 1px solid black;");
 }
 
 void JigsawPieceWidget::restorePosition()
