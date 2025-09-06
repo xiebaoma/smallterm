@@ -28,7 +28,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         resources.qrc
         challengemode.h challengemode.cpp challengemode.ui
         JigsawPages/jigsaw33.cpp JigsawPages/jigsaw33.h JigsawPages/jigsaw33.ui JigsawPages/jigsawpiecewidget.cpp JigsawPages/jigsawpiecewidget.h
-        ModePages/freemodewidget.cpp ModePages/freemodewidget.h ModePages/gamemodewidget.cpp ModePages/gamemodewidget.h ModePages/pkmode.cpp ModePages/pkmodewidget.h ModePages/puzzlecustomizationwidget.cpp ModePages/puzzlecustomizationwidget.h ModePages/recordwidget.cpp ModePages/recordwidget.h
+        ModePages/freemodewidget.cpp ModePages/freemodewidget.h ModePages/gamemodewidget.cpp ModePages/gamemodewidget.h ModePages/pkmode.cpp ModePages/pkmodewidget.h ModePages/puzzlecustomizationwidget.cpp ModePages/puzzlecustomizationwidget.h ModePages/recordwidget.cpp ModePages/recordwidget.h ModePages/imagecropdialog.cpp ModePages/imagecropdialog.h
 
 
 

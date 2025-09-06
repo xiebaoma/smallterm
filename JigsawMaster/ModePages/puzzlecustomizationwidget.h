@@ -15,6 +15,8 @@
 #include <QPixmap>
 #include <QScrollArea>
 
+class ImageCropDialog;
+
 class PuzzleCustomizationWidget : public QWidget
 {
     Q_OBJECT
@@ -29,15 +31,15 @@ signals:
 private slots:
     void onImportImageClicked();
     void onDifficultyChanged();
-    void onShapeChanged();
     void onStartPuzzleClicked();
     void onBackClicked();
+    void onImportSchemeClicked();
+    void onExportSchemeClicked();
 
 private:
     void setupUI();
     void setupImageSection();
     void setupDifficultySection();
-    void setupShapeSection();
     void setupControlButtons();
     void setupConnections();
     void updateImageDisplay(const QString &imagePath);
@@ -62,22 +64,19 @@ private:
     QRadioButton *difficulty4x4;
     QRadioButton *difficulty5x5;
     QRadioButton *difficulty6x6;
+    QRadioButton *difficultyTriangle;
     QLabel *difficultyInfoLabel;
-
-    // 形状选择区域
-    QGroupBox *shapeGroupBox;
-    QComboBox *shapeComboBox;
-    QLabel *shapePreviewLabel;
-    QLabel *shapeDescriptionLabel;
 
     // 控制按钮
     QHBoxLayout *buttonLayout;
+    QHBoxLayout *schemeButtonLayout;
     QPushButton *startPuzzleButton;
     QPushButton *backButton;
+    QPushButton *importSchemeButton;
+    QPushButton *exportSchemeButton;
 
     // 当前设置
     QString currentDifficulty;
-    QString currentShape;
 };
 
 #endif // PUZZLECUSTOMIZATIONWIDGET_H

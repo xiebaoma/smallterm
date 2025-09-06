@@ -1,7 +1,9 @@
 #include "puzzlecustomizationwidget.h"
+#include "imagecropdialog.h"
 #include <QMessageBox>
 #include <QApplication>
 #include <QStandardPaths>
+#include <QFileInfo>
 #include "../JigsawPages/jigsaw33.h"
 PuzzleCustomizationWidget::PuzzleCustomizationWidget(QWidget *parent)
     : QWidget(parent)
@@ -18,16 +20,15 @@ PuzzleCustomizationWidget::PuzzleCustomizationWidget(QWidget *parent)
     , difficulty4x4(nullptr)
     , difficulty5x5(nullptr)
     , difficulty6x6(nullptr)
+    , difficultyTriangle(nullptr)
     , difficultyInfoLabel(nullptr)
-    , shapeGroupBox(nullptr)
-    , shapeComboBox(nullptr)
-    , shapePreviewLabel(nullptr)
-    , shapeDescriptionLabel(nullptr)
     , buttonLayout(nullptr)
+    , schemeButtonLayout(nullptr)
     , startPuzzleButton(nullptr)
     , backButton(nullptr)
+    , importSchemeButton(nullptr)
+    , exportSchemeButton(nullptr)
     , currentDifficulty("3x3")
-    , currentShape("classic")
 {
     setupUI();
     setupConnections();
@@ -56,17 +57,16 @@ void PuzzleCustomizationWidget::setupUI()
     // 设置各个区域
     setupImageSection();
     setupDifficultySection();
-    setupShapeSection();
     setupControlButtons();
 
     // 添加到内容布局
     contentLayout->addWidget(imageGroupBox);
     contentLayout->addWidget(difficultyGroupBox);
-    contentLayout->addWidget(shapeGroupBox);
     contentLayout->addStretch();
 
     // 添加滚动区域到主布局
     mainLayout->addWidget(scrollArea);
+    mainLayout->addLayout(schemeButtonLayout);
     mainLayout->addLayout(buttonLayout);
 
     setLayout(mainLayout);
@@ -176,6 +176,7 @@ void PuzzleCustomizationWidget::setupDifficultySection()
     difficulty3x3 = new QRadioButton("3x3 (9块) - 简单", difficultyGroupBox);
     difficulty4x4 = new QRadioButton("4x4 (16块) - 中等", difficultyGroupBox);
     difficulty5x5 = new QRadioButton("5x5 (25块) - 困难", difficultyGroupBox);
+    difficultyTriangle = new QRadioButton("🔺 三角形拼图 - 特殊", difficultyGroupBox);
     //difficulty6x6 = new QRadioButton("6x6 (36块) - 专家", difficultyGroupBox);
 
     // 设置单选按钮样式
@@ -202,13 +203,15 @@ void PuzzleCustomizationWidget::setupDifficultySection()
     difficulty3x3->setStyleSheet(radioButtonStyle);
     difficulty4x4->setStyleSheet(radioButtonStyle);
     difficulty5x5->setStyleSheet(radioButtonStyle);
+    difficultyTriangle->setStyleSheet(radioButtonStyle);
     //difficulty6x6->setStyleSheet(radioButtonStyle);
 
     // 添加到按钮组
     difficultyButtonGroup->addButton(difficulty3x3, 0);
     difficultyButtonGroup->addButton(difficulty4x4, 1);
     difficultyButtonGroup->addButton(difficulty5x5, 2);
-    //difficultyButtonGroup->addButton(difficulty6x6, 3);
+    difficultyButtonGroup->addButton(difficultyTriangle, 3);
+    //difficultyButtonGroup->addButton(difficulty6x6, 4);
 
     // 默认选择3x3
     difficulty3x3->setChecked(true);
@@ -225,107 +228,73 @@ void PuzzleCustomizationWidget::setupDifficultySection()
     difficultyLayout->addWidget(difficulty3x3);
     difficultyLayout->addWidget(difficulty4x4);
     difficultyLayout->addWidget(difficulty5x5);
+    difficultyLayout->addWidget(difficultyTriangle);
     //difficultyLayout->addWidget(difficulty6x6);
     difficultyLayout->addWidget(difficultyInfoLabel);
 }
 
-void PuzzleCustomizationWidget::setupShapeSection()
-{
-    shapeGroupBox = new QGroupBox("切割形状", this);
-    shapeGroupBox->setStyleSheet("QGroupBox { "
-                                 "font-size: 16px; "
-                                 "font-weight: bold; "
-                                 "color: #2c3e50; "
-                                 "border: 2px solid #bdc3c7; "
-                                 "border-radius: 8px; "
-                                 "margin-top: 10px; "
-                                 "padding-top: 15px; "
-                                 "} "
-                                 "QGroupBox::title { "
-                                 "subcontrol-origin: margin; "
-                                 "left: 10px; "
-                                 "padding: 0 10px 0 10px; "
-                                 "}");
-
-    QVBoxLayout *shapeLayout = new QVBoxLayout(shapeGroupBox);
-
-    // 形状选择下拉框
-    shapeComboBox = new QComboBox(shapeGroupBox);
-    shapeComboBox->addItem("经典拼图 - 传统拼图形状", "classic");
-    shapeComboBox->addItem("三角形拼图 - 对角线切割", "triangle");
-    // shapeComboBox->addItem("圆形切割 - 圆形碎片", "circle");
-    // shapeComboBox->addItem("六边形 - 蜂巢形状", "hexagon");
-
-    shapeComboBox->setStyleSheet("QComboBox { "
-                                 "font-size: 14px; "
-                                 "padding: 8px; "
-                                 "border: 2px solid #bdc3c7; "
-                                 "border-radius: 6px; "
-                                 "background-color: white; "
-                                 "} "
-                                 "QComboBox:hover { "
-                                 "border-color: #3498db; "
-                                 "} "
-                                 "QComboBox::drop-down { "
-                                 "width: 30px; "
-                                 "border: none; "
-                                 "} "
-                                 "QComboBox::down-arrow { "
-                                 "image: none; "
-                                 "border: 2px solid #3498db; "
-                                 "width: 8px; "
-                                 "height: 8px; "
-                                 "margin: 4px; "
-                                 "}");
-
-    // 形状预览(占位)
-    shapePreviewLabel = new QLabel(shapeGroupBox);
-    shapePreviewLabel->setMinimumSize(200, 100);
-    shapePreviewLabel->setAlignment(Qt::AlignCenter);
-    shapePreviewLabel->setStyleSheet("QLabel { "
-                                     "border: 2px solid #bdc3c7; "
-                                     "border-radius: 6px; "
-                                     "background-color: #ecf0f1; "
-                                     "color: #7f8c8d; "
-                                     "font-size: 12px; "
-                                     "}");
-    shapePreviewLabel->setText("形状预览区域\n(待实现)");
-
-    // 形状描述
-    shapeDescriptionLabel = new QLabel("经典拼图形状，方形拼图。", shapeGroupBox);
-    shapeDescriptionLabel->setStyleSheet("QLabel { "
-                                         "color: #7f8c8d; "
-                                         "font-size: 13px; "
-                                         "margin-top: 10px; "
-                                         "}");
-    shapeDescriptionLabel->setWordWrap(true);
-
-    shapeLayout->addWidget(shapeComboBox);
-    shapeLayout->addSpacing(10);
-
-    QHBoxLayout *previewLayout = new QHBoxLayout();
-    previewLayout->addStretch();
-    previewLayout->addWidget(shapePreviewLabel);
-    previewLayout->addStretch();
-
-    shapeLayout->addLayout(previewLayout);
-    shapeLayout->addWidget(shapeDescriptionLabel);
-}
 
 void PuzzleCustomizationWidget::setupControlButtons()
 {
+    // 方案管理按钮布局
+    schemeButtonLayout = new QHBoxLayout();
+
+    // 导入方案按钮
+    importSchemeButton = new QPushButton("📥 导入方案", this);
+    importSchemeButton->setMinimumSize(130, 40);
+    importSchemeButton->setStyleSheet("QPushButton { "
+                                      "font-size: 14px; "
+                                      "background-color: #3498db; "
+                                      "color: white; "
+                                      "border: none; "
+                                      "border-radius: 6px; "
+                                      "padding: 8px 16px; "
+                                      "} "
+                                      "QPushButton:hover { "
+                                      "background-color: #2980b9; "
+                                      "} "
+                                      "QPushButton:pressed { "
+                                      "background-color: #21618c; "
+                                      "}");
+
+    // 导出方案按钮
+    exportSchemeButton = new QPushButton("📤 导出方案", this);
+    exportSchemeButton->setMinimumSize(130, 40);
+    exportSchemeButton->setStyleSheet("QPushButton { "
+                                      "font-size: 14px; "
+                                      "background-color: #9b59b6; "
+                                      "color: white; "
+                                      "border: none; "
+                                      "border-radius: 6px; "
+                                      "padding: 8px 16px; "
+                                      "} "
+                                      "QPushButton:hover { "
+                                      "background-color: #8e44ad; "
+                                      "} "
+                                      "QPushButton:pressed { "
+                                      "background-color: #71368a; "
+                                      "}");
+
+    // 方案按钮布局
+    schemeButtonLayout->addStretch();
+    schemeButtonLayout->addWidget(importSchemeButton);
+    schemeButtonLayout->addSpacing(15);
+    schemeButtonLayout->addWidget(exportSchemeButton);
+    schemeButtonLayout->addStretch();
+
+    // 主要控制按钮布局
     buttonLayout = new QHBoxLayout();
 
     // 返回按钮
-    backButton = new QPushButton("返回主页", this);
-    backButton->setMinimumSize(120, 45);
+    backButton = new QPushButton("🏠 返回主页", this);
+    backButton->setMinimumSize(130, 50);
     backButton->setStyleSheet("QPushButton { "
                               "font-size: 16px; "
                               "background-color: #95a5a6; "
                               "color: white; "
                               "border: none; "
                               "border-radius: 8px; "
-                              "padding: 10px 20px; "
+                              "padding: 12px 20px; "
                               "} "
                               "QPushButton:hover { "
                               "background-color: #7f8c8d; "
@@ -335,15 +304,16 @@ void PuzzleCustomizationWidget::setupControlButtons()
                               "}");
 
     // 开始拼图按钮
-    startPuzzleButton = new QPushButton("开始拼图", this);
-    startPuzzleButton->setMinimumSize(120, 45);
+    startPuzzleButton = new QPushButton("🧩 开始拼图", this);
+    startPuzzleButton->setMinimumSize(130, 50);
     startPuzzleButton->setStyleSheet("QPushButton { "
                                      "font-size: 16px; "
                                      "background-color: #e67e22; "
                                      "color: white; "
                                      "border: none; "
                                      "border-radius: 8px; "
-                                     "padding: 10px 20px; "
+                                     "padding: 12px 20px; "
+                                     "font-weight: bold; "
                                      "} "
                                      "QPushButton:hover { "
                                      "background-color: #d35400; "
@@ -370,14 +340,12 @@ void PuzzleCustomizationWidget::setupConnections()
     connect(importButton, &QPushButton::clicked, this, &PuzzleCustomizationWidget::onImportImageClicked);
     connect(backButton, &QPushButton::clicked, this, &PuzzleCustomizationWidget::onBackClicked);
     connect(startPuzzleButton, &QPushButton::clicked, this, &PuzzleCustomizationWidget::onStartPuzzleClicked);
+    connect(importSchemeButton, &QPushButton::clicked, this, &PuzzleCustomizationWidget::onImportSchemeClicked);
+    connect(exportSchemeButton, &QPushButton::clicked, this, &PuzzleCustomizationWidget::onExportSchemeClicked);
 
     // 难度选择变化
     connect(difficultyButtonGroup, QOverload<QAbstractButton*>::of(&QButtonGroup::buttonClicked),
             this, [this]() { onDifficultyChanged(); });
-
-    // 形状选择变化
-    connect(shapeComboBox, QOverload<int>::of(&QComboBox::currentIndexChanged),
-            this, &PuzzleCustomizationWidget::onShapeChanged);
 }
 
 void PuzzleCustomizationWidget::onImportImageClicked()
@@ -388,8 +356,65 @@ void PuzzleCustomizationWidget::onImportImageClicked()
                                                     "图片文件 (*.png *.jpg *.jpeg *.bmp *.gif)");
 
     if (!fileName.isEmpty()) {
-        updateImageDisplay(fileName);
-        startPuzzleButton->setEnabled(true);
+        // 加载原始图片
+        QPixmap originalPixmap(fileName);
+        if (originalPixmap.isNull()) {
+            QMessageBox::warning(this, "错误", "无法加载选择的图片文件！");
+            return;
+        }
+
+        // 检查图片是否为正方形
+        if (originalPixmap.width() == originalPixmap.height()) {
+            // 已经是正方形，直接使用
+            updateImageDisplay(fileName);
+            startPuzzleButton->setEnabled(true);
+        } else {
+            // 不是正方形，需要裁剪
+            QMessageBox::StandardButton reply = QMessageBox::question(this,
+                                                                      "图片裁剪",
+                                                                      "检测到您选择的图片不是正方形。\n\n"
+                                                                      "拼图游戏需要正方形图片以获得最佳体验。\n"
+                                                                      "是否要裁剪图片为正方形？\n\n"
+                                                                      "选择\"是\"进入裁剪模式\n"
+                                                                      "选择\"否\"直接使用原图（可能影响游戏体验）",
+                                                                      QMessageBox::Yes | QMessageBox::No | QMessageBox::Cancel,
+                                                                      QMessageBox::Yes);
+
+            if (reply == QMessageBox::Yes) {
+                // 打开裁剪对话框
+                ImageCropDialog cropDialog(originalPixmap, this);
+                if (cropDialog.exec() == QDialog::Accepted) {
+                    QPixmap croppedPixmap = cropDialog.getCroppedPixmap();
+                    if (!croppedPixmap.isNull()) {
+                        // 保存裁剪后的图片到临时文件
+                        QString tempDir = QStandardPaths::writableLocation(QStandardPaths::TempLocation);
+                        QString tempFileName = tempDir + "/cropped_puzzle_image.png";
+
+                        if (croppedPixmap.save(tempFileName, "PNG")) {
+                            updateImageDisplay(tempFileName);
+                            startPuzzleButton->setEnabled(true);
+
+                            // 显示成功信息
+                            QMessageBox::information(this, "裁剪完成",
+                                                     QString("图片已成功裁剪为 %1x%1 像素的正方形！")
+                                                         .arg(croppedPixmap.width()));
+                        } else {
+                            QMessageBox::warning(this, "错误", "保存裁剪后的图片失败！");
+                        }
+                    }
+                }
+            } else if (reply == QMessageBox::No) {
+                // 直接使用原图
+                updateImageDisplay(fileName);
+                startPuzzleButton->setEnabled(true);
+
+                QMessageBox::information(this, "提示",
+                                         "已导入原始图片。\n\n"
+                                         "注意：非正方形图片可能会在拼图过程中被拉伸，"
+                                         "影响游戏体验。建议使用正方形图片。");
+            }
+            // Cancel 情况下什么都不做
+        }
     }
 }
 
@@ -415,39 +440,21 @@ void PuzzleCustomizationWidget::onDifficultyChanged()
         difficultyText = "5x5";
         infoText = "当前选择: 5x5 (有挑战性)";
         break;
-    // case 3:
-    //     currentDifficulty = "6x6";
-    //     difficultyText = "6x6";
-    //     infoText = "当前选择: 6x6 (专家级别)";
-    //     break;
+    case 3:
+        currentDifficulty = "triangle";
+        difficultyText = "三角形";
+        infoText = "当前选择: 🔺 三角形拼图 (特殊玩法)";
+        break;
+        // case 4:
+        //     currentDifficulty = "6x6";
+        //     difficultyText = "6x6";
+        //     infoText = "当前选择: 6x6 (专家级别)";
+        //     break;
     }
 
     difficultyInfoLabel->setText(infoText);
 }
 
-void PuzzleCustomizationWidget::onShapeChanged()
-{
-    int index = shapeComboBox->currentIndex();
-    currentShape = shapeComboBox->itemData(index).toString();
-
-    QString description;
-    switch (index) {
-    case 0:
-        description = "经典拼图形状，方形拼图。";
-        break;
-    case 1:
-        description = "简单的三角形切割。";
-        break;
-    // case 2:
-    //     description = "圆形切割，具有独特的视觉效果和中等难度。";
-    //     break;
-    // case 3:
-    //     description = "六边形蜂巢形状，提供独特的拼图体验。";
-    //     break;
-    }
-
-    shapeDescriptionLabel->setText(description);
-}
 
 void PuzzleCustomizationWidget::onStartPuzzleClicked()
 {
@@ -459,9 +466,8 @@ void PuzzleCustomizationWidget::onStartPuzzleClicked()
     // 显示配置确认信息
     QString message = QString("拼图配置:\n\n") +
                       QString("图片: %1\n").arg(QFileInfo(currentImagePath).fileName()) +
-                      QString("难度: %1\n").arg(currentDifficulty) +
-                      QString("形状: %1\n\n").arg(shapeComboBox->currentText().split(" - ").first()) +
-                      QString("确定要开始拼图游戏吗？\n\n(注意: 拼图游戏功能暂未实现)");
+                      QString("难度: %1\n\n").arg(currentDifficulty) +
+                      QString("确定要开始拼图游戏吗？\n\n(注意: 部分拼图功能暂未实现)");
 
     QMessageBox::StandardButton reply = QMessageBox::information(this,
                                                                  "开始拼图",
@@ -524,13 +530,47 @@ void PuzzleCustomizationWidget::resetSettings()
     currentDifficulty = "3x3";
     difficultyInfoLabel->setText("当前选择: 3x3 (适合新手)");
 
-    // 重置形状选择
-    shapeComboBox->setCurrentIndex(0);
-    currentShape = "classic";
-    shapeDescriptionLabel->setText("经典拼图形状，具有凸起和凹陷的边缘，增加拼图挑战性。");
-
     // 禁用开始按钮
     startPuzzleButton->setEnabled(false);
+}
 
+void PuzzleCustomizationWidget::onImportSchemeClicked()
+{
+    QString fileName = QFileDialog::getOpenFileName(this,
+                                                    "导入拼图方案",
+                                                    QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation),
+                                                    "拼图方案文件 (*.jps *.json);;所有文件 (*.*)");
 
+    if (!fileName.isEmpty()) {
+        // 这里可以添加实际的导入逻辑
+        QMessageBox::information(this, "导入方案",
+                                 QString("已选择方案文件:\n%1\n\n导入功能将在后续版本中实现！")
+                                     .arg(QFileInfo(fileName).fileName()));
+    }
+}
+
+void PuzzleCustomizationWidget::onExportSchemeClicked()
+{
+    if (currentImagePath.isEmpty()) {
+        QMessageBox::warning(this, "提示", "请先导入图片并配置拼图设置！");
+        return;
+    }
+
+    QString fileName = QFileDialog::getSaveFileName(this,
+                                                    "导出拼图方案",
+                                                    QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation) +
+                                                        "/puzzle_scheme.jps",
+                                                    "拼图方案文件 (*.jps);;JSON文件 (*.json)");
+
+    if (!fileName.isEmpty()) {
+        // 这里可以添加实际的导出逻辑
+        QString schemeInfo = QString("方案配置:\n\n") +
+                             QString("图片: %1\n").arg(QFileInfo(currentImagePath).fileName()) +
+                             QString("难度: %1\n").arg(currentDifficulty);
+
+        QMessageBox::information(this, "导出方案",
+                                 QString("方案将保存到:\n%1\n\n%2\n导出功能将在后续版本中实现！")
+                                     .arg(QFileInfo(fileName).fileName())
+                                     .arg(schemeInfo));
+    }
 }
