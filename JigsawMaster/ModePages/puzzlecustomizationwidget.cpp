@@ -7,6 +7,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include "../JigsawPages/jigsaw33.h"
+#include "../JigsawPages/jigsaw44.h"
 PuzzleCustomizationWidget::PuzzleCustomizationWidget(QWidget *parent)
     : QWidget(parent)
     , mainLayout(nullptr)
@@ -484,6 +485,11 @@ void PuzzleCustomizationWidget::onStartPuzzleClicked()
             jigsaw33->setAttribute(Qt::WA_DeleteOnClose);
             jigsaw33->show();
         }
+        else if(currentDifficulty == "4x4"){
+            Jigsaw44* jigsaw44 =new Jigsaw44(currentImagePath);
+            jigsaw44->setAttribute(Qt::WA_DeleteOnClose);
+            jigsaw44->show();
+        }
         else{
             QMessageBox::information(this, "提示", "拼图游戏功能将在后续版本中实现！");
         }
@@ -564,15 +570,8 @@ void PuzzleCustomizationWidget::onImportSchemeClicked()
         QJsonObject scheme = doc.object();
 
         // 检查必需字段
-        if (!scheme.contains("version") || !scheme.contains("imagePath") || !scheme.contains("difficulty")) {
+        if (!scheme.contains("imagePath") || !scheme.contains("difficulty")) {
             QMessageBox::warning(this, "导入失败", "方案文件缺少必需信息！");
-            return;
-        }
-
-        // 验证版本兼容性
-        QString version = scheme["version"].toString();
-        if (version != "1.0") {
-            QMessageBox::warning(this, "导入失败", "不支持的方案版本！");
             return;
         }
 
@@ -584,7 +583,6 @@ void PuzzleCustomizationWidget::onImportSchemeClicked()
             // 尝试在方案文件同目录下查找
             QFileInfo schemeFileInfo(fileName);
             QString relativePath = schemeFileInfo.path() + "/" + QFileInfo(imagePath).fileName();
-
             if (QFile::exists(relativePath)) {
                 imagePath = relativePath;
             } else {
@@ -665,8 +663,6 @@ void PuzzleCustomizationWidget::onExportSchemeClicked()
 
         // 创建JSON对象
         QJsonObject scheme;
-        scheme["version"] = "1.0";
-        scheme["exportDate"] = QDateTime::currentDateTime().toString(Qt::ISODate);
         scheme["imagePath"] = currentImagePath;
         scheme["difficulty"] = currentDifficulty;
         scheme["imageFileName"] = QFileInfo(currentImagePath).fileName();
@@ -703,7 +699,7 @@ void PuzzleCustomizationWidget::onExportSchemeClicked()
             if (QFile::copy(currentImagePath, targetImagePath)) {
                 QMessageBox::information(this, "复制成功", "图片文件已成功复制！");
             } else {
-                QMessageBox::warning(this, "复制失败", "无法复制图片文件！");
+                QMessageBox::warning(this, "复制失败", "无法复制图片文件，可能是原目录已有重名文件。");
             }
         }
 
