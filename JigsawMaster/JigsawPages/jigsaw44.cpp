@@ -1,6 +1,7 @@
 #include "jigsaw44.h"
 #include "./JigsawPages/ui_jigsaw44.h"
-
+#include <algorithm>
+#include <random>
 Jigsaw44::Jigsaw44(QString Address,QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::Jigsaw44)
@@ -16,12 +17,17 @@ Jigsaw44::Jigsaw44(QString Address,QWidget *parent)
     pieces.resize(16, nullptr);
     targetLabels.resize(16, nullptr);
     setupTargetLabels();
-    int location = 10;
+    //间距坐标
+    int location[16] = {10,40,70,100,130,160,190,220,250,280,310,340,370,400,430,460};
+    //间距坐标的随机打乱
+    std::random_device rd;
+    std::mt19937 g(rd());
+    std::shuffle(std::begin(location), std::end(location), g);
+
     for (int i = 0; i < pieces.size(); ++i) {
         pieces[i] = new JigsawPieceWidget(this);
         pieces[i]->setText(QString("拼图块 %1").arg(i + 1));
-        pieces[i]->setGeometry(10, location, 100, 100);
-        location += 30; // 增加间距避免重叠
+        pieces[i]->setGeometry(10, location[i], 100, 100);
         pieces[i]->setAlignment(Qt::AlignCenter);
         pieces[i]->setFrameStyle(QFrame::Box);
         pieces[i]->hide();
