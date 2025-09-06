@@ -30,7 +30,7 @@ Jigsaw33::Jigsaw33(QString Address,QWidget *parent)
         pieces[i] = new JigsawPieceWidget(this);
         pieces[i]->setText(QString("拼图块 %1").arg(i + 1));
         pieces[i]->setGeometry(10, location[i], 100, 100);
-        qDebug() << location[i];
+        //qDebug() << location[i];
         pieces[i]->setAlignment(Qt::AlignCenter);
         pieces[i]->setFrameStyle(QFrame::Box);
         pieces[i]->hide();
@@ -42,7 +42,6 @@ Jigsaw33::Jigsaw33(QString Address,QWidget *parent)
     }
     // 初始化显示
     ui->timertxt->setText("等待开始...");
-
 }
 
 Jigsaw33::~Jigsaw33()
@@ -80,10 +79,13 @@ void Jigsaw33::endGame(){
         // 显示最终用时
         QString finalTime = elapsedTime.toString("mm:ss");
         //游戏结束信号，发送信号为时间
+        emit sendTime(finalTime);
+        //游戏内接收用时
         receiveTime(finalTime);
         QMessageBox::information(this, "恭喜",
                                  QString("拼图完成！\n用时: %1").arg(finalTime));
     }
+    this->close();
 }
 
 //接受游戏用时

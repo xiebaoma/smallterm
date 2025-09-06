@@ -2,6 +2,7 @@
 #include <QFontDatabase>
 #include <QMessageBox>
 #include "../challengemode.h"
+#include "championshipMode.h"
 GameModeWidget::GameModeWidget(QWidget *parent)
     : QWidget(parent)
     , mainLayout(nullptr)
@@ -58,7 +59,13 @@ void GameModeWidget::setupUI()
                                        "border: none; border-radius: 8px; padding: 10px 20px; } "
                                        "QPushButton:hover { background-color: #339af0; } "
                                        "QPushButton:pressed { background-color: #228be6; }");
-
+    championshipModeButton = new QPushButton("比赛模式", this);
+    championshipModeButton->setMinimumSize(200, 50);
+    championshipModeButton->setStyleSheet("QPushButton { "
+                                       "font-size: 18px; background-color: #4dabf7; color: white; "
+                                       "border: none; border-radius: 8px; padding: 10px 20px; } "
+                                       "QPushButton:hover { background-color: #339af0; } "
+                                       "QPushButton:pressed { background-color: #228be6; }");
     backButton = new QPushButton("返回", this);
     backButton->setMinimumSize(200, 50);
     backButton->setStyleSheet("QPushButton { "
@@ -73,6 +80,8 @@ void GameModeWidget::setupUI()
     buttonVerticalLayout->addWidget(freeModeButton);
     buttonVerticalLayout->addSpacing(20);
     buttonVerticalLayout->addWidget(challengeModeButton);
+    buttonVerticalLayout->addSpacing(20);
+    buttonVerticalLayout->addWidget(championshipModeButton);
     buttonVerticalLayout->addSpacing(20);
     buttonVerticalLayout->addWidget(backButton);
     buttonLayout->addLayout(buttonVerticalLayout);
@@ -92,6 +101,7 @@ void GameModeWidget::setupConnections()
     connect(freeModeButton, &QPushButton::clicked, this, &GameModeWidget::onFreeModeClicked);
     connect(challengeModeButton, &QPushButton::clicked, this, &GameModeWidget::onChallengeModeClicked);
     connect(backButton, &QPushButton::clicked, this, &GameModeWidget::onBackClicked);
+    connect(championshipModeButton, &QPushButton::clicked, this, &GameModeWidget::onChampionshipModeClicked);
 }
 
 void GameModeWidget::onFreeModeClicked()
@@ -106,6 +116,12 @@ void GameModeWidget::onChallengeModeClicked()
     ChallengeMode* challenge =new ChallengeMode();
     challenge->setAttribute(Qt::WA_DeleteOnClose);
     challenge->show();
+}
+
+void GameModeWidget::onChampionshipModeClicked(){
+    championshipMode* championship =new championshipMode();
+    championship->setAttribute(Qt::WA_DeleteOnClose);
+    championship->show();
 }
 
 void GameModeWidget::onBackClicked()
