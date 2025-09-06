@@ -68,12 +68,18 @@ void Jigsaw33::endGame(){
     if (isTimerRunning) {
         timer->stop();
         isTimerRunning = false;
-
         // 显示最终用时
-        QString finalTime = elapsedTime.toString("当前用时 mm:ss");
+        QString finalTime = elapsedTime.toString("mm:ss");
+        //游戏结束信号，发送信号为时间
+        receiveTime(finalTime);
         QMessageBox::information(this, "恭喜",
                                  QString("拼图完成！\n用时: %1").arg(finalTime));
     }
+}
+
+//接受游戏用时
+void Jigsaw33::receiveTime(QString time){
+    qDebug() << time;
 }
 
 //设置拼图放置区域

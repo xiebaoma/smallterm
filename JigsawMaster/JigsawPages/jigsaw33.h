@@ -23,6 +23,9 @@ public:
     explicit Jigsaw33(QString photoAddress,QWidget *parent = nullptr);
     ~Jigsaw33();
 
+signals:
+    void Time(QString);
+
 private slots:
     void on_uploadButton_clicked();
     void updateTimer();     // 更新计时器显示
@@ -45,7 +48,8 @@ private:
     void splitImage();
     void savePieces();
     void displayPieces();
-
+    //接受游戏用时
+    void receiveTime(QString);
     //计时器有关
     QTime *qtime;
     QTimer *timer;          // 计时器
