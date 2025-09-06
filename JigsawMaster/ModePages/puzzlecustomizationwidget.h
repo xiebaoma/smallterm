@@ -44,6 +44,7 @@ private:
     void setupConnections();
     void updateImageDisplay(const QString &imagePath);
     void resetSettings();
+    void updateDifficultyInfo();
 
     // 主布局组件
     QVBoxLayout *mainLayout;
