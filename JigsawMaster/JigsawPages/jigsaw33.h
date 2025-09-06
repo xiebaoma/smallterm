@@ -9,6 +9,8 @@
 #include <QGridLayout>
 #include <QDebug>
 #include <QRegularExpression>
+#include <QTime>
+#include <QTimer>
 namespace Ui {
 class Jigsaw33;
 }
@@ -23,6 +25,7 @@ public:
 
 private slots:
     void on_uploadButton_clicked();
+    void updateTimer();     // 更新计时器显示
 
 private:
     QString photoAddress;
@@ -34,13 +37,20 @@ private:
     QVector<QLabel*> targetLabels;
     void setupTargetLabels(); // 初始化目标Label
     void connectPiecesToTargets(); // 连接拼图块和目标Label
-
+    void searchAnswer();
+    void endGame();
 
     bool loadImage(const QString &fileName);
     void processImage();
     void splitImage();
     void savePieces();
     void displayPieces();
+
+    //计时器有关
+    QTime *qtime;
+    QTimer *timer;          // 计时器
+    QTime elapsedTime;      // 经过的时间
+    bool isTimerRunning;    // 计时器运行状态
 };
 
 #endif // JIGSAW33_H

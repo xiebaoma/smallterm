@@ -20,6 +20,10 @@ public:
     // 获取是否正在吸附
     bool isSnapped() const;
 
+    QLabel* m_correctLabel;   //正确的label
+    bool isCorrect;           //是否归位的bool变量
+signals:
+    void correct();
 protected:
     void mousePressEvent(QMouseEvent* event) override;
     void mouseMoveEvent(QMouseEvent* event) override;

@@ -1,11 +1,18 @@
 #include "jigsaw33.h"
-#include "ui_jigsaw33.h"
+#include "./JigsawPages/ui_jigsaw33.h"
 Jigsaw33::Jigsaw33(QString Address,QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::Jigsaw33)
 {
     photoAddress=Address;
     ui->setupUi(this);
+
+    // 初始化计时器
+    timer = new QTimer(this);
+    elapsedTime = QTime(0, 0, 0);
+    isTimerRunning = false;
+    connect(timer, &QTimer::timeout, this, &Jigsaw33::updateTimer);
+
     pieces.resize(9, nullptr);
     targetLabels.resize(9, nullptr);
     setupTargetLabels();
@@ -20,13 +27,56 @@ Jigsaw33::Jigsaw33(QString Address,QWidget *parent)
         pieces[i]->hide();
     }
     connectPiecesToTargets();
+    //将拼图片的correct信号和验证函数关联
+    foreach(JigsawPieceWidget* piece,pieces){
+        connect(piece,&JigsawPieceWidget::correct,this,&Jigsaw33::searchAnswer);
+    }
+    // 初始化显示
+    ui->timertxt->setText("等待开始...");
+
 }
 
 Jigsaw33::~Jigsaw33()
 {
     delete ui;
+    if (timer) {
+        timer->stop();
+        delete timer;
+    }
 }
 
+// 更新计时器显示
+void Jigsaw33::updateTimer()
+{
+    elapsedTime = elapsedTime.addSecs(1);
+    QString timeText = elapsedTime.toString("mm:ss");
+    ui->timertxt->setText(timeText);
+}
+
+//验证拼图是否完成
+void Jigsaw33::searchAnswer(){
+    foreach(JigsawPieceWidget* piece,pieces){
+        if(piece->isCorrect==false) return;
+    }
+    //程序进展到这里说明拼图已经完成啦！
+    endGame();
+}
+
+//拼图完成，结束游戏
+void Jigsaw33::endGame(){
+    // 停止计时器
+    if (isTimerRunning) {
+        timer->stop();
+        isTimerRunning = false;
+
+        // 显示最终用时
+        QString finalTime = elapsedTime.toString("当前用时 mm:ss");
+        QMessageBox::information(this, "恭喜",
+                                 QString("拼图完成！\n用时: %1").arg(finalTime));
+    }
+}
+
+//设置拼图放置区域
 void Jigsaw33::setupTargetLabels()
 {
     // 根据UI中的Label名称查找并存储
@@ -48,15 +98,17 @@ void Jigsaw33::setupTargetLabels()
     }
 }
 
-// 连接拼图块和目标Label
+// 连接拼图块和应当放置的label位置
 void Jigsaw33::connectPiecesToTargets()
 {
     for (int i = 0; i < pieces.size(); ++i) {
         if (pieces[i] && i < targetLabels.size() && targetLabels[i]) {
-            pieces[i]->setTargetLabel(targetLabels[i]);
+            pieces[i]->m_correctLabel = targetLabels[i];
         }
     }
 }
+
+//开始游戏按钮
 void Jigsaw33::on_uploadButton_clicked()
 {
     QString fileName = photoAddress;
@@ -68,6 +120,15 @@ void Jigsaw33::on_uploadButton_clicked()
                 Qt::KeepAspectRatio, Qt::SmoothTransformation)));
         }
     }
+
+    // 启动计时器
+    if (!isTimerRunning) {
+        elapsedTime = QTime(0, 0, 0);
+        timer->start(1000); // 每秒触发一次
+        isTimerRunning = true;
+        ui->timertxt->setText("00:00");
+    }
+
     //分割图片的过程
     processImage();
     splitImage();

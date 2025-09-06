@@ -8,7 +8,8 @@ JigsawPieceWidget::JigsawPieceWidget(QWidget* parent)
     m_dragging(false),
     m_targetLabel(nullptr),
     m_snapEnabled(true),
-    m_isSnapped(false)
+    m_isSnapped(false),
+    isCorrect(false)
 {
     setMouseTracking(true);
     setFrameStyle(QFrame::Box);
@@ -133,6 +134,12 @@ bool JigsawPieceWidget::findAndSnapToBestTarget(const QPoint& globalPos)
             QPoint targetPos = target->mapFromGlobal(globalPos);
             if (target->rect().contains(targetPos)) {
                 setTargetLabel(target);
+                //检查位置是否正确
+                if(m_correctLabel==m_targetLabel){
+                    isCorrect=true;
+                    emit correct();
+                }
+                else    isCorrect=false;
                 snapToTarget();
                 return true;
             }
