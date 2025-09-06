@@ -4,6 +4,8 @@
 #include <QApplication>
 #include <QStandardPaths>
 #include <QFileInfo>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include "../JigsawPages/jigsaw33.h"
 PuzzleCustomizationWidget::PuzzleCustomizationWidget(QWidget *parent)
     : QWidget(parent)
@@ -534,18 +536,107 @@ void PuzzleCustomizationWidget::resetSettings()
     startPuzzleButton->setEnabled(false);
 }
 
+
+
 void PuzzleCustomizationWidget::onImportSchemeClicked()
 {
     QString fileName = QFileDialog::getOpenFileName(this,
                                                     "导入拼图方案",
                                                     QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation),
-                                                    "拼图方案文件 (*.jps *.json);;所有文件 (*.*)");
+                                                    "拼图方案文件 (*.jps);;JSON文件 (*.json);;所有文件 (*.*)");
 
     if (!fileName.isEmpty()) {
-        // 这里可以添加实际的导入逻辑
-        QMessageBox::information(this, "导入方案",
-                                 QString("已选择方案文件:\n%1\n\n导入功能将在后续版本中实现！")
-                                     .arg(QFileInfo(fileName).fileName()));
+        QFile file(fileName);
+        if (!file.open(QIODevice::ReadOnly)) {
+            QMessageBox::warning(this, "导入失败", "无法打开方案文件！");
+            return;
+        }
+
+        QByteArray data = file.readAll();
+        file.close();
+
+        QJsonDocument doc = QJsonDocument::fromJson(data);
+        if (doc.isNull() || !doc.isObject()) {
+            QMessageBox::warning(this, "导入失败", "无效的方案文件格式！");
+            return;
+        }
+
+        QJsonObject scheme = doc.object();
+
+        // 检查必需字段
+        if (!scheme.contains("version") || !scheme.contains("imagePath") || !scheme.contains("difficulty")) {
+            QMessageBox::warning(this, "导入失败", "方案文件缺少必需信息！");
+            return;
+        }
+
+        // 验证版本兼容性
+        QString version = scheme["version"].toString();
+        if (version != "1.0") {
+            QMessageBox::warning(this, "导入失败", "不支持的方案版本！");
+            return;
+        }
+
+        QString imagePath = scheme["imagePath"].toString();
+        QString difficulty = scheme["difficulty"].toString();
+
+        // 检查图片文件是否存在
+        if (!QFile::exists(imagePath)) {
+            // 尝试在方案文件同目录下查找
+            QFileInfo schemeFileInfo(fileName);
+            QString relativePath = schemeFileInfo.path() + "/" + QFileInfo(imagePath).fileName();
+
+            if (QFile::exists(relativePath)) {
+                imagePath = relativePath;
+            } else {
+                QMessageBox::StandardButton reply = QMessageBox::question(
+                    this,
+                    "图片文件未找到",
+                    QString("原图片文件未找到: %1\n\n是否要重新选择图片文件？").arg(QFileInfo(imagePath).fileName()),
+                    QMessageBox::Yes | QMessageBox::No
+                    );
+
+                if (reply == QMessageBox::Yes) {
+                    QString newImagePath = QFileDialog::getOpenFileName(
+                        this,
+                        "选择拼图图片",
+                        QStandardPaths::writableLocation(QStandardPaths::PicturesLocation),
+                        "图片文件 (*.png *.jpg *.jpeg *.bmp *.gif)"
+                        );
+
+                    if (newImagePath.isEmpty()) {
+                        return; // 用户取消了选择
+                    }
+                    imagePath = newImagePath;
+                } else {
+                    return; // 用户选择不重新选择图片
+                }
+            }
+        }
+
+        // 应用导入的设置
+        updateImageDisplay(imagePath);
+
+        // 设置难度
+        if (difficulty == "3x3") {
+            difficulty3x3->setChecked(true);
+        } else if (difficulty == "4x4") {
+            difficulty4x4->setChecked(true);
+        } else if (difficulty == "5x5") {
+            difficulty5x5->setChecked(true);
+        } else if (difficulty == "triangle") {
+            difficultyTriangle->setChecked(true);
+        }
+
+        currentDifficulty = difficulty;
+        updateDifficultyInfo();
+
+        QMessageBox::information(this, "导入成功",
+                                 QString("拼图方案已成功导入！\n\n"
+                                         "图片: %1\n"
+                                         "难度: %2")
+                                     .arg(QFileInfo(imagePath).fileName())
+                                     .arg(difficulty));
+        startPuzzleButton->setEnabled(true);
     }
 }
 
@@ -556,21 +647,90 @@ void PuzzleCustomizationWidget::onExportSchemeClicked()
         return;
     }
 
+    QString defaultFileName = QString("puzzle_scheme_%1_%2.jps")
+                                  .arg(currentDifficulty)
+                                  .arg(QDateTime::currentDateTime().toString("yyyyMMdd_hhmmss"));
+
     QString fileName = QFileDialog::getSaveFileName(this,
                                                     "导出拼图方案",
-                                                    QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation) +
-                                                        "/puzzle_scheme.jps",
+                                                    QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation) + "/" + defaultFileName,
                                                     "拼图方案文件 (*.jps);;JSON文件 (*.json)");
 
     if (!fileName.isEmpty()) {
-        // 这里可以添加实际的导出逻辑
-        QString schemeInfo = QString("方案配置:\n\n") +
-                             QString("图片: %1\n").arg(QFileInfo(currentImagePath).fileName()) +
-                             QString("难度: %1\n").arg(currentDifficulty);
+        // 确保文件扩展名
+        QFileInfo fileInfo(fileName);
+        if (fileInfo.suffix().isEmpty()) {
+            fileName += ".jps";
+        }
 
-        QMessageBox::information(this, "导出方案",
-                                 QString("方案将保存到:\n%1\n\n%2\n导出功能将在后续版本中实现！")
+        // 创建JSON对象
+        QJsonObject scheme;
+        scheme["version"] = "1.0";
+        scheme["exportDate"] = QDateTime::currentDateTime().toString(Qt::ISODate);
+        scheme["imagePath"] = currentImagePath;
+        scheme["difficulty"] = currentDifficulty;
+        scheme["imageFileName"] = QFileInfo(currentImagePath).fileName();
+
+        // 添加图片信息
+        QPixmap pixmap(currentImagePath);
+        if (!pixmap.isNull()) {
+            scheme["imageWidth"] = pixmap.width();
+            scheme["imageHeight"] = pixmap.height();
+        }
+
+        // 写入文件
+        QFile file(fileName);
+        if (!file.open(QIODevice::WriteOnly)) {
+            QMessageBox::warning(this, "导出失败", "无法创建方案文件！");
+            return;
+        }
+
+        QJsonDocument doc(scheme);
+        file.write(doc.toJson());
+        file.close();
+
+        // 可选：复制图片文件到方案文件同目录（便于移植）
+        QMessageBox::StandardButton reply = QMessageBox::question(
+            this,
+            "导出成功",
+            QString("拼图方案已成功导出到:\n%1\n\n是否要将图片文件复制到同一目录以便移植？")
+                .arg(QFileInfo(fileName).fileName()),
+            QMessageBox::Yes | QMessageBox::No
+            );
+
+        if (reply == QMessageBox::Yes) {
+            QString targetImagePath = QFileInfo(fileName).path() + "/" + QFileInfo(currentImagePath).fileName();
+            if (QFile::copy(currentImagePath, targetImagePath)) {
+                QMessageBox::information(this, "复制成功", "图片文件已成功复制！");
+            } else {
+                QMessageBox::warning(this, "复制失败", "无法复制图片文件！");
+            }
+        }
+
+        QMessageBox::information(this, "导出完成",
+                                 QString("拼图方案导出成功！\n\n"
+                                         "文件: %1\n"
+                                         "图片: %2\n"
+                                         "难度: %3")
                                      .arg(QFileInfo(fileName).fileName())
-                                     .arg(schemeInfo));
+                                     .arg(QFileInfo(currentImagePath).fileName())
+                                     .arg(currentDifficulty));
+
     }
+}
+
+// 添加辅助函数来更新难度信息显示
+void PuzzleCustomizationWidget::updateDifficultyInfo()
+{
+    QString infoText;
+    if (currentDifficulty == "3x3") {
+        infoText = "当前选择: 3x3 (适合新手)";
+    } else if (currentDifficulty == "4x4") {
+        infoText = "当前选择: 4x4 (适合进阶)";
+    } else if (currentDifficulty == "5x5") {
+        infoText = "当前选择: 5x5 (有挑战性)";
+    } else if (currentDifficulty == "triangle") {
+        infoText = "当前选择: 🔺 三角形拼图 (特殊玩法)";
+    }
+    difficultyInfoLabel->setText(infoText);
 }
