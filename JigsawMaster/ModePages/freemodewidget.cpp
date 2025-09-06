@@ -1,5 +1,6 @@
 #include "freemodewidget.h"
 #include "../JigsawPages/jigsaw33.h"
+#include "../JigsawPages/jigsaw44.h"
 #include <QMessageBox>
 
 FreeModeWidget::FreeModeWidget(QWidget *parent)
@@ -194,6 +195,11 @@ void FreeModeWidget::onStartPuzzleClicked()
             Jigsaw33* jigsaw33 =new Jigsaw33(currentImagePath);
             jigsaw33->setAttribute(Qt::WA_DeleteOnClose);
             jigsaw33->show();
+        }
+        if(currentDifficulty == "4x4"){
+            Jigsaw44* jigsaw44 =new Jigsaw44(currentImagePath);
+            jigsaw44->setAttribute(Qt::WA_DeleteOnClose);
+            jigsaw44->show();
         }
         else{
             QMessageBox::information(this, "提示", "拼图游戏功能将在后续版本中实现！");
