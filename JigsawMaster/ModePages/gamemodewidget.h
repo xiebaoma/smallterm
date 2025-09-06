@@ -26,6 +26,7 @@ private:
 private slots:
     void onFreeModeClicked();
     void onChallengeModeClicked();
+    void onChampionshipModeClicked();
     void onBackClicked();
 
 private:
@@ -33,6 +34,7 @@ private:
     QLabel *titleLabel;
     QPushButton *freeModeButton;
     QPushButton *challengeModeButton;
+    QPushButton *championshipModeButton;
     QPushButton *backButton;
 };
 
