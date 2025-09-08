@@ -24,6 +24,9 @@ public:
     explicit Jigsaw44(QString photoAddress,QWidget *parent = nullptr);
     ~Jigsaw44();
 
+signals:
+    void sendTime(QString);
+
 private slots:
     void on_uploadButton_clicked();
     void updateTimer();     // 更新计时器显示

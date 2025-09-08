@@ -1,6 +1,7 @@
 #include "freemodewidget.h"
 #include "../JigsawPages/jigsaw33.h"
 #include "../JigsawPages/jigsaw44.h"
+#include "../JigsawPages/jigsawtriangle.h"
 #include <QMessageBox>
 
 FreeModeWidget::FreeModeWidget(QWidget *parent)
@@ -15,6 +16,7 @@ FreeModeWidget::FreeModeWidget(QWidget *parent)
     , difficulty4x4(nullptr)
     , difficulty5x5(nullptr)
     , difficulty6x6(nullptr)
+    , difficultyTriangle(nullptr)
     , difficultyInfoLabel(nullptr)
     , buttonLayout(nullptr)
     , startPuzzleButton(nullptr)
@@ -98,11 +100,13 @@ void FreeModeWidget::setupDifficultySection()
     difficulty4x4 = new QRadioButton("4x4 (中等难度)");
     difficulty5x5 = new QRadioButton("5x5 (较高难度)");
     difficulty6x6 = new QRadioButton("6x6 (专家难度)");
+    difficultyTriangle = new QRadioButton("三角形 (创新模式)");
     difficulty3x3->setChecked(true);
     difficultyButtonGroup->addButton(difficulty3x3, 3);
     difficultyButtonGroup->addButton(difficulty4x4, 4);
     difficultyButtonGroup->addButton(difficulty5x5, 5);
     difficultyButtonGroup->addButton(difficulty6x6, 6);
+    difficultyButtonGroup->addButton(difficultyTriangle, 7);
 
     difficultyInfoLabel = new QLabel("当前选择: 3x3 (适合新手)", difficultyGroupBox);
     difficultyInfoLabel->setStyleSheet("QLabel { color: #7f8c8d; font-size: 12px; }");
@@ -111,6 +115,7 @@ void FreeModeWidget::setupDifficultySection()
     difficultyLayout->addWidget(difficulty4x4);
     difficultyLayout->addWidget(difficulty5x5);
     difficultyLayout->addWidget(difficulty6x6);
+    difficultyLayout->addWidget(difficultyTriangle);
     difficultyLayout->addWidget(difficultyInfoLabel);
     difficultyLayout->addStretch();
 }
@@ -171,9 +176,14 @@ void FreeModeWidget::onImageSelected(int index)
 void FreeModeWidget::onDifficultyChanged()
 {
     int size = difficultyButtonGroup->checkedId();
-    currentDifficulty = QString("%1x%1").arg(size);
-    difficultyInfoLabel->setText(QString("当前选择: %1 (适合%2)").arg(currentDifficulty).arg(
-        size == 3 ? "新手" : size == 4 ? "中等难度" : size == 5 ? "较高难度" : "专家难度"));
+    if (size == 7) {
+        currentDifficulty = "triangle";
+        difficultyInfoLabel->setText("当前选择: 三角形 (创新模式)");
+    } else {
+        currentDifficulty = QString("%1x%1").arg(size);
+        difficultyInfoLabel->setText(QString("当前选择: %1 (适合%2)").arg(currentDifficulty).arg(
+            size == 3 ? "新手" : size == 4 ? "中等难度" : size == 5 ? "较高难度" : "专家难度"));
+    }
 }
 
 void FreeModeWidget::onStartPuzzleClicked()
@@ -196,10 +206,15 @@ void FreeModeWidget::onStartPuzzleClicked()
             jigsaw33->setAttribute(Qt::WA_DeleteOnClose);
             jigsaw33->show();
         }
-        if(currentDifficulty == "4x4"){
+        else if(currentDifficulty == "4x4"){
             Jigsaw44* jigsaw44 =new Jigsaw44(currentImagePath);
             jigsaw44->setAttribute(Qt::WA_DeleteOnClose);
             jigsaw44->show();
+        }
+        else if(currentDifficulty == "triangle"){
+            JigsawTriangle* jigsawTriangle = new JigsawTriangle(currentImagePath);
+            jigsawTriangle->setAttribute(Qt::WA_DeleteOnClose);
+            jigsawTriangle->show();
         }
         else{
             QMessageBox::information(this, "提示", "拼图游戏功能将在后续版本中实现！");
