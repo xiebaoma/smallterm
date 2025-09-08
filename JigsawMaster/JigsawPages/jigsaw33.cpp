@@ -8,7 +8,6 @@ Jigsaw33::Jigsaw33(QString Address,QWidget *parent)
 {
     photoAddress=Address;
     ui->setupUi(this);
-
     // 初始化计时器
     timer = new QTimer(this);
     elapsedTime = QTime(0, 0, 0);
@@ -18,7 +17,6 @@ Jigsaw33::Jigsaw33(QString Address,QWidget *parent)
     pieces.resize(9, nullptr);
     targetLabels.resize(9, nullptr);
     setupTargetLabels();
-
     //间距坐标
     int location[9] = {10,40,70,100,130,160,190,220,250};
     //间距坐标的随机打乱
@@ -30,7 +28,6 @@ Jigsaw33::Jigsaw33(QString Address,QWidget *parent)
         pieces[i] = new JigsawPieceWidget(this);
         pieces[i]->setText(QString("拼图块 %1").arg(i + 1));
         pieces[i]->setGeometry(10, location[i], 100, 100);
-        //qDebug() << location[i];
         pieces[i]->setAlignment(Qt::AlignCenter);
         pieces[i]->setFrameStyle(QFrame::Box);
         pieces[i]->hide();
@@ -52,7 +49,6 @@ Jigsaw33::~Jigsaw33()
         delete timer;
     }
 }
-
 // 更新计时器显示
 void Jigsaw33::updateTimer()
 {
