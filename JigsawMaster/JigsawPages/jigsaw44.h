@@ -26,7 +26,6 @@ public:
 
 signals:
     void sendTime(QString);
-
 private slots:
     void on_uploadButton_clicked();
     void updateTimer();     // 更新计时器显示

@@ -107,7 +107,6 @@ void FreeModeWidget::setupDifficultySection()
     difficultyButtonGroup->addButton(difficulty5x5, 5);
     difficultyButtonGroup->addButton(difficulty6x6, 6);
     difficultyButtonGroup->addButton(difficultyTriangle, 7);
-
     difficultyInfoLabel = new QLabel("当前选择: 3x3 (适合新手)", difficultyGroupBox);
     difficultyInfoLabel->setStyleSheet("QLabel { color: #7f8c8d; font-size: 12px; }");
 

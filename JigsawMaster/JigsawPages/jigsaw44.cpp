@@ -76,7 +76,6 @@ void Jigsaw44::endGame(){
         QString finalTime = elapsedTime.toString("mm:ss");
         //游戏结束信号，发送信号为时间
         emit sendTime(finalTime);
-        //游戏内接收用时
         receiveTime(finalTime);
         QMessageBox::information(this, "恭喜",
                                  QString("拼图完成！\n用时: %1").arg(finalTime));

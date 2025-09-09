@@ -37,13 +37,13 @@ public:
     void setSnapEnabled(bool enabled);
     // 获取是否正在吸附
     bool isSnapped() const;
+
     
     // 设置三角形遮罩
     void setTriangleMask(int triangleType);
     
     // 获取三角形类型
     int getTriangleType() const { return m_triangleType; }
-
     QLabel* m_correctLabel;   //正确的label
     bool isCorrect;           //是否归位的bool变量
 signals:
