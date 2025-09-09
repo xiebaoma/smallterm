@@ -2,8 +2,11 @@
 #define CHAMPIONSHIPMODE_H
 
 #include <QMainWindow>
+#include <QSqlDatabase>
+#include <QVector>
 #include "../JigsawPages/jigsaw33.h"
 #include "../JigsawPages/jigsaw44.h"
+
 namespace Ui {
 class championshipMode;
 }
@@ -16,10 +19,13 @@ public:
     explicit championshipMode(QWidget *parent = nullptr);
     ~championshipMode();
 
+private slots:
+    void startGame();
+    void openNextJigsaw33();
+
 private:
     Ui::championshipMode *ui;
     QString difficulty;
-    void startGame();
     bool copyImagesToCache(const QStringList& imagePaths);
     QStringList images;
     int totaltime=0;
@@ -29,7 +35,11 @@ private:
         "championshipCache/2.jpg",
         "championshipCache/3.jpg"
     };
-    void openNextJigsaw33();
+    QVector<int> puzzleTimes = {0, 0, 0};
+    QSqlDatabase db;
+    bool initDatabase();
+    bool saveRecord();
+    bool copyImagesToCache(const QStringList& selectedImages);
 };
 
 #endif // CHAMPIONSHIPMODE_H

@@ -1,27 +1,48 @@
 #include "recordwidget.h"
 #include <QFontDatabase>
 #include <QMessageBox>
+#include <QSqlQuery>
+#include <QSqlError>
+#include <QHeaderView>
 
 RecordWidget::RecordWidget(QWidget *parent)
     : QWidget(parent)
     , mainLayout(nullptr)
     , titleLabel(nullptr)
     , placeholderLabel(nullptr)
+    , difficultyComboBox(nullptr)
+    , recordsTable(nullptr)
     , backButton(nullptr)
 {
+    if (!initDatabase()) {
+        QMessageBox::critical(this, "数据库错误", "无法初始化数据库！");
+    }
     setupUI();
     setupConnections();
+    // 默认加载3x3难度记录
+    loadTopRecords("3x3");
 }
 
 RecordWidget::~RecordWidget()
 {
+    db.close();
+}
+
+bool RecordWidget::initDatabase()
+{
+    db = QSqlDatabase::addDatabase("QSQLITE", "record_db_connection");
+    db.setDatabaseName("championship.db");
+
+    if (!db.open()) {
+        qDebug() << "Database open error:" << db.lastError().text();
+        return false;
+    }
+    return true;
 }
 
 void RecordWidget::setupUI()
 {
     mainLayout = new QVBoxLayout(this);
-
-    // Set up title with decorative font
     QString fontFamily = "Monotype Corsiva";
     QFontDatabase database;
     int fontId = QFontDatabase().addApplicationFont("://fonts/fonts/GreatVibes-Regular.ttf");
@@ -42,9 +63,21 @@ void RecordWidget::setupUI()
                                              "stop:0 #4dabf7, stop:0.5 #339af0, stop:1 #1E90FF); "
                                              "border-radius: 10px; padding: 10px; }");
 
-    placeholderLabel = new QLabel("记录功能将在后续版本中实现！", this);
-    placeholderLabel->setAlignment(Qt::AlignCenter);
-    placeholderLabel->setStyleSheet("QLabel { font-size: 18px; color: #7f8c8d; }");
+    // 难度选择下拉框
+    difficultyComboBox = new QComboBox(this);
+    difficultyComboBox->addItems({"3x3", "4x4"});  // 根据需求添加更多难度
+    difficultyComboBox->setCurrentText("3x3");
+    difficultyComboBox->setStyleSheet("QComboBox { font-size: 18px; padding: 5px; }");
+
+    // 记录表格
+    recordsTable = new QTableWidget(this);
+    recordsTable->setColumnCount(6);
+    recordsTable->setRowCount(5);
+    recordsTable->setHorizontalHeaderLabels({"排名", "第一关(秒)", "第二关(秒)", "第三关(秒)", "总时间(秒)", "时间"});
+    recordsTable->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
+    recordsTable->setEditTriggers(QAbstractItemView::NoEditTriggers);
+    recordsTable->setSelectionMode(QAbstractItemView::NoSelection);
+    recordsTable->setStyleSheet("QTableWidget { font-size: 16px; }");
 
     backButton = new QPushButton("返回", this);
     backButton->setMinimumSize(200, 50);
@@ -56,10 +89,12 @@ void RecordWidget::setupUI()
 
     mainLayout->addStretch();
     mainLayout->addWidget(titleLabel);
-    mainLayout->addSpacing(50);
-    mainLayout->addWidget(placeholderLabel);
-    mainLayout->addSpacing(50);
-    mainLayout->addWidget(backButton);
+    mainLayout->addSpacing(20);
+    mainLayout->addWidget(difficultyComboBox);
+    mainLayout->addSpacing(20);
+    mainLayout->addWidget(recordsTable);
+    mainLayout->addSpacing(20);
+    mainLayout->addWidget(backButton, 0, Qt::AlignCenter);
     mainLayout->addStretch();
 
     setLayout(mainLayout);
@@ -68,10 +103,61 @@ void RecordWidget::setupUI()
 void RecordWidget::setupConnections()
 {
     connect(backButton, &QPushButton::clicked, this, &RecordWidget::onBackClicked);
+    connect(difficultyComboBox, &QComboBox::currentTextChanged, this, &RecordWidget::onDifficultyChanged);
 }
 
 void RecordWidget::onBackClicked()
 {
     emit backToMainRequested();
 }
+void RecordWidget::onDifficultyChanged(const QString &difficulty)
+{
+    loadTopRecords(difficulty);
+}
 
+void RecordWidget::loadTopRecords(const QString &difficulty)
+{
+    QSqlQuery query(db);
+    query.prepare(R"(
+        SELECT first_time, second_time, third_time, total_time, timestamp
+        FROM championship_mode
+        WHERE difficulty = :difficulty
+        ORDER BY total_time ASC
+        LIMIT 5
+    )");
+    query.bindValue(":difficulty", difficulty);
+
+    if (!query.exec()) {
+        qDebug() << "Query error:" << query.lastError().text();
+        QMessageBox::warning(this, "查询错误", "无法加载记录！");
+        return;
+    }
+
+    int row = 0;
+    while (query.next()) {
+        int first = query.value(0).toInt();
+        int second = query.value(1).toInt();
+        int third = query.value(2).toInt();
+        int total = query.value(3).toInt();
+        QString timestamp = query.value(4).toString();
+
+        recordsTable->setItem(row, 0, new QTableWidgetItem(QString::number(row + 1)));
+        recordsTable->setItem(row, 1, new QTableWidgetItem(QString::number(first)));
+        recordsTable->setItem(row, 2, new QTableWidgetItem(QString::number(second)));
+        recordsTable->setItem(row, 3, new QTableWidgetItem(QString::number(third)));
+        recordsTable->setItem(row, 4, new QTableWidgetItem(QString::number(total)));
+        recordsTable->setItem(row, 5, new QTableWidgetItem(timestamp));
+        row++;
+    }
+
+    // 填充剩余行
+    while (row < 5) {
+        recordsTable->setItem(row, 0, new QTableWidgetItem(QString::number(row + 1)));
+        recordsTable->setItem(row, 1, new QTableWidgetItem("-"));
+        recordsTable->setItem(row, 2, new QTableWidgetItem("-"));
+        recordsTable->setItem(row, 3, new QTableWidgetItem("-"));
+        recordsTable->setItem(row, 4, new QTableWidgetItem("-"));
+        recordsTable->setItem(row, 5, new QTableWidgetItem("-"));
+        row++;
+    }
+}

@@ -8,7 +8,6 @@
 #include <QPaintEvent>
 #include <QRegularExpression>
 #include <climits>
-
 // TriangleTargetLabel 实现
 TriangleTargetLabel::TriangleTargetLabel(int triangleType, QWidget* parent)
     : QLabel(parent), m_triangleType(triangleType)
@@ -64,6 +63,7 @@ JigsawPieceWidget::JigsawPieceWidget(QWidget* parent)
     m_isSnapped(false),
     isCorrect(false),
     m_triangleType(-1)
+
 {
     setMouseTracking(true);
     setFrameStyle(QFrame::Box);
@@ -165,6 +165,7 @@ void JigsawPieceWidget::mousePressEvent(QMouseEvent* event)
         // 如果之前已吸附，先恢复位置
         if (m_isSnapped) {
             restorePosition();
+
         } else {
             // 即使没有吸附，开始拖拽时也应该重置正确性状态
             isCorrect = false;
@@ -195,6 +196,7 @@ void JigsawPieceWidget::mouseReleaseEvent(QMouseEvent* event)
         m_dragging = false;
 
         // 尝试吸附到任何合适的目标
+
         if (m_snapEnabled && !findAndSnapToBestTarget(event->globalPosition().toPoint())) {
             // 如果没有找到合适的目标，恢复位置
             //restorePosition();
@@ -210,7 +212,6 @@ bool JigsawPieceWidget::findAndSnapToBestTarget(const QPoint& globalPos)
 
     // 查找所有可能是目标的QLabel
     QList<QLabel*> potentialTargets = parentWidget()->findChildren<QLabel*>();
-    
     // 计算拼图块的中心点在父容器坐标系中的位置
     QRect pieceGeometry = geometry();
     QPoint pieceCenterLocal = pieceGeometry.center();
@@ -417,4 +418,3 @@ void JigsawPieceWidget::paintEvent(QPaintEvent* event)
         }
     }
 }
-

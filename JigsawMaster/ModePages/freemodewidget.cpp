@@ -107,7 +107,6 @@ void FreeModeWidget::setupDifficultySection()
     difficultyButtonGroup->addButton(difficulty5x5, 5);
     difficultyButtonGroup->addButton(difficulty6x6, 6);
     difficultyButtonGroup->addButton(difficultyTriangle, 7);
-
     difficultyInfoLabel = new QLabel("当前选择: 3x3 (适合新手)", difficultyGroupBox);
     difficultyInfoLabel->setStyleSheet("QLabel { color: #7f8c8d; font-size: 12px; }");
 
@@ -206,6 +205,7 @@ void FreeModeWidget::onStartPuzzleClicked()
             jigsaw33->setAttribute(Qt::WA_DeleteOnClose);
             jigsaw33->show();
         }
+<<<<<<< HEAD
         else if(currentDifficulty == "4x4"){
             Jigsaw44* jigsaw44 =new Jigsaw44(currentImagePath);
             jigsaw44->setAttribute(Qt::WA_DeleteOnClose);

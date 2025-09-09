@@ -29,6 +29,10 @@ public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> localdatabase
 private slots:
 
     void onStartGameClicked();
