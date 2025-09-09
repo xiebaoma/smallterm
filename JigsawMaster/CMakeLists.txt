@@ -17,7 +17,7 @@ set(PROJECT_SOURCES
     mainwindow.ui
     resources.qrc
     challengemode.h challengemode.cpp challengemode.ui
-    JigsawPages/jigsaw33.cpp JigsawPages/jigsaw33.h JigsawPages/jigsaw33.ui JigsawPages/jigsawpiecewidget.cpp JigsawPages/jigsawpiecewidget.h
+    JigsawPages/jigsaw33.cpp JigsawPages/jigsaw33.h JigsawPages/jigsaw33.ui JigsawPages/jigsaw33rotate.cpp JigsawPages/jigsaw33rotate.h JigsawPages/jigsaw33rotate.ui JigsawPages/jigsawpiecewidget.cpp JigsawPages/jigsawpiecewidget.h
     JigsawPages/jigsawtriangle.cpp JigsawPages/jigsawtriangle.h JigsawPages/jigsawtriangle.ui
     ModePages/freemodewidget.cpp ModePages/freemodewidget.h ModePages/gamemodewidget.cpp ModePages/gamemodewidget.h ModePages/pkmode.cpp ModePages/pkmodewidget.h ModePages/puzzlecustomizationwidget.cpp ModePages/puzzlecustomizationwidget.h ModePages/recordwidget.cpp ModePages/recordwidget.h ModePages/imagecropdialog.cpp ModePages/imagecropdialog.h
     JigsawPages/jigsaw44.h JigsawPages/jigsaw44.cpp JigsawPages/jigsaw44.ui

@@ -46,6 +46,9 @@ public:
     int getTriangleType() const { return m_triangleType; }
     QLabel* m_correctLabel;   //正确的label
     bool isCorrect;           //是否归位的bool变量
+    
+    // 获取是否正在拖拽
+    bool isDragging() const { return m_dragging; }
 signals:
     void correct();
 protected:
