@@ -39,7 +39,6 @@ private:
     QSqlDatabase db;
     bool initDatabase();
     bool saveRecord();
-    bool copyImagesToCache(const QStringList& selectedImages);
 };
 
 #endif // CHAMPIONSHIPMODE_H

@@ -259,11 +259,6 @@ void MainWindow::onCustomPuzzleButtonClicked()
     stackedWidget->setCurrentWidget(puzzleCustomizationWidget);
 }
 
-<<<<<<< HEAD
-=======
-
-
->>>>>>> localdatabase
 void MainWindow::onBackToMainPage()
 {
     // 切换回主页面

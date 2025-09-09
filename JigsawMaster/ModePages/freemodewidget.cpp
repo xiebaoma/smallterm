@@ -205,7 +205,6 @@ void FreeModeWidget::onStartPuzzleClicked()
             jigsaw33->setAttribute(Qt::WA_DeleteOnClose);
             jigsaw33->show();
         }
-<<<<<<< HEAD
         else if(currentDifficulty == "4x4"){
             Jigsaw44* jigsaw44 =new Jigsaw44(currentImagePath);
             jigsaw44->setAttribute(Qt::WA_DeleteOnClose);

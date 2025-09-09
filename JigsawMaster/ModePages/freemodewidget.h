@@ -45,10 +45,7 @@ private:
     QRadioButton *difficulty4x4;
     QRadioButton *difficulty5x5;
     QRadioButton *difficulty6x6;
-<<<<<<< HEAD
     QRadioButton *difficultyTriangle;
-=======
->>>>>>> localdatabase
     QLabel *difficultyInfoLabel;
     QHBoxLayout *buttonLayout;
     QPushButton *startPuzzleButton;
