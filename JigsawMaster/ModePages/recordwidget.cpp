@@ -4,7 +4,18 @@
 #include <QSqlQuery>
 #include <QSqlError>
 #include <QHeaderView>
-
+#include<QCoreApplication>
+#include<QDebug>
+#include<QDir>
+QString returnRealPath()
+{
+    QString path = QDir::currentPath();
+    QDir dir(path);
+    dir.cdUp();
+    dir.cdUp();
+    path = dir.path();
+    return path;
+}
 RecordWidget::RecordWidget(QWidget *parent)
     : QWidget(parent)
     , mainLayout(nullptr)
@@ -30,11 +41,13 @@ RecordWidget::~RecordWidget()
 
 bool RecordWidget::initDatabase()
 {
+    QString path = returnRealPath();
+    QString full_path = path +"/localDatabase.db";
     db = QSqlDatabase::addDatabase("QSQLITE", "record_db_connection");
-    db.setDatabaseName("championship.db");
+    db.setDatabaseName(full_path);
 
     if (!db.open()) {
-        qDebug() << "Database open error:" << db.lastError().text();
+        qDebug() << "Database open error:  " << db.lastError().text()<<full_path;
         return false;
     }
     return true;
