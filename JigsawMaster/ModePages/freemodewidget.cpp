@@ -1,6 +1,7 @@
 #include "freemodewidget.h"
 #include "../JigsawPages/jigsaw33.h"
 #include "../JigsawPages/jigsaw44.h"
+#include "../JigsawPages/jigsaw33rotate.h"
 #include "../JigsawPages/jigsawtriangle.h"
 #include <QMessageBox>
 
@@ -209,6 +210,11 @@ void FreeModeWidget::onStartPuzzleClicked()
             Jigsaw44* jigsaw44 =new Jigsaw44(currentImagePath);
             jigsaw44->setAttribute(Qt::WA_DeleteOnClose);
             jigsaw44->show();
+        }
+        else if(currentDifficulty == "6x6"){
+            Jigsaw33Rotate* jigsaw33rot =new Jigsaw33Rotate(currentImagePath);
+            jigsaw33rot->setAttribute(Qt::WA_DeleteOnClose);
+            jigsaw33rot->show();
         }
         else if(currentDifficulty == "triangle"){
             JigsawTriangle* jigsawTriangle = new JigsawTriangle(currentImagePath);
