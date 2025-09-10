@@ -34,6 +34,7 @@ private:
     void setupDifficultySection();
     void setupControlButtons();
     void setupConnections();
+    void initializeImageSelection();
 
     QVBoxLayout *mainLayout;
     QGroupBox *imageGroupBox;

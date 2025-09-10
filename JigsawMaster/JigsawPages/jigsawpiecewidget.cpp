@@ -244,9 +244,9 @@ bool JigsawPieceWidget::findAndSnapToBestTarget(const QPoint& globalPos)
     // 如果没有找到正确目标或距离太远，再寻找其他目标
     if (!bestTarget) {
         foreach (QLabel* target, potentialTargets) {
-            // 检查Label名称是否完全匹配Location1-Location16的模式
+            // 检查Label名称是否完全匹配Location1-Location25的模式
             QString targetName = target->objectName();
-            QRegularExpression locationPattern("^Location([1-9]|1[0-6])$");
+            QRegularExpression locationPattern("^Location([1-9]|1[0-9]|2[0-5])$");
             
             if (locationPattern.match(targetName).hasMatch()) {
                 // 计算目标标签的中心点（在同一父容器坐标系中）

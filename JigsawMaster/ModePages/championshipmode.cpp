@@ -116,6 +116,7 @@ void championshipMode::startGame()
     totaltime = 0;
     puzzleTimes.fill(0);
     jigsawCounter = 0;
+    isGameCompleted = false;  // 重置游戏完成状态
     // 随机取三个图片
     std::random_device rd;
     std::mt19937 g(rd());
@@ -130,6 +131,14 @@ void championshipMode::startGame()
     // 开始游戏！
     if (difficulty == "3x3") {
         openNextJigsaw33();
+    } else if (difficulty == "4x4") {
+        openNextJigsaw44();
+    } else if (difficulty == "5x5") {
+        openNextJigsaw55();
+    } else if (difficulty == "三角形") {
+        openNextJigsawTriangle();
+    } else if (difficulty == "3x3旋转") {
+        openNextJigsaw33Rotate();
     } else {
         QMessageBox::information(this, "还未开发", "前面的区域，以后再来探索吧！");
     }
@@ -137,14 +146,9 @@ void championshipMode::startGame()
 void championshipMode::openNextJigsaw33()
 {
     if (jigsawCounter >= imagePaths.size()) {
-        // 保存记录
-        if (saveRecord()) {
-            qDebug() << "记录保存成功";
-        } else {
-            qDebug() << "记录保存失败";
-        }
-        QMessageBox::information(this, "恭喜",
-                                 QString("比赛模式拼图完成！\n用时: %1秒").arg(totaltime));
+        // 所有拼图完成
+        isGameCompleted = true;
+        showGameCompletedDialog();
         return;
     }
     int currentIndex = jigsawCounter; // 捕获当前索引
@@ -153,14 +157,10 @@ void championshipMode::openNextJigsaw33()
 
     Jigsaw33 *jigsaw33 = new Jigsaw33(imagePath);
     jigsaw33->setAttribute(Qt::WA_DeleteOnClose);
-    connect(jigsaw33, &Jigsaw33::destroyed, this, [this]() {
-        QTimer::singleShot(0, this, [this]() {
-            openNextJigsaw33();
-        });
-    });
-
-    // 接收时间
-    connect(jigsaw33, &Jigsaw33::sendTime, [this, currentIndex](QString time) {
+    
+    // 连接拼图完成信号
+    connect(jigsaw33, &Jigsaw33::sendTime, this, [this, currentIndex](QString time) {
+        onJigsaw33Completed();
         QStringList parts = time.split(':');
         int minutes = parts[0].toInt();
         int seconds = parts[1].toInt();
@@ -170,8 +170,197 @@ void championshipMode::openNextJigsaw33()
         qDebug() << "Puzzle " << currentIndex + 1 << " time:" << puzzleTime;
         qDebug() << "Total time:" << totaltime;
     });
+    
+    // 连接窗口关闭信号（用于检测人为关闭）
+    connect(jigsaw33, &Jigsaw33::destroyed, this, [this]() {
+        if (!isGameCompleted) {
+            // 如果游戏没有正常完成，说明是人为关闭
+            onJigsaw33Closed();
+        } else {
+            // 如果游戏正常完成，继续下一个拼图
+            QTimer::singleShot(0, this, [this]() {
+                openNextJigsaw33();
+            });
+        }
+    });
 
     jigsaw33->show();
+}
+
+void championshipMode::openNextJigsaw44()
+{
+    if (jigsawCounter >= imagePaths.size()) {
+        // 所有拼图完成
+        isGameCompleted = true;
+        showGameCompletedDialog();
+        return;
+    }
+    int currentIndex = jigsawCounter; // 捕获当前索引
+    QString imagePath = imagePaths[currentIndex];
+    jigsawCounter++;
+
+    Jigsaw44 *jigsaw44 = new Jigsaw44(imagePath);
+    jigsaw44->setAttribute(Qt::WA_DeleteOnClose);
+    
+    // 连接拼图完成信号
+    connect(jigsaw44, &Jigsaw44::sendTime, this, [this, currentIndex](QString time) {
+        onJigsaw44Completed();
+        QStringList parts = time.split(':');
+        int minutes = parts[0].toInt();
+        int seconds = parts[1].toInt();
+        int puzzleTime = minutes * 60 + seconds;
+        puzzleTimes[currentIndex] = puzzleTime;
+        totaltime += puzzleTime;
+        qDebug() << "Puzzle " << currentIndex + 1 << " time:" << puzzleTime;
+        qDebug() << "Total time:" << totaltime;
+    });
+    
+    // 连接窗口关闭信号（用于检测人为关闭）
+    connect(jigsaw44, &Jigsaw44::destroyed, this, [this]() {
+        if (!isGameCompleted) {
+            // 如果游戏没有正常完成，说明是人为关闭
+            onJigsaw44Closed();
+        } else {
+            // 如果游戏正常完成，继续下一个拼图
+            QTimer::singleShot(0, this, [this]() {
+                openNextJigsaw44();
+            });
+        }
+    });
+
+    jigsaw44->show();
+}
+
+void championshipMode::openNextJigsaw55()
+{
+    if (jigsawCounter >= imagePaths.size()) {
+        // 所有拼图完成
+        isGameCompleted = true;
+        showGameCompletedDialog();
+        return;
+    }
+    int currentIndex = jigsawCounter; // 捕获当前索引
+    QString imagePath = imagePaths[currentIndex];
+    jigsawCounter++;
+
+    Jigsaw55 *jigsaw55 = new Jigsaw55(imagePath);
+    jigsaw55->setAttribute(Qt::WA_DeleteOnClose);
+    
+    // 连接拼图完成信号
+    connect(jigsaw55, &Jigsaw55::sendTime, this, [this, currentIndex](QString time) {
+        onJigsaw55Completed();
+        QStringList parts = time.split(':');
+        int minutes = parts[0].toInt();
+        int seconds = parts[1].toInt();
+        int puzzleTime = minutes * 60 + seconds;
+        puzzleTimes[currentIndex] = puzzleTime;
+        totaltime += puzzleTime;
+        qDebug() << "Puzzle " << currentIndex + 1 << " time:" << puzzleTime;
+        qDebug() << "Total time:" << totaltime;
+    });
+    
+    // 连接窗口关闭信号（用于检测人为关闭）
+    connect(jigsaw55, &Jigsaw55::destroyed, this, [this]() {
+        if (!isGameCompleted) {
+            // 如果游戏没有正常完成，说明是人为关闭
+            onJigsaw55Closed();
+        } else {
+            // 如果游戏正常完成，继续下一个拼图
+            QTimer::singleShot(0, this, [this]() {
+                openNextJigsaw55();
+            });
+        }
+    });
+
+    jigsaw55->show();
+}
+
+void championshipMode::openNextJigsawTriangle()
+{
+    if (jigsawCounter >= imagePaths.size()) {
+        // 所有拼图完成
+        isGameCompleted = true;
+        showGameCompletedDialog();
+        return;
+    }
+    int currentIndex = jigsawCounter; // 捕获当前索引
+    QString imagePath = imagePaths[currentIndex];
+    jigsawCounter++;
+
+    JigsawTriangle *jigsawTriangle = new JigsawTriangle(imagePath);
+    jigsawTriangle->setAttribute(Qt::WA_DeleteOnClose);
+    
+    // 连接拼图完成信号
+    connect(jigsawTriangle, &JigsawTriangle::sendTime, this, [this, currentIndex](QString time) {
+        onJigsawTriangleCompleted();
+        QStringList parts = time.split(':');
+        int minutes = parts[0].toInt();
+        int seconds = parts[1].toInt();
+        int puzzleTime = minutes * 60 + seconds;
+        puzzleTimes[currentIndex] = puzzleTime;
+        totaltime += puzzleTime;
+        qDebug() << "Puzzle " << currentIndex + 1 << " time:" << puzzleTime;
+        qDebug() << "Total time:" << totaltime;
+    });
+    
+    // 连接窗口关闭信号（用于检测人为关闭）
+    connect(jigsawTriangle, &JigsawTriangle::destroyed, this, [this]() {
+        if (!isGameCompleted) {
+            // 如果游戏没有正常完成，说明是人为关闭
+            onJigsawTriangleClosed();
+        } else {
+            // 如果游戏正常完成，继续下一个拼图
+            QTimer::singleShot(0, this, [this]() {
+                openNextJigsawTriangle();
+            });
+        }
+    });
+
+    jigsawTriangle->show();
+}
+
+void championshipMode::openNextJigsaw33Rotate()
+{
+    if (jigsawCounter >= imagePaths.size()) {
+        // 所有拼图完成
+        isGameCompleted = true;
+        showGameCompletedDialog();
+        return;
+    }
+    int currentIndex = jigsawCounter; // 捕获当前索引
+    QString imagePath = imagePaths[currentIndex];
+    jigsawCounter++;
+
+    Jigsaw33Rotate *jigsaw33Rotate = new Jigsaw33Rotate(imagePath);
+    jigsaw33Rotate->setAttribute(Qt::WA_DeleteOnClose);
+    
+    // 连接拼图完成信号
+    connect(jigsaw33Rotate, &Jigsaw33Rotate::sendTime, this, [this, currentIndex](QString time) {
+        onJigsaw33RotateCompleted();
+        QStringList parts = time.split(':');
+        int minutes = parts[0].toInt();
+        int seconds = parts[1].toInt();
+        int puzzleTime = minutes * 60 + seconds;
+        puzzleTimes[currentIndex] = puzzleTime;
+        totaltime += puzzleTime;
+        qDebug() << "Puzzle " << currentIndex + 1 << " time:" << puzzleTime;
+        qDebug() << "Total time:" << totaltime;
+    });
+    
+    // 连接窗口关闭信号（用于检测人为关闭）
+    connect(jigsaw33Rotate, &Jigsaw33Rotate::destroyed, this, [this]() {
+        if (!isGameCompleted) {
+            // 如果游戏没有正常完成，说明是人为关闭
+            onJigsaw33RotateClosed();
+        } else {
+            // 如果游戏正常完成，继续下一个拼图
+            QTimer::singleShot(0, this, [this]() {
+                openNextJigsaw33Rotate();
+            });
+        }
+    });
+
+    jigsaw33Rotate->show();
 }
 
 bool championshipMode::copyImagesToCache(const QStringList& selectedImages)
@@ -212,4 +401,80 @@ bool championshipMode::copyImagesToCache(const QStringList& selectedImages)
     }
 
     return allSuccess;
+}
+
+void championshipMode::onJigsaw33Completed()
+{
+    // 标记当前拼图已完成
+    isGameCompleted = true;
+}
+
+void championshipMode::onJigsaw33Closed()
+{
+    // 游戏被中断
+    showGameInterruptedDialog();
+}
+
+void championshipMode::onJigsaw44Completed()
+{
+    // 标记当前拼图已完成
+    isGameCompleted = true;
+}
+
+void championshipMode::onJigsaw44Closed()
+{
+    // 游戏被中断
+    showGameInterruptedDialog();
+}
+
+void championshipMode::onJigsaw55Completed()
+{
+    // 标记当前拼图已完成
+    isGameCompleted = true;
+}
+
+void championshipMode::onJigsaw55Closed()
+{
+    // 游戏被中断
+    showGameInterruptedDialog();
+}
+
+void championshipMode::onJigsawTriangleCompleted()
+{
+    // 标记当前拼图已完成
+    isGameCompleted = true;
+}
+
+void championshipMode::onJigsawTriangleClosed()
+{
+    // 游戏被中断
+    showGameInterruptedDialog();
+}
+
+void championshipMode::onJigsaw33RotateCompleted()
+{
+    // 标记当前拼图已完成
+    isGameCompleted = true;
+}
+
+void championshipMode::onJigsaw33RotateClosed()
+{
+    // 游戏被中断
+    showGameInterruptedDialog();
+}
+
+void championshipMode::showGameCompletedDialog()
+{
+    // 保存记录
+    if (saveRecord()) {
+        qDebug() << "记录保存成功";
+    } else {
+        qDebug() << "记录保存失败";
+    }  
+    QMessageBox::information(this, "恭喜", "您已完成比赛！");
+}
+
+void championshipMode::showGameInterruptedDialog()
+{
+    QMessageBox::information(this, "比赛中断", "已中断比赛，不记录时长");
 }
