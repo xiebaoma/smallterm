@@ -2,12 +2,11 @@
 #define RECORDWIDGET_H
 
 #include <QWidget>
+#include <QStackedWidget>
 #include <QVBoxLayout>
-#include <QLabel>
 #include <QPushButton>
-#include <QComboBox>
-#include <QTableWidget>
-#include <QSqlDatabase>
+#include "freedomrecordwidget.h"
+#include "championshiprecordwidget.h"
 
 class RecordWidget : public QWidget
 {
@@ -21,21 +20,17 @@ signals:
     void backToMainRequested();
 
 private slots:
-    void onBackClicked();
-    void onDifficultyChanged(const QString &difficulty);
+    void showFreedomRecords();
+    void showChampionshipRecords();
+    void onBackToRecordMenu();
 
 private:
     void setupUI();
-    void setupConnections();
-    QVBoxLayout *mainLayout;
-    QLabel *titleLabel;
-    QLabel *placeholderLabel;
-    QPushButton *backButton;
-    void loadTopRecords(const QString &difficulty);
-    QComboBox *difficultyComboBox;
-    QTableWidget *recordsTable;
-    QSqlDatabase db;
-    bool initDatabase();
+
+    QStackedWidget *internalStackedWidget;
+    QWidget *menuPage;
+    FreedomRecordWidget *freedomWidget;
+    ChampionshipRecordWidget *championshipWidget;
 };
 
 #endif // RECORDWIDGET_H

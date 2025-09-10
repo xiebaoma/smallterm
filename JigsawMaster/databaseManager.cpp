@@ -1,4 +1,5 @@
 #include"databaseManager.h"
+#include<QDir>
 DatabaseManager* DatabaseManager::instance = nullptr;
 
 DatabaseManager* DatabaseManager::getInstance()
@@ -15,6 +16,13 @@ DatabaseManager::DatabaseManager(QObject *parent)
 DatabaseManager::~DatabaseManager()
 {
 
+}
+QString DatabaseManager::getLocalPath(){
+    QString path = QDir::currentPath();
+    QDir dirsum(path);
+    dirsum.cdUp();
+    dirsum.cdUp();
+    QString method4 = dirsum.path();
 }
 QSqlDatabase DatabaseManager::initializeDatabase(){
     QSqlDatabase test;

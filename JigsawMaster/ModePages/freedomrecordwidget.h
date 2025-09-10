@@ -24,7 +24,7 @@ public:
     ~FreedomRecordWidget();
 
 signals:
-    void backToMainRequested();
+    void backToRecordMenu();
 
 private slots:
     void onFilterChanged();
