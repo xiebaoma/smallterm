@@ -50,6 +50,7 @@ ChallengeMode::ChallengeMode(QWidget *parent)
             onChapterCompleted(chapterNumber);
         });
         story->show();
+    });
 
     QStackedWidget* stackedWidget = new QStackedWidget(this);
     setCentralWidget(stackedWidget);
@@ -63,7 +64,8 @@ ChallengeMode::ChallengeMode(QWidget *parent)
     ui->Choose01->setMaximumWidth(200);
     ui->Choose02->setMaximumWidth(200);
     ui->Choose03->setMaximumWidth(200);
-
+    ui->Choose04->setMaximumWidth(200);
+    ui->Choose05->setMaximumWidth(200);
 
    //设置按钮的点击和悬停效果
     QString buttonStyle = R"(
@@ -87,10 +89,14 @@ ChallengeMode::ChallengeMode(QWidget *parent)
     ui->Choose01->setStyleSheet(buttonStyle);
     ui->Choose02->setStyleSheet(buttonStyle);
     ui->Choose03->setStyleSheet(buttonStyle);
+    ui->Choose04->setStyleSheet(buttonStyle);
+    ui->Choose05->setStyleSheet(buttonStyle);
 
     buttonLayout->addWidget(ui->Choose01);
     buttonLayout->addWidget(ui->Choose02);
     buttonLayout->addWidget(ui->Choose03);
+    buttonLayout->addWidget(ui->Choose04);
+    buttonLayout->addWidget(ui->Choose05);
 
     // 设置按钮的间距
     buttonLayout->setSpacing(20);
