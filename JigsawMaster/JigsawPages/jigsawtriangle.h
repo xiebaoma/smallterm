@@ -15,6 +15,7 @@
 #include <QPolygon>
 #include <QCoreApplication>
 #include <QEvent>
+#include <QKeyEvent>
 
 namespace Ui {
 class JigsawTriangle;
@@ -35,6 +36,9 @@ signals:
 private slots:
     void on_uploadButton_clicked();
     void updateTimer();     // 更新计时器显示
+
+protected:
+    void keyPressEvent(QKeyEvent *event) override; // 重写键盘事件处理
 
 private:
     QString photoAddress;

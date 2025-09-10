@@ -46,6 +46,11 @@
       <string>三角形</string>
      </property>
     </item>
+    <item>
+     <property name="text">
+      <string>3x3旋转</string>
+     </property>
+    </item>
    </widget>
    <widget class="QPushButton" name="startButton">
     <property name="geometry">

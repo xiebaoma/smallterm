@@ -6,6 +6,9 @@
 #include <QVector>
 #include "../JigsawPages/jigsaw33.h"
 #include "../JigsawPages/jigsaw44.h"
+#include "../JigsawPages/jigsaw55.h"
+#include "../JigsawPages/jigsawtriangle.h"
+#include "../JigsawPages/jigsaw33rotate.h"
 
 namespace Ui {
 class championshipMode;
@@ -22,6 +25,10 @@ public:
 private slots:
     void startGame();
     void openNextJigsaw33();
+    void openNextJigsaw44();
+    void openNextJigsaw55();
+    void openNextJigsawTriangle();
+    void openNextJigsaw33Rotate();
 
 private:
     Ui::championshipMode *ui;
@@ -39,6 +46,19 @@ private:
     QSqlDatabase db;
     bool initDatabase();
     bool saveRecord();
+    bool isGameCompleted = false;  // 标记游戏是否正常完成
+    void onJigsaw33Completed();    // 处理拼图完成
+    void onJigsaw33Closed();       // 处理拼图窗口关闭
+    void onJigsaw44Completed();    // 处理4x4拼图完成
+    void onJigsaw44Closed();       // 处理4x4拼图窗口关闭
+    void onJigsaw55Completed();    // 处理5x5拼图完成
+    void onJigsaw55Closed();       // 处理5x5拼图窗口关闭
+    void onJigsawTriangleCompleted(); // 处理三角形拼图完成
+    void onJigsawTriangleClosed();    // 处理三角形拼图窗口关闭
+    void onJigsaw33RotateCompleted(); // 处理3x3旋转拼图完成
+    void onJigsaw33RotateClosed();    // 处理3x3旋转拼图窗口关闭
+    void showGameCompletedDialog(); // 显示游戏完成对话框
+    void showGameInterruptedDialog(); // 显示游戏中断对话框
 };
 
 #endif // CHAMPIONSHIPMODE_H

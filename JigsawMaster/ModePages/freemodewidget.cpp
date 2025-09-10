@@ -1,6 +1,7 @@
 #include "freemodewidget.h"
 #include "../JigsawPages/jigsaw33.h"
 #include "../JigsawPages/jigsaw44.h"
+#include "../JigsawPages/jigsaw55.h"
 #include "../JigsawPages/jigsaw33rotate.h"
 #include "../JigsawPages/jigsawtriangle.h"
 #include <QMessageBox>
@@ -27,6 +28,7 @@ FreeModeWidget::FreeModeWidget(QWidget *parent)
 {
     setupUI();
     setupConnections();
+    initializeImageSelection();
 }
 
 FreeModeWidget::~FreeModeWidget()
@@ -100,7 +102,7 @@ void FreeModeWidget::setupDifficultySection()
     difficulty3x3 = new QRadioButton("3x3 (适合新手)");
     difficulty4x4 = new QRadioButton("4x4 (中等难度)");
     difficulty5x5 = new QRadioButton("5x5 (较高难度)");
-    difficulty6x6 = new QRadioButton("6x6 (专家难度)");
+    difficulty6x6 = new QRadioButton("3x3旋转拼图");
     difficultyTriangle = new QRadioButton("三角形 (创新模式)");
     difficulty3x3->setChecked(true);
     difficultyButtonGroup->addButton(difficulty3x3, 3);
@@ -160,15 +162,27 @@ void FreeModeWidget::onImageSelected(int index)
         "://images/images/coastal.jpg",
         "://images/images/cobblestone.jpg",
         "://images/images/eagle.jpg",
-        "://images/images/flamingo.jpg"
+        "://images/images/flamingo.jpg",
         "://images/images/man.jpg"
     };
+    
+    // 添加边界检查，防止数组越界
+    if (index < 0 || index >= imagePaths.size()) {
+        qDebug() << "图片索引超出范围:" << index << "，有效范围: 0-" << (imagePaths.size() - 1);
+        QMessageBox::warning(this, "错误", QString("图片索引超出范围: %1").arg(index));
+        return;
+    }
+    
     currentImagePath = imagePaths[index];
+    qDebug() << "选择图片索引:" << index << "，路径:" << currentImagePath;
+    
     QPixmap pixmap(currentImagePath);
     if (!pixmap.isNull()) {
         imagePreviewLabel->setPixmap(pixmap.scaled(imagePreviewLabel->size(), Qt::KeepAspectRatio, Qt::SmoothTransformation));
+        qDebug() << "图片加载成功:" << currentImagePath;
     } else {
         imagePreviewLabel->setText("无法加载图片");
+        qDebug() << "图片加载失败:" << currentImagePath;
         QMessageBox::warning(this, "错误", "无法加载图片: " + currentImagePath);
     }
 }
@@ -180,9 +194,14 @@ void FreeModeWidget::onDifficultyChanged()
         currentDifficulty = "triangle";
         difficultyInfoLabel->setText("当前选择: 三角形 (创新模式)");
     } else {
-        currentDifficulty = QString("%1x%1").arg(size);
-        difficultyInfoLabel->setText(QString("当前选择: %1 (适合%2)").arg(currentDifficulty).arg(
-            size == 3 ? "新手" : size == 4 ? "中等难度" : size == 5 ? "较高难度" : "专家难度"));
+        if (size == 6) {
+            currentDifficulty = "3x3rotate";
+            difficultyInfoLabel->setText("当前选择: 3x3旋转拼图 (旋转挑战)");
+        } else {
+            currentDifficulty = QString("%1x%1").arg(size);
+            difficultyInfoLabel->setText(QString("当前选择: %1 (适合%2)").arg(currentDifficulty).arg(
+                size == 3 ? "新手" : size == 4 ? "中等难度" : "较高难度"));
+        }
     }
 }
 
@@ -190,6 +209,13 @@ void FreeModeWidget::onStartPuzzleClicked()
 {
     if (currentImagePath.isEmpty()) {
         QMessageBox::warning(this, "提示", "请先选择一张图片！");
+        return;
+    }
+
+    // 验证图片路径是否有效
+    QPixmap testPixmap(currentImagePath);
+    if (testPixmap.isNull()) {
+        QMessageBox::warning(this, "错误", "选择的图片无法加载，请重新选择！");
         return;
     }
 
@@ -211,7 +237,12 @@ void FreeModeWidget::onStartPuzzleClicked()
             jigsaw44->setAttribute(Qt::WA_DeleteOnClose);
             jigsaw44->show();
         }
-        else if(currentDifficulty == "6x6"){
+        else if(currentDifficulty == "5x5"){
+            Jigsaw55* jigsaw55 =new Jigsaw55(currentImagePath);
+            jigsaw55->setAttribute(Qt::WA_DeleteOnClose);
+            jigsaw55->show();
+        }
+        else if(currentDifficulty == "3x3rotate"){
             Jigsaw33Rotate* jigsaw33rot =new Jigsaw33Rotate(currentImagePath);
             jigsaw33rot->setAttribute(Qt::WA_DeleteOnClose);
             jigsaw33rot->show();
@@ -230,4 +261,44 @@ void FreeModeWidget::onStartPuzzleClicked()
 void FreeModeWidget::onBackClicked()
 {
     emit backToMainRequested();
+}
+
+void FreeModeWidget::initializeImageSelection()
+{
+    // 验证ComboBox和imagePaths数组的同步性
+    QStringList imagePaths = {
+        "://images/images/boat.jpg",
+        "://images/images/cable.jpg",
+        "://images/images/coastal.jpg",
+        "://images/images/cobblestone.jpg",
+        "://images/images/eagle.jpg",
+        "://images/images/flamingo.jpg",
+        "://images/images/man.jpg"
+    };
+    
+    int comboBoxCount = imageComboBox->count();
+    int imagePathsCount = imagePaths.size();
+    
+    qDebug() << "ComboBox项目数量:" << comboBoxCount;
+    qDebug() << "图片路径数量:" << imagePathsCount;
+    
+    if (comboBoxCount != imagePathsCount) {
+        qDebug() << "警告：ComboBox项目数量与图片路径数量不匹配！";
+        QMessageBox::warning(this, "配置错误", 
+            QString("图片配置不匹配！ComboBox有%1个项目，但图片路径有%2个。")
+            .arg(comboBoxCount).arg(imagePathsCount));
+    }
+    
+    // 验证所有图片路径是否有效
+    for (int i = 0; i < imagePaths.size(); ++i) {
+        QPixmap testPixmap(imagePaths[i]);
+        if (testPixmap.isNull()) {
+            qDebug() << "图片路径无效:" << imagePaths[i];
+        } else {
+            qDebug() << "图片路径有效:" << imagePaths[i];
+        }
+    }
+    
+    // 初始化显示第一张图片
+    onImageSelected(0);
 }

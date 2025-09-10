@@ -70,7 +70,11 @@ void Jigsaw33Rotate::updateTimer()
 // 重写键盘事件处理
 void Jigsaw33Rotate::keyPressEvent(QKeyEvent *event)
 {
-    if (event->key() == Qt::Key_Space) {
+    if (event->key() == Qt::Key_S && event->modifiers() & Qt::ControlModifier) {
+        // Ctrl+S 调试模式：直接结束游戏
+        qDebug() << "调试模式：Ctrl+S 触发游戏结束";
+        endGame();
+    } else if (event->key() == Qt::Key_Space) {
         // 检查是否有正在拖拽的拼图块
         foreach(JigsawPieceWidget* piece, pieces) {
             if (piece && piece->isDragging()) {

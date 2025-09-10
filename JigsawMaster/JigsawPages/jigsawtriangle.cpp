@@ -131,6 +131,17 @@ void JigsawTriangle::receiveTime(QString time){
     qDebug() << time;
 }
 
+// 重写键盘事件处理
+void JigsawTriangle::keyPressEvent(QKeyEvent *event)
+{
+    if (event->key() == Qt::Key_S && event->modifiers() & Qt::ControlModifier) {
+        // Ctrl+S 调试模式：直接结束游戏
+        qDebug() << "调试模式：Ctrl+S 触发游戏结束";
+        endGame();
+    }
+    QMainWindow::keyPressEvent(event);
+}
+
 //设置拼图放置区域
 void JigsawTriangle::setupTargetLabels()
 {
@@ -198,6 +209,7 @@ void JigsawTriangle::connectPiecesToTargets()
 //开始游戏按钮
 void JigsawTriangle::on_uploadButton_clicked()
 {
+    ui->uploadButton->setEnabled(false);
     QString fileName = photoAddress;
     if (!fileName.isEmpty()) {
         if (loadImage(fileName)) {
