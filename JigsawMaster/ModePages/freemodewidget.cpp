@@ -279,24 +279,16 @@ void FreeModeWidget::initializeImageSelection()
     int comboBoxCount = imageComboBox->count();
     int imagePathsCount = imagePaths.size();
     
-    qDebug() << "ComboBox项目数量:" << comboBoxCount;
-    qDebug() << "图片路径数量:" << imagePathsCount;
-    
     if (comboBoxCount != imagePathsCount) {
-        qDebug() << "警告：ComboBox项目数量与图片路径数量不匹配！";
         QMessageBox::warning(this, "配置错误", 
             QString("图片配置不匹配！ComboBox有%1个项目，但图片路径有%2个。")
             .arg(comboBoxCount).arg(imagePathsCount));
     }
     
-    // 验证所有图片路径是否有效
+    // 验证所有图片路径是否有效（移除启动时的调试输出）
     for (int i = 0; i < imagePaths.size(); ++i) {
         QPixmap testPixmap(imagePaths[i]);
-        if (testPixmap.isNull()) {
-            qDebug() << "图片路径无效:" << imagePaths[i];
-        } else {
-            qDebug() << "图片路径有效:" << imagePaths[i];
-        }
+        Q_UNUSED(testPixmap);
     }
     
     // 初始化显示第一张图片

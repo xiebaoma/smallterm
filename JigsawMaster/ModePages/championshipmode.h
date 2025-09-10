@@ -21,6 +21,7 @@ class championshipMode : public QMainWindow
 public:
     explicit championshipMode(QWidget *parent = nullptr);
     ~championshipMode();
+    static bool isOpen();
 
 private slots:
     void startGame();
@@ -32,7 +33,9 @@ private slots:
 
 private:
     Ui::championshipMode *ui;
+    static bool s_isOpen;
     QString difficulty;
+    bool gameRunning = false; // 比赛进行标志，防止重复开启
     bool copyImagesToCache(const QStringList& imagePaths);
     QStringList images;
     int totaltime=0;
@@ -59,6 +62,7 @@ private:
     void onJigsaw33RotateClosed();    // 处理3x3旋转拼图窗口关闭
     void showGameCompletedDialog(); // 显示游戏完成对话框
     void showGameInterruptedDialog(); // 显示游戏中断对话框
+    void setControlsEnabled(bool enabled); // 启用/禁用“确定”按钮与难度选择
 };
 
 #endif // CHAMPIONSHIPMODE_H
