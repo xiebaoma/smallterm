@@ -279,7 +279,7 @@ bool JigsawPieceWidget::findAndSnapToBestTarget(const QPoint& globalPos)
         qDebug() << "  正确目标:" << (m_correctLabel ? m_correctLabel->objectName() : "null");
         qDebug() << "  当前目标:" << (m_targetLabel ? m_targetLabel->objectName() : "null");
         qDebug() << "  是否匹配:" << (m_correctLabel == m_targetLabel);
-        
+        snapToTarget();
         if(m_correctLabel==m_targetLabel){
             isCorrect=true;
             qDebug() << "拼图块放置正确！发射correct信号";
@@ -289,7 +289,6 @@ bool JigsawPieceWidget::findAndSnapToBestTarget(const QPoint& globalPos)
             isCorrect=false;
             qDebug() << "拼图块放置错误！";
         }
-        snapToTarget();
         return true;
     }
 

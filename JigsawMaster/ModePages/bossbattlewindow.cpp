@@ -8,8 +8,8 @@ BossBattleWindow::BossBattleWindow(QWidget *parent)
     , playerLabel(nullptr)
     , bossLabel(nullptr)
     , timer(new QTimer(this))
-    , totalSeconds(250)
-    , elapsedSeconds(0)
+    , maxCapSeconds(80)
+    , remainingSeconds(50)
 {
     setWindowTitle("Boss 战 - 血量界面");
     setFixedSize(360, 160);
@@ -44,9 +44,10 @@ BossBattleWindow::~BossBattleWindow() {}
 
 void BossBattleWindow::startCountdown(int seconds)
 {
-    totalSeconds = seconds;
-    elapsedSeconds = 0;
-    playerHpBar->setValue(100);
+    maxCapSeconds = 80; // 满血上限
+    remainingSeconds = qBound(0, seconds, maxCapSeconds);
+    int percent = maxCapSeconds > 0 ? static_cast<int>((remainingSeconds * 100.0) / maxCapSeconds) : 0;
+    playerHpBar->setValue(percent);
     timer->start(1000);
 }
 
@@ -60,13 +61,20 @@ void BossBattleWindow::setBossHP(int percent)
     bossHpBar->setValue(qBound(0, percent, 100));
 }
 
+void BossBattleWindow::addBonusSeconds(int addSeconds)
+{
+    if (addSeconds <= 0) return;
+    remainingSeconds = qMin(maxCapSeconds, remainingSeconds + addSeconds);
+    int percent = maxCapSeconds > 0 ? static_cast<int>((remainingSeconds * 100.0) / maxCapSeconds) : 0;
+    playerHpBar->setValue(percent);
+}
+
 void BossBattleWindow::onTick()
 {
-    elapsedSeconds += 1;
-    int remaining = qMax(0, totalSeconds - elapsedSeconds);
-    int percent = totalSeconds > 0 ? static_cast<int>((remaining * 100.0) / totalSeconds) : 0;
+    remainingSeconds = qMax(0, remainingSeconds - 1);
+    int percent = maxCapSeconds > 0 ? static_cast<int>((remainingSeconds * 100.0) / maxCapSeconds) : 0;
     playerHpBar->setValue(percent);
-    if (remaining <= 0) {
+    if (remainingSeconds <= 0) {
         timer->stop();
         emit playerHPZero();
     }

@@ -4,5 +4,10 @@
         <file>images/challenge/dragon.png</file>
         <file>images/challenge/school.jpg</file>
         <file>images/challenge/sheeptuo.jpg</file>
+        <file>images/challenge/memory1.jpg</file>
+        <file>images/challenge/memory2.jpg</file>
+        <file>images/challenge/memory3.jpg</file>
+        <file>images/challenge/memory4.jpg</file>
+        <file>images/challenge/memory5.png</file>
     </qresource>
 </RCC>
