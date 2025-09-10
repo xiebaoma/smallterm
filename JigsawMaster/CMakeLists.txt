@@ -37,6 +37,7 @@ qt_add_executable(JigsawMaster
     ModePages/freedomrecordwidget.cpp
     ModePages/championshiprecordwidget.cpp
     ModePages/championshiprecordwidget.h
+    ChallengeSourcw.qrc
 )
 
 target_link_libraries(JigsawMaster PRIVATE

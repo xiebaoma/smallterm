@@ -2,6 +2,10 @@
 #include "challengemode.h"
 #include "ui_challengemode.h"
 #include "./JigsawPages/jigsaw33.h"
+#include "./JigsawPages/jigsaw44.h"
+#include "./JigsawPages/jigsaw55.h"
+#include "./JigsawPages/jigsaw33rotate.h"
+#include "./JigsawPages/jigsawtriangle.h"
 #include "./ModePages/storymode.h"
 #include <QStackedWidget>
 #include <QPushButton>
@@ -293,7 +297,7 @@ void ChallengeMode::onChapterCompleted(int chapterNumber)
     switch (chapterNumber) {
         case 1:
             {
-                Jigsaw33* jigsaw33 = new Jigsaw33("://images/images/star.jpg");
+                Jigsaw33* jigsaw33 = new Jigsaw33(":/images/challenge/school.jpg");
                 jigsaw33->setAttribute(Qt::WA_DeleteOnClose);
                 // 完成时解锁下一关
                 connect(jigsaw33, &Jigsaw33::sendTime, this, [this](QString){
@@ -310,47 +314,47 @@ void ChallengeMode::onChapterCompleted(int chapterNumber)
             break;
         case 2:
             {
-                Jigsaw33* jigsaw33 = new Jigsaw33("://images/images/wallpiece.jpg");
-                jigsaw33->setAttribute(Qt::WA_DeleteOnClose);
-                connect(jigsaw33, &Jigsaw33::sendTime, this, [this](QString){
+                Jigsaw33Rotate* jigsaw33rot = new Jigsaw33Rotate(":/images/challenge/dragon.png");
+                jigsaw33rot->setAttribute(Qt::WA_DeleteOnClose);
+                connect(jigsaw33rot, &Jigsaw33Rotate::sendTime, this, [this](QString){
                     if (unlockedLevelCount < 5) unlockedLevelCount = 3;
                     updateButtons();
                 });
-                connect(jigsaw33, &QObject::destroyed, this, [this](){
+                connect(jigsaw33rot, &QObject::destroyed, this, [this](){
                     levelOpen = false;
                     updateButtons();
                 });
-                jigsaw33->show();
+                jigsaw33rot->show();
             }
             break;
         case 3:
             {
-                Jigsaw33* jigsaw33 = new Jigsaw33("://images/images/youth.jpg");
-                jigsaw33->setAttribute(Qt::WA_DeleteOnClose);
-                connect(jigsaw33, &Jigsaw33::sendTime, this, [this](QString){
+                Jigsaw44* jigsaw44 = new Jigsaw44(":/images/challenge/sheeptuo.jpg");
+                jigsaw44->setAttribute(Qt::WA_DeleteOnClose);
+                connect(jigsaw44, &Jigsaw44::sendTime, this, [this](QString){
                     if (unlockedLevelCount < 5) unlockedLevelCount = 4;
                     updateButtons();
                 });
-                connect(jigsaw33, &QObject::destroyed, this, [this](){
+                connect(jigsaw44, &QObject::destroyed, this, [this](){
                     levelOpen = false;
                     updateButtons();
                 });
-                jigsaw33->show();
+                jigsaw44->show();
             }
             break;
         case 4:
             {
-                Jigsaw33* jigsaw33 = new Jigsaw33("://images/images/star.jpg");
-                jigsaw33->setAttribute(Qt::WA_DeleteOnClose);
-                connect(jigsaw33, &Jigsaw33::sendTime, this, [this](QString){
+                JigsawTriangle* jigsaw33tr = new JigsawTriangle(":/images/challenge/door.jpg");
+                jigsaw33tr->setAttribute(Qt::WA_DeleteOnClose);
+                connect(jigsaw33tr, &JigsawTriangle::sendTime, this, [this](QString){
                     if (unlockedLevelCount < 5) unlockedLevelCount = 5;
                     updateButtons();
                 });
-                connect(jigsaw33, &QObject::destroyed, this, [this](){
+                connect(jigsaw33tr, &QObject::destroyed, this, [this](){
                     levelOpen = false;
                     updateButtons();
                 });
-                jigsaw33->show();
+                jigsaw33tr->show();
             }
             break;
         case 5:
