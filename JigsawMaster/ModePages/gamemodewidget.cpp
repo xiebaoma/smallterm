@@ -119,9 +119,19 @@ void GameModeWidget::onChallengeModeClicked()
 }
 
 void GameModeWidget::onChampionshipModeClicked(){
-    championshipMode* championship =new championshipMode();
+    championshipModeButton->setEnabled(false);
+    if (championshipMode::isOpen()) {
+        QMessageBox::information(this, "提示", "已有比赛模式在进行中，请先结束当前比赛。");
+        championshipModeButton->setEnabled(true);
+        return;
+    }
+    championshipMode* championship = new championshipMode();
     championship->setAttribute(Qt::WA_DeleteOnClose);
     championship->show();
+    // 监听窗口销毁，恢复按钮
+    connect(championship, &QObject::destroyed, this, [this](){
+        championshipModeButton->setEnabled(true);
+    });
 }
 
 void GameModeWidget::onBackClicked()

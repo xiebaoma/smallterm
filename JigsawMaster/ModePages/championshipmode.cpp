@@ -11,10 +11,18 @@
 #include <QDateTime>
 #include <QTimer>
 #include"../databaseManager.h"
+
+bool championshipMode::s_isOpen = false;
+
+bool championshipMode::isOpen(){
+    return s_isOpen;
+}
+
 championshipMode::championshipMode(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::championshipMode)
 {
+    s_isOpen = true;
     jigsawCounter = 0;
     ui->setupUi(this);
     connect(ui->startButton, &QPushButton::clicked, this, &championshipMode::startGame);
@@ -47,6 +55,7 @@ championshipMode::championshipMode(QWidget *parent)
 
 championshipMode::~championshipMode()
 {
+    s_isOpen = false;
     db.close();
     QSqlDatabase::removeDatabase("champ_connection"); // 清理连接
     delete ui;
@@ -115,6 +124,12 @@ bool championshipMode::saveRecord()
 
 void championshipMode::startGame()
 {
+    if (gameRunning) {
+        QMessageBox::information(this, "提示", "比赛已开始，请先完成当前比赛。");
+        return;
+    }
+    gameRunning = true;
+    setControlsEnabled(false);
     difficulty = ui->chooseDifficulty->currentText();
     totaltime = 0;
     puzzleTimes.fill(0);
@@ -144,6 +159,8 @@ void championshipMode::startGame()
         openNextJigsaw33Rotate();
     } else {
         QMessageBox::information(this, "还未开发", "前面的区域，以后再来探索吧！");
+        gameRunning = false;
+        setControlsEnabled(true);
     }
 }
 void championshipMode::openNextJigsaw33()
@@ -152,8 +169,12 @@ void championshipMode::openNextJigsaw33()
         // 所有拼图完成
         isGameCompleted = true;
         showGameCompletedDialog();
+        gameRunning = false;
+        setControlsEnabled(true);
         return;
     }
+    // 开启下一局前，重置完成标志
+    isGameCompleted = false;
     int currentIndex = jigsawCounter; // 捕获当前索引
     QString imagePath = imagePaths[currentIndex];
     jigsawCounter++;
@@ -179,9 +200,13 @@ void championshipMode::openNextJigsaw33()
         if (!isGameCompleted) {
             // 如果游戏没有正常完成，说明是人为关闭
             onJigsaw33Closed();
+            gameRunning = false;
+            setControlsEnabled(true);
         } else {
             // 如果游戏正常完成，继续下一个拼图
             QTimer::singleShot(0, this, [this]() {
+                // 进入下一局前，清除上一局完成标志
+                isGameCompleted = false;
                 openNextJigsaw33();
             });
         }
@@ -196,8 +221,12 @@ void championshipMode::openNextJigsaw44()
         // 所有拼图完成
         isGameCompleted = true;
         showGameCompletedDialog();
+        gameRunning = false;
+        setControlsEnabled(true);
         return;
     }
+    // 开启下一局前，重置完成标志
+    isGameCompleted = false;
     int currentIndex = jigsawCounter; // 捕获当前索引
     QString imagePath = imagePaths[currentIndex];
     jigsawCounter++;
@@ -223,9 +252,12 @@ void championshipMode::openNextJigsaw44()
         if (!isGameCompleted) {
             // 如果游戏没有正常完成，说明是人为关闭
             onJigsaw44Closed();
+            gameRunning = false;
+            setControlsEnabled(true);
         } else {
             // 如果游戏正常完成，继续下一个拼图
             QTimer::singleShot(0, this, [this]() {
+                isGameCompleted = false;
                 openNextJigsaw44();
             });
         }
@@ -240,8 +272,12 @@ void championshipMode::openNextJigsaw55()
         // 所有拼图完成
         isGameCompleted = true;
         showGameCompletedDialog();
+        gameRunning = false;
+        setControlsEnabled(true);
         return;
     }
+    // 开启下一局前，重置完成标志
+    isGameCompleted = false;
     int currentIndex = jigsawCounter; // 捕获当前索引
     QString imagePath = imagePaths[currentIndex];
     jigsawCounter++;
@@ -267,9 +303,12 @@ void championshipMode::openNextJigsaw55()
         if (!isGameCompleted) {
             // 如果游戏没有正常完成，说明是人为关闭
             onJigsaw55Closed();
+            gameRunning = false;
+            setControlsEnabled(true);
         } else {
             // 如果游戏正常完成，继续下一个拼图
             QTimer::singleShot(0, this, [this]() {
+                isGameCompleted = false;
                 openNextJigsaw55();
             });
         }
@@ -284,8 +323,12 @@ void championshipMode::openNextJigsawTriangle()
         // 所有拼图完成
         isGameCompleted = true;
         showGameCompletedDialog();
+        gameRunning = false;
+        setControlsEnabled(true);
         return;
     }
+    // 开启下一局前，重置完成标志
+    isGameCompleted = false;
     int currentIndex = jigsawCounter; // 捕获当前索引
     QString imagePath = imagePaths[currentIndex];
     jigsawCounter++;
@@ -311,9 +354,12 @@ void championshipMode::openNextJigsawTriangle()
         if (!isGameCompleted) {
             // 如果游戏没有正常完成，说明是人为关闭
             onJigsawTriangleClosed();
+            gameRunning = false;
+            setControlsEnabled(true);
         } else {
             // 如果游戏正常完成，继续下一个拼图
             QTimer::singleShot(0, this, [this]() {
+                isGameCompleted = false;
                 openNextJigsawTriangle();
             });
         }
@@ -328,8 +374,12 @@ void championshipMode::openNextJigsaw33Rotate()
         // 所有拼图完成
         isGameCompleted = true;
         showGameCompletedDialog();
+        gameRunning = false;
+        setControlsEnabled(true);
         return;
     }
+    // 开启下一局前，重置完成标志
+    isGameCompleted = false;
     int currentIndex = jigsawCounter; // 捕获当前索引
     QString imagePath = imagePaths[currentIndex];
     jigsawCounter++;
@@ -355,9 +405,12 @@ void championshipMode::openNextJigsaw33Rotate()
         if (!isGameCompleted) {
             // 如果游戏没有正常完成，说明是人为关闭
             onJigsaw33RotateClosed();
+            gameRunning = false;
+            setControlsEnabled(true);
         } else {
             // 如果游戏正常完成，继续下一个拼图
             QTimer::singleShot(0, this, [this]() {
+                isGameCompleted = false;
                 openNextJigsaw33Rotate();
             });
         }
@@ -466,6 +519,7 @@ void championshipMode::onJigsaw33RotateClosed()
     showGameInterruptedDialog();
 }
 
+//游戏完全结束
 void championshipMode::showGameCompletedDialog()
 {
     // 保存记录
@@ -475,9 +529,19 @@ void championshipMode::showGameCompletedDialog()
         qDebug() << "记录保存失败";
     }  
     QMessageBox::information(this, "恭喜", "您已完成比赛！");
+    gameRunning = false;
+    setControlsEnabled(true);
 }
 
 void championshipMode::showGameInterruptedDialog()
 {
     QMessageBox::information(this, "比赛中断", "已中断比赛，不记录时长");
+    gameRunning = false;
+    setControlsEnabled(true);
+}
+
+void championshipMode::setControlsEnabled(bool enabled)
+{
+    if (ui && ui->startButton) ui->startButton->setEnabled(enabled);
+    if (ui && ui->chooseDifficulty) ui->chooseDifficulty->setEnabled(enabled);
 }

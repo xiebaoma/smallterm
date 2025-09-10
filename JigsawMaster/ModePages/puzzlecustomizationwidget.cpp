@@ -8,6 +8,9 @@
 #include <QJsonObject>
 #include "../JigsawPages/jigsaw33.h"
 #include "../JigsawPages/jigsaw44.h"
+#include "../JigsawPages/jigsaw55.h"
+#include "../JigsawPages/jigsawtriangle.h"
+#include "../JigsawPages/jigsaw33rotate.h"
 PuzzleCustomizationWidget::PuzzleCustomizationWidget(QWidget *parent)
     : QWidget(parent)
     , mainLayout(nullptr)
@@ -24,6 +27,7 @@ PuzzleCustomizationWidget::PuzzleCustomizationWidget(QWidget *parent)
     , difficulty5x5(nullptr)
     , difficulty6x6(nullptr)
     , difficultyTriangle(nullptr)
+    , difficulty3x3Rotate(nullptr)
     , difficultyInfoLabel(nullptr)
     , buttonLayout(nullptr)
     , schemeButtonLayout(nullptr)
@@ -180,6 +184,7 @@ void PuzzleCustomizationWidget::setupDifficultySection()
     difficulty4x4 = new QRadioButton("4x4 (16块) - 中等", difficultyGroupBox);
     difficulty5x5 = new QRadioButton("5x5 (25块) - 困难", difficultyGroupBox);
     difficultyTriangle = new QRadioButton("🔺 三角形拼图 - 特殊", difficultyGroupBox);
+    difficulty3x3Rotate = new QRadioButton("3x3 (旋转版) - 进阶", difficultyGroupBox);
     //difficulty6x6 = new QRadioButton("6x6 (36块) - 专家", difficultyGroupBox);
 
     // 设置单选按钮样式
@@ -207,6 +212,7 @@ void PuzzleCustomizationWidget::setupDifficultySection()
     difficulty4x4->setStyleSheet(radioButtonStyle);
     difficulty5x5->setStyleSheet(radioButtonStyle);
     difficultyTriangle->setStyleSheet(radioButtonStyle);
+    difficulty3x3Rotate->setStyleSheet(radioButtonStyle);
     //difficulty6x6->setStyleSheet(radioButtonStyle);
 
     // 添加到按钮组
@@ -214,6 +220,7 @@ void PuzzleCustomizationWidget::setupDifficultySection()
     difficultyButtonGroup->addButton(difficulty4x4, 1);
     difficultyButtonGroup->addButton(difficulty5x5, 2);
     difficultyButtonGroup->addButton(difficultyTriangle, 3);
+    difficultyButtonGroup->addButton(difficulty3x3Rotate, 4);
     //difficultyButtonGroup->addButton(difficulty6x6, 4);
 
     // 默认选择3x3
@@ -232,6 +239,7 @@ void PuzzleCustomizationWidget::setupDifficultySection()
     difficultyLayout->addWidget(difficulty4x4);
     difficultyLayout->addWidget(difficulty5x5);
     difficultyLayout->addWidget(difficultyTriangle);
+    difficultyLayout->addWidget(difficulty3x3Rotate);
     //difficultyLayout->addWidget(difficulty6x6);
     difficultyLayout->addWidget(difficultyInfoLabel);
 }
@@ -448,11 +456,11 @@ void PuzzleCustomizationWidget::onDifficultyChanged()
         difficultyText = "三角形";
         infoText = "当前选择: 🔺 三角形拼图 (特殊玩法)";
         break;
-        // case 4:
-        //     currentDifficulty = "6x6";
-        //     difficultyText = "6x6";
-        //     infoText = "当前选择: 6x6 (专家级别)";
-        //     break;
+    case 4:
+        currentDifficulty = "3x3-rotate";
+        difficultyText = "3x3-rotate";
+        infoText = "当前选择: 3x3 旋转版 (需要旋转对齐)";
+        break;
     }
 
     difficultyInfoLabel->setText(infoText);
@@ -470,7 +478,7 @@ void PuzzleCustomizationWidget::onStartPuzzleClicked()
     QString message = QString("拼图配置:\n\n") +
                       QString("图片: %1\n").arg(QFileInfo(currentImagePath).fileName()) +
                       QString("难度: %1\n\n").arg(currentDifficulty) +
-                      QString("确定要开始拼图游戏吗？\n\n(注意: 部分拼图功能暂未实现)");
+                      QString("确定要开始拼图游戏吗？");
 
     QMessageBox::StandardButton reply = QMessageBox::information(this,
                                                                  "开始拼图",
@@ -490,8 +498,20 @@ void PuzzleCustomizationWidget::onStartPuzzleClicked()
             jigsaw44->setAttribute(Qt::WA_DeleteOnClose);
             jigsaw44->show();
         }
-        else{
-            QMessageBox::information(this, "提示", "拼图游戏功能将在后续版本中实现！");
+        else if(currentDifficulty == "5x5"){
+            Jigsaw55* jigsaw55 =new Jigsaw55(currentImagePath);
+            jigsaw55->setAttribute(Qt::WA_DeleteOnClose);
+            jigsaw55->show();
+        }
+        else if(currentDifficulty == "triangle"){
+            JigsawTriangle* jigsawTriangle = new JigsawTriangle(currentImagePath);
+            jigsawTriangle->setAttribute(Qt::WA_DeleteOnClose);
+            jigsawTriangle->show();
+        }
+        else if(currentDifficulty == "3x3-rotate"){
+            Jigsaw33Rotate* jigsaw33r = new Jigsaw33Rotate(currentImagePath);
+            jigsaw33r->setAttribute(Qt::WA_DeleteOnClose);
+            jigsaw33r->show();
         }
     }
 }
@@ -623,6 +643,8 @@ void PuzzleCustomizationWidget::onImportSchemeClicked()
             difficulty5x5->setChecked(true);
         } else if (difficulty == "triangle") {
             difficultyTriangle->setChecked(true);
+        } else if (difficulty == "3x3-rotate") {
+            difficulty3x3Rotate->setChecked(true);
         }
 
         currentDifficulty = difficulty;
@@ -727,6 +749,8 @@ void PuzzleCustomizationWidget::updateDifficultyInfo()
         infoText = "当前选择: 5x5 (有挑战性)";
     } else if (currentDifficulty == "triangle") {
         infoText = "当前选择: 🔺 三角形拼图 (特殊玩法)";
+    } else if (currentDifficulty == "3x3-rotate") {
+        infoText = "当前选择: 3x3 旋转版 (需要旋转对齐)";
     }
     difficultyInfoLabel->setText(infoText);
 }

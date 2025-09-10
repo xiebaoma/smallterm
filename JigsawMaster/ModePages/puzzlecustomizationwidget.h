@@ -66,6 +66,7 @@ private:
     QRadioButton *difficulty5x5;
     QRadioButton *difficulty6x6;
     QRadioButton *difficultyTriangle;
+    QRadioButton *difficulty3x3Rotate;
     QLabel *difficultyInfoLabel;
 
     // 控制按钮
