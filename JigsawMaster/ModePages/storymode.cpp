@@ -174,16 +174,20 @@ void StoryMode::setupChapter1Data()
 {
     characterNames = {
         "旁白",
-        "主角"
+        "旁白",
+        "旁白",
+        "旁白"
     };
     
     storyTexts = {
-        "在一个遥远的拼图王国里，住着一位年轻的拼图师...",
-        "今天，我要开始我的第一次冒险！"
+        "从前，在BIT内，有一群同学热爱着拼图。",
+        "他们十分享受将一群碎拼图拼在一起的过程。",
+        "一个明朗的下午，他们看着学校的景色，心生一计。",
+        "他们根据学校的景色，制作了一幅拼图。"
     };
     
     backgroundImages = {
-        "://images/images/boat.jpg"
+        ":/images/challenge/school.jpg"
     };
 }
 
@@ -191,16 +195,22 @@ void StoryMode::setupChapter2Data()
 {
     characterNames = {
         "旁白",
-        "导师"
+        "旁白",
+        "旁白",
+        "旁白",
+        "BIT的恶龙"
     };
     
     storyTexts = {
-        "经过第一关的考验，主角来到了更复杂的拼图世界...",
-        "很好，你已经掌握了基础技巧。现在，让我们挑战更难的拼图！"
+        "完成学校的拼图之后，学校不知怎么回事突然变得一片暗淡",
+        "他们抬头望去，看到了一条巨龙盘旋在天上",
+        "似乎是吸收了C语言程序设计同学们的怨气，这条巨龙浑身散发着黑暗的气息",
+        "后世在讲述这段历史时，称呼其为-BIT的恶龙",
+        "BIT的同学们啊，我要吸收你们的所有快乐！"
     };
     
     backgroundImages = {
-        "://images/images/cable.jpg"
+        ":/images/challenge/dragon.png"
     };
 }
 
@@ -208,16 +218,22 @@ void StoryMode::setupChapter3Data()
 {
     characterNames = {
         "旁白",
-        "智者"
+        "旁白",
+        "旁白",
+        "热爱拼图的同学们",
+        "旁白"
     };
     
     storyTexts = {
-        "第三关的挑战更加艰巨，拼图的数量和复杂度都大大增加...",
-        "仔细观察每个拼图块的边缘和颜色，它们都有独特的特征..."
+        "BIT的巨龙盘悬着，向下吐出龙息。",
+        "有一颗龙息掉落在北湖，砸中了羊驼。",
+        "羊驼瞬间炸裂成了16块拼图碎片，这时热爱拼图的同学才明白，这是传说中拼图世界的巨龙。",
+        "我们要保护BIT！",
+        "热爱拼图的同学们团结了起来，下定了决心。"
     };
     
     backgroundImages = {
-        "://images/images/coastal.jpg"
+        ":/images/challenge/sheeptuo.jpg"
     };
 }
 
@@ -225,16 +241,20 @@ void StoryMode::setupChapter4Data()
 {
     characterNames = {
         "旁白",
-        "守护者"
+        "旁白",
+        "旁白",
+        "旁白"
     };
     
     storyTexts = {
-        "第四关的考验来到了拼图王国的核心区域...",
-        "只有真正的拼图大师才能理解这些古老拼图的秘密..."
+        "热爱拼图的BITer决心打败这条来自拼图世界的龙",
+        "这条龙似乎已经吸收了许多学习C语言的同学们的快乐记忆",
+        "同学们十分痛苦，而巨龙回到了老巢。",
+        "热爱拼图的同学们紧随着，发现老巢的大门紧闭着，需要拼图才能打开。"
     };
     
     backgroundImages = {
-        "://images/images/cobblestone.jpg"
+        ":/images/challenge/door.jpg"
     };
 }
 
@@ -242,15 +262,21 @@ void StoryMode::setupChapter5Data()
 {
     characterNames = {
         "旁白",
-        "拼图之王"
+        "BIT的恶龙",
+        "旁白",
+        "BIT的恶龙",
+        "BIT的恶龙"
     };
     
     storyTexts = {
-        "最后一关，主角来到了拼图王国的最高殿堂...",
-        "只有通过所有考验的拼图师才能获得我的认可..."
+        "热爱拼图的同学进入了巨龙的老巢......",
+        "哈哈哈哈哈哈哈哈哈哈哈哈",
+        "恶龙发出了反派的笑声",
+        "同学们的快乐记忆都被我吸收辣！",
+        "想拿？那要看你有没有这个本事！"
     };
     
     backgroundImages = {
-        "://images/images/eagle.jpg"
+        ":/images/challenge/dragon.png"
     };
 }

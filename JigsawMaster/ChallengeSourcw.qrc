@@ -1,0 +1,8 @@
+<RCC>
+    <qresource prefix="/">
+        <file>images/challenge/door.jpg</file>
+        <file>images/challenge/dragon.png</file>
+        <file>images/challenge/school.jpg</file>
+        <file>images/challenge/sheeptuo.jpg</file>
+    </qresource>
+</RCC>
