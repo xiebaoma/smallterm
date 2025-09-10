@@ -15,6 +15,9 @@ public:
     explicit ChallengeMode(QWidget *parent = nullptr);
     ~ChallengeMode();
 
+private slots:
+    void onChapterCompleted(int chapterNumber);
+
 private:
     Ui::ChallengeMode *ui;
 };
