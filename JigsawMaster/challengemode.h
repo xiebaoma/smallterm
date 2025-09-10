@@ -20,9 +20,12 @@ private slots:
 
 private:
     Ui::ChallengeMode *ui;
-    int unlockedLevelCount = 1;   // 已解锁的最大关卡（从1开始）
+    int unlockedLevelCount = 1;   // 已解锁的最大关卡（从1开始），启动时从JSON加载
     bool levelOpen = false;       // 是否已有关卡窗口打开
     void updateButtons();         // 根据解锁进度与打开状态刷新按钮可用性
+    void loadProgress();
+    void saveProgress();
+    void resetProgress();
 };
 
 #endif // CHALLENGEMODE_H

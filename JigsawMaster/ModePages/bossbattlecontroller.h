@@ -3,9 +3,9 @@
 
 #include <QObject>
 #include <QPointer>
+#include <QMainWindow>
 
 class BossBattleWindow;
-class Jigsaw33;
 
 class BossBattleController : public QObject
 {
@@ -25,7 +25,7 @@ private:
     void handleRoundFinished();
 
     QPointer<BossBattleWindow> hud;
-    QPointer<Jigsaw33> jigsaw;
+    QPointer<QMainWindow> jigsaw;
     int bossHpPercent; // 100 -> 0, 每轮-20
     int finishedRounds; // 0..5
 };

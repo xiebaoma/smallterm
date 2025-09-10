@@ -25,6 +25,7 @@ set(PROJECT_SOURCES
     ModePages/championshipmode.h ModePages/championshipmode.cpp ModePages/championshipmode.ui
     ModePages/bossbattlewindow.h ModePages/bossbattlewindow.cpp
     ModePages/bossbattlecontroller.h ModePages/bossbattlecontroller.cpp
+    ModePages/progressmanager.h ModePages/progressmanager.cpp
     imageSource.qrc
 )
 

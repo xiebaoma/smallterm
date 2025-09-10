@@ -14,6 +14,7 @@
 #include <QPropertyAnimation>
 #include <QDebug>
 #include "ModePages/bossbattlecontroller.h"
+#include "ModePages/progressmanager.h"
 
 ChallengeMode::ChallengeMode(QWidget *parent)
     : QMainWindow(parent)
@@ -21,6 +22,7 @@ ChallengeMode::ChallengeMode(QWidget *parent)
 {
 
     ui->setupUi(this);
+    loadProgress();
     auto tryOpenLevel = [this](int level){
         if (levelOpen) return;             // 已经有窗口打开，禁止再开
         if (level > unlockedLevelCount) return; // 未解锁禁止
@@ -116,8 +118,7 @@ ChallengeMode::ChallengeMode(QWidget *parent)
 
     connect(resetButton, &QPushButton::clicked, this, [this]() {
         if (QMessageBox::question(this, "确认", "确定要重置闯关进度吗？") == QMessageBox::Yes) {
-            unlockedLevelCount = 1;
-            updateButtons();
+            resetProgress();
         }
     });
 
@@ -302,6 +303,7 @@ void ChallengeMode::onChapterCompleted(int chapterNumber)
                 // 完成时解锁下一关
                 connect(jigsaw33, &Jigsaw33::sendTime, this, [this](QString){
                     if (unlockedLevelCount < 5) unlockedLevelCount = 2;
+                    saveProgress();
                     updateButtons();
                 });
                 // 关闭时恢复按钮（无论是否完成）
@@ -318,6 +320,7 @@ void ChallengeMode::onChapterCompleted(int chapterNumber)
                 jigsaw33rot->setAttribute(Qt::WA_DeleteOnClose);
                 connect(jigsaw33rot, &Jigsaw33Rotate::sendTime, this, [this](QString){
                     if (unlockedLevelCount < 5) unlockedLevelCount = 3;
+                    saveProgress();
                     updateButtons();
                 });
                 connect(jigsaw33rot, &QObject::destroyed, this, [this](){
@@ -333,6 +336,7 @@ void ChallengeMode::onChapterCompleted(int chapterNumber)
                 jigsaw44->setAttribute(Qt::WA_DeleteOnClose);
                 connect(jigsaw44, &Jigsaw44::sendTime, this, [this](QString){
                     if (unlockedLevelCount < 5) unlockedLevelCount = 4;
+                    saveProgress();
                     updateButtons();
                 });
                 connect(jigsaw44, &QObject::destroyed, this, [this](){
@@ -348,6 +352,7 @@ void ChallengeMode::onChapterCompleted(int chapterNumber)
                 jigsaw33tr->setAttribute(Qt::WA_DeleteOnClose);
                 connect(jigsaw33tr, &JigsawTriangle::sendTime, this, [this](QString){
                     if (unlockedLevelCount < 5) unlockedLevelCount = 5;
+                    saveProgress();
                     updateButtons();
                 });
                 connect(jigsaw33tr, &QObject::destroyed, this, [this](){
@@ -380,6 +385,24 @@ void ChallengeMode::onChapterCompleted(int chapterNumber)
             qDebug() << "未知章节号:" << chapterNumber;
             break;
     }
+}
+
+void ChallengeMode::loadProgress()
+{
+    unlockedLevelCount = ProgressManager::loadUnlockedLevel();
+    if (unlockedLevelCount < 1) unlockedLevelCount = 1;
+}
+
+void ChallengeMode::saveProgress()
+{
+    ProgressManager::saveUnlockedLevel(unlockedLevelCount);
+}
+
+void ChallengeMode::resetProgress()
+{
+    unlockedLevelCount = 1;
+    ProgressManager::reset();
+    updateButtons();
 }
 
 void ChallengeMode::updateButtons()
