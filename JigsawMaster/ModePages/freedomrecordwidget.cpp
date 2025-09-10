@@ -58,7 +58,8 @@ void FreedomRecordWidget::setupUI()
     difficultyComboBox->addItem("3x3", "3x3");
     difficultyComboBox->addItem("4x4", "4x4");
     difficultyComboBox->addItem("5x5", "5x5");
-    difficultyComboBox->addItem("6x6", "6x6");
+    difficultyComboBox->addItem("三角形", "三角形");
+    difficultyComboBox->addItem("3x3旋转", "3x3旋转");
 
     filterButton = new QPushButton("查询", filterGroupBox);
     filterButton->setStyleSheet("QPushButton { "
@@ -94,7 +95,7 @@ void FreedomRecordWidget::setupUI()
 
     // 底部按钮
     QHBoxLayout *buttonLayout = new QHBoxLayout();
-    backButton = new QPushButton("返回主菜单", this);
+    backButton = new QPushButton("返回", this);
     backButton->setStyleSheet("QPushButton { "
                               "font-size: 16px; background-color: #e74c3c; color: white; "
                               "border: none; border-radius: 8px; padding: 10px 20px; } "
@@ -188,5 +189,5 @@ void FreedomRecordWidget::onFilterChanged()
 
 void FreedomRecordWidget::onBackClicked()
 {
-    emit backToMainRequested();
+   emit backToRecordMenu();
 }

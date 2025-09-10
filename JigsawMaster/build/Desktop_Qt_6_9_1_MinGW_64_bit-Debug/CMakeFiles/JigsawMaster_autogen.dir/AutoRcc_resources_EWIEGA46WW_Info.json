@@ -1,0 +1,35 @@
+{
+	"BUILD_DIR" : "F:/CODE/SmallTerm/JigsawMaster/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/JigsawMaster_autogen",
+	"CMAKE_BINARY_DIR" : "F:/CODE/SmallTerm/JigsawMaster/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug",
+	"CMAKE_CURRENT_BINARY_DIR" : "F:/CODE/SmallTerm/JigsawMaster/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug",
+	"CMAKE_CURRENT_SOURCE_DIR" : "F:/CODE/SmallTerm/JigsawMaster",
+	"CMAKE_SOURCE_DIR" : "F:/CODE/SmallTerm/JigsawMaster",
+	"CROSS_CONFIG" : false,
+	"GENERATOR" : "Ninja",
+	"INCLUDE_DIR" : "F:/CODE/SmallTerm/JigsawMaster/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/JigsawMaster_autogen/include",
+	"INPUTS" : 
+	[
+		"F:/CODE/SmallTerm/JigsawMaster/images/eagle.jpg",
+		"F:/CODE/SmallTerm/JigsawMaster/images/cable.jpg",
+		"F:/CODE/SmallTerm/JigsawMaster/images/youth.jpg",
+		"F:/CODE/SmallTerm/JigsawMaster/images/wallpiece.jpg",
+		"F:/CODE/SmallTerm/JigsawMaster/images/cobblestone.jpg",
+		"F:/CODE/SmallTerm/JigsawMaster/images/flamingo.jpg",
+		"F:/CODE/SmallTerm/JigsawMaster/images/boat.jpg",
+		"F:/CODE/SmallTerm/JigsawMaster/images/man.jpg",
+		"F:/CODE/SmallTerm/JigsawMaster/images/star.jpg",
+		"F:/CODE/SmallTerm/JigsawMaster/images/coastal.jpg",
+		"F:/CODE/SmallTerm/JigsawMaster/fonts/GreatVibes-Regular.ttf"
+	],
+	"LOCK_FILE" : "F:/CODE/SmallTerm/JigsawMaster/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/CMakeFiles/JigsawMaster_autogen.dir/AutoRcc_resources_EWIEGA46WW_Lock.lock",
+	"MULTI_CONFIG" : false,
+	"OPTIONS" : [ "--no-zstd", "-name", "resources" ],
+	"OUTPUT_CHECKSUM" : "EWIEGA46WW",
+	"OUTPUT_NAME" : "qrc_resources.cpp",
+	"RCC_EXECUTABLE" : "F:/TOOLS/QT/6.9.1/mingw_64/bin/rcc.exe",
+	"RCC_LIST_OPTIONS" : [ "--list" ],
+	"SETTINGS_FILE" : "F:/CODE/SmallTerm/JigsawMaster/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/CMakeFiles/JigsawMaster_autogen.dir/AutoRcc_resources_EWIEGA46WW_Used.txt",
+	"SOURCE" : "F:/CODE/SmallTerm/JigsawMaster/resources.qrc",
+	"USE_BETTER_GRAPH" : true,
+	"VERBOSITY" : 0
+}

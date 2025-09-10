@@ -28,6 +28,8 @@ public:
     ~DatabaseManager();
     QString currentUser;
     QString db_path;
+    //基本方法
+    QString getLocalPath();
     // 用户相关
     bool setUser(const QString username);
     QString getUser();

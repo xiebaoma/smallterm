@@ -32,7 +32,9 @@ qt_add_executable(JigsawMaster
     databaseManager.h
     databaseManager.cpp
     ModePages/Freedomrecordwidget.h
-    ModePages/Freedomrecordwidget.cpp
+    ModePages/freedomrecordwidget.cpp
+    ModePages/championshiprecordwidget.cpp
+    ModePages/championshiprecordwidget.h
 )
 
 target_link_libraries(JigsawMaster PRIVATE

@@ -10,7 +10,7 @@
 #include <QMessageBox>
 #include <QDateTime>
 #include <QTimer>
-
+#include"../databaseManager.h"
 championshipMode::championshipMode(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::championshipMode)
@@ -54,12 +54,13 @@ championshipMode::~championshipMode()
 
 bool championshipMode::initDatabase()
 {
-    qDebug() << "Current working directory:" << QDir::currentPath();
-    qDebug() << "Available drivers:" << QSqlDatabase::drivers();
-    qDebug() << "Plugin paths:" << QCoreApplication::libraryPaths();
-
+    QString path = QDir::currentPath();
+    QDir dirsum(path);
+    dirsum.cdUp();
+    dirsum.cdUp();
+    path = dirsum.path();
     db = QSqlDatabase::addDatabase("QSQLITE", "champ_connection");
-    db.setDatabaseName(QDir::currentPath() + "/championship.db");
+    db.setDatabaseName(path + "/localDatabase.db");
     qDebug() << "Attempting to open database at:" << db.databaseName();
 
     if (!db.open()) {
@@ -70,7 +71,7 @@ bool championshipMode::initDatabase()
     QSqlQuery query(db); // 确保查询使用正确的数据库对象
     QString createTableQuery = R"(
         CREATE TABLE IF NOT EXISTS championship_mode (
-            user_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username INTEGER PRIMARY KEY AUTOINCREMENT,
             difficulty TEXT NOT NULL,
             first_time INTEGER NOT NULL,
             second_time INTEGER NOT NULL,
@@ -91,6 +92,8 @@ bool championshipMode::initDatabase()
 
 bool championshipMode::saveRecord()
 {
+    QString databasename = db.databaseName();
+    qDebug()<<databasename;
     QSqlQuery query(db); // 使用 db 对象
     query.prepare(R"(
         INSERT INTO championship_mode (difficulty, first_time, second_time, third_time, total_time, timestamp)
