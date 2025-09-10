@@ -23,6 +23,8 @@ set(PROJECT_SOURCES
     ModePages/freemodewidget.cpp ModePages/freemodewidget.h ModePages/gamemodewidget.cpp ModePages/gamemodewidget.h ModePages/pkmode.cpp ModePages/pkmodewidget.h ModePages/puzzlecustomizationwidget.cpp ModePages/puzzlecustomizationwidget.h ModePages/recordwidget.cpp ModePages/recordwidget.h ModePages/imagecropdialog.cpp ModePages/imagecropdialog.h
     JigsawPages/jigsaw44.h JigsawPages/jigsaw44.cpp JigsawPages/jigsaw44.ui
     ModePages/championshipmode.h ModePages/championshipmode.cpp ModePages/championshipmode.ui
+    ModePages/bossbattlewindow.h ModePages/bossbattlewindow.cpp
+    ModePages/bossbattlecontroller.h ModePages/bossbattlecontroller.cpp
     imageSource.qrc
 )
 

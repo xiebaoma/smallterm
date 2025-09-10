@@ -9,6 +9,7 @@
 #include <QHBoxLayout>
 #include <QPropertyAnimation>
 #include <QDebug>
+#include "ModePages/bossbattlecontroller.h"
 
 ChallengeMode::ChallengeMode(QWidget *parent)
     : QMainWindow(parent)
@@ -16,41 +17,23 @@ ChallengeMode::ChallengeMode(QWidget *parent)
 {
 
     ui->setupUi(this);
-    connect(ui->Choose01,&QPushButton::clicked,[=](){
-        StoryMode* story = new StoryMode(1, this);
+    auto tryOpenLevel = [this](int level){
+        if (levelOpen) return;             // 已经有窗口打开，禁止再开
+        if (level > unlockedLevelCount) return; // 未解锁禁止
+        levelOpen = true;
+        StoryMode* story = new StoryMode(level, this);
         connect(story, &StoryMode::storyCompleted, this, [=](int chapterNumber){
             onChapterCompleted(chapterNumber);
         });
+        // 注意：不在剧情窗口关闭时恢复按钮，等待拼图窗口关闭后再恢复
         story->show();
-    });
-    connect(ui->Choose02,&QPushButton::clicked,[=](){
-        StoryMode* story = new StoryMode(2, this);
-        connect(story, &StoryMode::storyCompleted, this, [=](int chapterNumber){
-            onChapterCompleted(chapterNumber);
-        });
-        story->show();
-    });
-    connect(ui->Choose03,&QPushButton::clicked,[=](){
-        StoryMode* story = new StoryMode(3, this);
-        connect(story, &StoryMode::storyCompleted, this, [=](int chapterNumber){
-            onChapterCompleted(chapterNumber);
-        });
-        story->show();
-    });
-    connect(ui->Choose04,&QPushButton::clicked,[=](){
-        StoryMode* story = new StoryMode(4, this);
-        connect(story, &StoryMode::storyCompleted, this, [=](int chapterNumber){
-            onChapterCompleted(chapterNumber);
-        });
-        story->show();
-    });
-    connect(ui->Choose05,&QPushButton::clicked,[=](){
-        StoryMode* story = new StoryMode(5, this);
-        connect(story, &StoryMode::storyCompleted, this, [=](int chapterNumber){
-            onChapterCompleted(chapterNumber);
-        });
-        story->show();
-    });
+        updateButtons();
+    };
+    connect(ui->Choose01,&QPushButton::clicked,[=](){ tryOpenLevel(1); });
+    connect(ui->Choose02,&QPushButton::clicked,[=](){ tryOpenLevel(2); });
+    connect(ui->Choose03,&QPushButton::clicked,[=](){ tryOpenLevel(3); });
+    connect(ui->Choose04,&QPushButton::clicked,[=](){ tryOpenLevel(4); });
+    connect(ui->Choose05,&QPushButton::clicked,[=](){ tryOpenLevel(5); });
 
     QStackedWidget* stackedWidget = new QStackedWidget(this);
     setCentralWidget(stackedWidget);
@@ -103,7 +86,36 @@ ChallengeMode::ChallengeMode(QWidget *parent)
 
     selectionLayout->addStretch();
     selectionLayout->addWidget(buttonContainer, 0, Qt::AlignHCenter);
+
+    // 右下角重置进度按钮
+    QWidget* resetContainer = new QWidget();
+    QHBoxLayout* resetLayout = new QHBoxLayout(resetContainer);
+    resetLayout->setContentsMargins(0, 0, 0, 0);
+    resetLayout->addStretch();
+    QPushButton* resetButton = new QPushButton("重置进度", resetContainer);
+    resetButton->setFixedSize(110, 36);
+    resetButton->setStyleSheet(R"(
+        QPushButton {
+            padding: 6px 10px;
+            border: 1px solid #c0392b;
+            border-radius: 6px;
+            background-color: #e74c3c;
+            color: #ffffff;
+            font-weight: bold;
+        }
+        QPushButton:hover { background-color: #cf3e2e; }
+        QPushButton:pressed { background-color: #b83224; }
+    )");
+    resetLayout->addWidget(resetButton, 0, Qt::AlignRight);
+    selectionLayout->addWidget(resetContainer, 0, Qt::AlignRight);
     selectionLayout->addStretch();
+
+    connect(resetButton, &QPushButton::clicked, this, [this]() {
+        if (QMessageBox::question(this, "确认", "确定要重置闯关进度吗？") == QMessageBox::Yes) {
+            unlockedLevelCount = 1;
+            updateButtons();
+        }
+    });
 
     stackedWidget->addWidget(selectionPage);
 
@@ -264,6 +276,9 @@ ChallengeMode::ChallengeMode(QWidget *parent)
     });
 */
     stackedWidget->setCurrentWidget(selectionPage);
+
+    // 初始化按钮可用性
+    updateButtons();
 }
 
 ChallengeMode::~ChallengeMode()
@@ -274,13 +289,22 @@ ChallengeMode::~ChallengeMode()
 void ChallengeMode::onChapterCompleted(int chapterNumber)
 {
     qDebug() << "章节完成，章节号:" << chapterNumber;
-    
-    // 根据章节号跳转到对应的拼图
+    // 根据章节号跳转到对应的拼图（完成后再解锁下一关）
     switch (chapterNumber) {
         case 1:
             {
                 Jigsaw33* jigsaw33 = new Jigsaw33("://images/images/star.jpg");
                 jigsaw33->setAttribute(Qt::WA_DeleteOnClose);
+                // 完成时解锁下一关
+                connect(jigsaw33, &Jigsaw33::sendTime, this, [this](QString){
+                    if (unlockedLevelCount < 5) unlockedLevelCount = 2;
+                    updateButtons();
+                });
+                // 关闭时恢复按钮（无论是否完成）
+                connect(jigsaw33, &QObject::destroyed, this, [this](){
+                    levelOpen = false;
+                    updateButtons();
+                });
                 jigsaw33->show();
             }
             break;
@@ -288,6 +312,14 @@ void ChallengeMode::onChapterCompleted(int chapterNumber)
             {
                 Jigsaw33* jigsaw33 = new Jigsaw33("://images/images/wallpiece.jpg");
                 jigsaw33->setAttribute(Qt::WA_DeleteOnClose);
+                connect(jigsaw33, &Jigsaw33::sendTime, this, [this](QString){
+                    if (unlockedLevelCount < 5) unlockedLevelCount = 3;
+                    updateButtons();
+                });
+                connect(jigsaw33, &QObject::destroyed, this, [this](){
+                    levelOpen = false;
+                    updateButtons();
+                });
                 jigsaw33->show();
             }
             break;
@@ -295,6 +327,14 @@ void ChallengeMode::onChapterCompleted(int chapterNumber)
             {
                 Jigsaw33* jigsaw33 = new Jigsaw33("://images/images/youth.jpg");
                 jigsaw33->setAttribute(Qt::WA_DeleteOnClose);
+                connect(jigsaw33, &Jigsaw33::sendTime, this, [this](QString){
+                    if (unlockedLevelCount < 5) unlockedLevelCount = 4;
+                    updateButtons();
+                });
+                connect(jigsaw33, &QObject::destroyed, this, [this](){
+                    levelOpen = false;
+                    updateButtons();
+                });
                 jigsaw33->show();
             }
             break;
@@ -302,20 +342,56 @@ void ChallengeMode::onChapterCompleted(int chapterNumber)
             {
                 Jigsaw33* jigsaw33 = new Jigsaw33("://images/images/star.jpg");
                 jigsaw33->setAttribute(Qt::WA_DeleteOnClose);
+                connect(jigsaw33, &Jigsaw33::sendTime, this, [this](QString){
+                    if (unlockedLevelCount < 5) unlockedLevelCount = 5;
+                    updateButtons();
+                });
+                connect(jigsaw33, &QObject::destroyed, this, [this](){
+                    levelOpen = false;
+                    updateButtons();
+                });
                 jigsaw33->show();
             }
             break;
         case 5:
             {
-                Jigsaw33* jigsaw33 = new Jigsaw33("://images/images/wallpiece.jpg");
-                jigsaw33->setAttribute(Qt::WA_DeleteOnClose);
-                jigsaw33->show();
+                // 启动 Boss 战控制器
+                BossBattleController *controller = new BossBattleController(this);
+                levelOpen = true;
+                connect(controller, &BossBattleController::battleWon, this, [this, controller]() {
+                    QMessageBox::information(this, "提示", "第五关通关成功！");
+                    levelOpen = false;
+                    controller->deleteLater();
+                    updateButtons();
+                });
+                connect(controller, &BossBattleController::battleLost, this, [this, controller]() {
+                    levelOpen = false;
+                    controller->deleteLater();
+                    updateButtons();
+                });
+                controller->start();
             }
             break;
         default:
             qDebug() << "未知章节号:" << chapterNumber;
             break;
     }
+}
+
+void ChallengeMode::updateButtons()
+{
+    // 未解锁置灰不可点击；有窗口打开时全部禁用
+    bool allDisabled = levelOpen;
+    auto setBtn = [allDisabled, this](QPushButton* btn, int level){
+        bool enabled = (!allDisabled) && (level <= unlockedLevelCount);
+        btn->setEnabled(enabled);
+        btn->setStyleSheet(btn->styleSheet() + QString("\nQPushButton:disabled { background-color: #cccccc; color: #888888; }"));
+    };
+    setBtn(ui->Choose01, 1);
+    setBtn(ui->Choose02, 2);
+    setBtn(ui->Choose03, 3);
+    setBtn(ui->Choose04, 4);
+    setBtn(ui->Choose05, 5);
 }
 
 
