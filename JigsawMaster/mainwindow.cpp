@@ -12,8 +12,8 @@
 #include <QAudioOutput>
 #include <QSoundEffect>
 #include <QToolButton>
-#include <QLabel>     // ADDED: For displaying the image
-#include <QPixmap>    // ADDED: For loading the image
+#include <QLabel>
+#include <QPixmap>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)

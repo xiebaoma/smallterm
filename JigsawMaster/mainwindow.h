@@ -73,8 +73,6 @@ private:
     PKModeWidget *pkModeWidget;
     RecordWidget *recordWidget;
 
-    QMap<QObject*, QRect> originalGeometries; // 存储按钮的原始几何形状
-
     // bgm
     QMediaPlayer *backgroundPlayer;
     QAudioOutput *audioOutput;
