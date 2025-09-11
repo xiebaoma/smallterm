@@ -24,7 +24,11 @@ public:
     static bool isOpen();
 
 private slots:
-    void startGame();
+    void startGame3x3();
+    void startGame4x4();
+    void startGame5x5();
+    void startGameTriangle();
+    void startGame3x3Rotate();
     void openNextJigsaw33();
     void openNextJigsaw44();
     void openNextJigsaw55();
@@ -32,6 +36,7 @@ private slots:
     void openNextJigsaw33Rotate();
 
 private:
+    void startGame(); // Added declaration of startGame
     Ui::championshipMode *ui;
     static bool s_isOpen;
     QString difficulty;
@@ -62,7 +67,7 @@ private:
     void onJigsaw33RotateClosed();    // 处理3x3旋转拼图窗口关闭
     void showGameCompletedDialog(); // 显示游戏完成对话框
     void showGameInterruptedDialog(); // 显示游戏中断对话框
-    void setControlsEnabled(bool enabled); // 启用/禁用“确定”按钮与难度选择
+    void setControlsEnabled(bool enabled); // 启用/禁用按钮
 };
 
 #endif // CHAMPIONSHIPMODE_H

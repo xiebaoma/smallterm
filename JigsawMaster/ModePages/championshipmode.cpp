@@ -1,6 +1,7 @@
 #include "championshipmode.h"
-#include "ui_championshipmode.h"
+#include "ModePages/ui_championshipmode.h"
 #include <QPushButton>
+#include <QHBoxLayout>
 #include <algorithm>
 #include <random>
 #include <QDir>
@@ -10,7 +11,6 @@
 #include <QMessageBox>
 #include <QDateTime>
 #include <QTimer>
-#include"../databaseManager.h"
 
 bool championshipMode::s_isOpen = false;
 
@@ -20,12 +20,100 @@ bool championshipMode::isOpen(){
 
 championshipMode::championshipMode(QWidget *parent)
     : QMainWindow(parent)
-    , ui(new Ui::championshipMode)
 {
-    s_isOpen = true;
-    jigsawCounter = 0;
-    ui->setupUi(this);
-    connect(ui->startButton, &QPushButton::clicked, this, &championshipMode::startGame);
+
+
+    setWindowTitle("难度选择");
+    setMinimumSize(200, 100);
+    resize(650, 450);
+
+    setStyleSheet(R"(
+        QMainWindow {
+            background-color: #F8F8F8;
+        }
+        QPushButton {
+            background-color: #4CAF50;
+            color: white;
+            border: 1px solid #388E3C;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        QPushButton:hover {
+            background-color: #66BB6A;
+            border: 1px solid #4CAF50;
+        }
+
+        QPushButton:pressed {
+            background-color: #388E3C;
+            border: 1px solid #2E7D32;
+        }
+
+        QPushButton:disabled {
+            background-color: #B0BEC5;
+            color: #666666;
+            border: 1px solid #90A4AE;
+        }
+        QLabel#difficultyTitle {
+            font-family: SimSun;
+            font-size: 48px;
+            color: #333333;
+        }
+        QFrame#horizontalLine {
+            background-color: #333333;
+        }
+    )");
+
+
+
+    //按钮水平布局
+    QVBoxLayout *buttonLayout = new QVBoxLayout;
+
+    QLabel *difficultyTitle = new QLabel("难度选择");
+    difficultyTitle->setObjectName("difficultyTitle");
+    difficultyTitle->setAlignment(Qt::AlignCenter); //居中
+
+
+    QPushButton *button3x3 = new QPushButton("3x3");
+    QPushButton *button4x4 = new QPushButton("4x4");
+    QPushButton *button5x5 = new QPushButton("5x5");
+    QPushButton *buttonTriangle = new QPushButton("三角形");
+    QPushButton *button3x3Rotate = new QPushButton("3x3旋转");
+
+    button3x3->setFixedSize(190,60);
+    button4x4->setFixedSize(190,60);
+    button5x5->setFixedSize(190,60);
+    buttonTriangle ->setFixedSize(190,60);
+    button3x3Rotate->setFixedSize(190,60);
+
+    //添加到布局，间距设为20
+    buttonLayout->addStretch();
+    buttonLayout->addWidget(difficultyTitle);
+    buttonLayout->addWidget(button3x3);
+    buttonLayout->addWidget(button4x4);
+    buttonLayout->addWidget(button5x5);
+    buttonLayout->addWidget(buttonTriangle);
+    buttonLayout->addWidget(button3x3Rotate);
+    buttonLayout->setSpacing(20);
+
+    buttonLayout->setAlignment(Qt::AlignCenter);
+
+    buttonLayout->addStretch();
+
+
+    //设置总体布局
+    QWidget *centralWidget = new QWidget;
+    centralWidget->setLayout(buttonLayout);
+    setCentralWidget(centralWidget);
+
+    connect(button3x3, &QPushButton::clicked, this, &championshipMode::startGame3x3);
+    connect(button4x4, &QPushButton::clicked, this, &championshipMode::startGame4x4);
+    connect(button5x5, &QPushButton::clicked, this, &championshipMode::startGame5x5);
+    connect(buttonTriangle, &QPushButton::clicked, this, &championshipMode::startGameTriangle);
+    connect(button3x3Rotate, &QPushButton::clicked, this, &championshipMode::startGame3x3Rotate);
+
     images = {
         ":/source/images/championship/image (1).jpg",
         ":/source/images/championship/image (2).jpg",
@@ -58,7 +146,6 @@ championshipMode::~championshipMode()
     s_isOpen = false;
     db.close();
     QSqlDatabase::removeDatabase("champ_connection"); // 清理连接
-    delete ui;
 }
 
 bool championshipMode::initDatabase()
@@ -122,15 +209,60 @@ bool championshipMode::saveRecord()
     return true;
 }
 
-void championshipMode::startGame()
+void championshipMode::startGame3x3()
 {
     if (gameRunning) {
         QMessageBox::information(this, "提示", "比赛已开始，请先完成当前比赛。");
         return;
     }
+    difficulty = "3x3";
+    startGame();
+}
+
+void championshipMode::startGame4x4()
+{
+    if (gameRunning) {
+        QMessageBox::information(this, "提示", "比赛已开始，请先完成当前比赛。");
+        return;
+    }
+    difficulty = "4x4";
+    startGame();
+}
+
+void championshipMode::startGame5x5()
+{
+    if (gameRunning) {
+        QMessageBox::information(this, "提示", "比赛已开始，请先完成当前比赛。");
+        return;
+    }
+    difficulty = "5x5";
+    startGame();
+}
+
+void championshipMode::startGameTriangle()
+{
+    if (gameRunning) {
+        QMessageBox::information(this, "提示", "比赛已开始，请先完成当前比赛。");
+        return;
+    }
+    difficulty = "三角形";
+    startGame();
+}
+
+void championshipMode::startGame3x3Rotate()
+{
+    if (gameRunning) {
+        QMessageBox::information(this, "提示", "比赛已开始，请先完成当前比赛。");
+        return;
+    }
+    difficulty = "3x3旋转";
+    startGame();
+}
+
+void championshipMode::startGame()
+{
     gameRunning = true;
     setControlsEnabled(false);
-    difficulty = ui->chooseDifficulty->currentText();
     totaltime = 0;
     puzzleTimes.fill(0);
     jigsawCounter = 0;
@@ -163,6 +295,7 @@ void championshipMode::startGame()
         setControlsEnabled(true);
     }
 }
+
 void championshipMode::openNextJigsaw33()
 {
     if (jigsawCounter >= imagePaths.size()) {
@@ -181,7 +314,7 @@ void championshipMode::openNextJigsaw33()
 
     Jigsaw33 *jigsaw33 = new Jigsaw33(imagePath);
     jigsaw33->setAttribute(Qt::WA_DeleteOnClose);
-    
+
     // 连接拼图完成信号
     connect(jigsaw33, &Jigsaw33::sendTime, this, [this, currentIndex](QString time) {
         onJigsaw33Completed();
@@ -194,7 +327,7 @@ void championshipMode::openNextJigsaw33()
         qDebug() << "Puzzle " << currentIndex + 1 << " time:" << puzzleTime;
         qDebug() << "Total time:" << totaltime;
     });
-    
+
     // 连接窗口关闭信号（用于检测人为关闭）
     connect(jigsaw33, &Jigsaw33::destroyed, this, [this]() {
         if (!isGameCompleted) {
@@ -233,7 +366,7 @@ void championshipMode::openNextJigsaw44()
 
     Jigsaw44 *jigsaw44 = new Jigsaw44(imagePath);
     jigsaw44->setAttribute(Qt::WA_DeleteOnClose);
-    
+
     // 连接拼图完成信号
     connect(jigsaw44, &Jigsaw44::sendTime, this, [this, currentIndex](QString time) {
         onJigsaw44Completed();
@@ -246,7 +379,7 @@ void championshipMode::openNextJigsaw44()
         qDebug() << "Puzzle " << currentIndex + 1 << " time:" << puzzleTime;
         qDebug() << "Total time:" << totaltime;
     });
-    
+
     // 连接窗口关闭信号（用于检测人为关闭）
     connect(jigsaw44, &Jigsaw44::destroyed, this, [this]() {
         if (!isGameCompleted) {
@@ -284,7 +417,7 @@ void championshipMode::openNextJigsaw55()
 
     Jigsaw55 *jigsaw55 = new Jigsaw55(imagePath);
     jigsaw55->setAttribute(Qt::WA_DeleteOnClose);
-    
+
     // 连接拼图完成信号
     connect(jigsaw55, &Jigsaw55::sendTime, this, [this, currentIndex](QString time) {
         onJigsaw55Completed();
@@ -297,7 +430,7 @@ void championshipMode::openNextJigsaw55()
         qDebug() << "Puzzle " << currentIndex + 1 << " time:" << puzzleTime;
         qDebug() << "Total time:" << totaltime;
     });
-    
+
     // 连接窗口关闭信号（用于检测人为关闭）
     connect(jigsaw55, &Jigsaw55::destroyed, this, [this]() {
         if (!isGameCompleted) {
@@ -335,7 +468,7 @@ void championshipMode::openNextJigsawTriangle()
 
     JigsawTriangle *jigsawTriangle = new JigsawTriangle(imagePath);
     jigsawTriangle->setAttribute(Qt::WA_DeleteOnClose);
-    
+
     // 连接拼图完成信号
     connect(jigsawTriangle, &JigsawTriangle::sendTime, this, [this, currentIndex](QString time) {
         onJigsawTriangleCompleted();
@@ -348,7 +481,7 @@ void championshipMode::openNextJigsawTriangle()
         qDebug() << "Puzzle " << currentIndex + 1 << " time:" << puzzleTime;
         qDebug() << "Total time:" << totaltime;
     });
-    
+
     // 连接窗口关闭信号（用于检测人为关闭）
     connect(jigsawTriangle, &JigsawTriangle::destroyed, this, [this]() {
         if (!isGameCompleted) {
@@ -386,7 +519,7 @@ void championshipMode::openNextJigsaw33Rotate()
 
     Jigsaw33Rotate *jigsaw33Rotate = new Jigsaw33Rotate(imagePath);
     jigsaw33Rotate->setAttribute(Qt::WA_DeleteOnClose);
-    
+
     // 连接拼图完成信号
     connect(jigsaw33Rotate, &Jigsaw33Rotate::sendTime, this, [this, currentIndex](QString time) {
         onJigsaw33RotateCompleted();
@@ -399,7 +532,7 @@ void championshipMode::openNextJigsaw33Rotate()
         qDebug() << "Puzzle " << currentIndex + 1 << " time:" << puzzleTime;
         qDebug() << "Total time:" << totaltime;
     });
-    
+
     // 连接窗口关闭信号（用于检测人为关闭）
     connect(jigsaw33Rotate, &Jigsaw33Rotate::destroyed, this, [this]() {
         if (!isGameCompleted) {
@@ -519,7 +652,6 @@ void championshipMode::onJigsaw33RotateClosed()
     showGameInterruptedDialog();
 }
 
-//游戏完全结束
 void championshipMode::showGameCompletedDialog()
 {
     // 保存记录
@@ -527,7 +659,7 @@ void championshipMode::showGameCompletedDialog()
         qDebug() << "记录保存成功";
     } else {
         qDebug() << "记录保存失败";
-    }  
+    }
     QMessageBox::information(this, "恭喜", "您已完成比赛！");
     gameRunning = false;
     setControlsEnabled(true);
@@ -542,6 +674,19 @@ void championshipMode::showGameInterruptedDialog()
 
 void championshipMode::setControlsEnabled(bool enabled)
 {
-    if (ui && ui->startButton) ui->startButton->setEnabled(enabled);
-    if (ui && ui->chooseDifficulty) ui->chooseDifficulty->setEnabled(enabled);
+    // Enable or disable all difficulty buttons
+    QWidget *central = centralWidget();
+    if (central) {
+        QLayout *layout = central->layout();
+        if (QHBoxLayout *hLayout = qobject_cast<QHBoxLayout*>(layout)) {
+            for (int i = 0; i < hLayout->count(); ++i) {
+                QLayoutItem *item = hLayout->itemAt(i);
+                if (item && item->widget()) {
+                    if (QPushButton *button = qobject_cast<QPushButton*>(item->widget())) {
+                        button->setEnabled(enabled);
+                    }
+                }
+            }
+        }
+    }
 }
