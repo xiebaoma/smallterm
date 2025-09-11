@@ -70,11 +70,19 @@ void FreeModeWidget::setupImageSection()
     imageComboBox->addItem("鹰");
     imageComboBox->addItem("火烈鸟");
     imageComboBox->addItem("男人");
-    imageComboBox->setStyleSheet("QComboBox { font-size: 14px; padding: 5px; }");
+    imageComboBox->setStyleSheet("QComboBox { "
+                                 "font-size: 16px; padding: 10px; "
+                                 "background-color: #ecf0f1; border: 2px solid #bdc3c7; "
+                                 "border-radius: 6px; color: #2c3e50; } "
+                                 "QComboBox::drop-down { border: none; } "
+                                 "QComboBox QAbstractItemView { "
+                                 "background-color: #ecf0f1; selection-background-color: #3498db; }");
 
     imagePreviewLabel = new QLabel(imageGroupBox);
     imagePreviewLabel->setFixedSize(300, 300);
-    imagePreviewLabel->setStyleSheet("QLabel { border: 1px solid #bdc3c7; border-radius: 4px; }");
+    imagePreviewLabel->setStyleSheet("QLabel { "
+                                     "border: 3px solid #3498db; border-radius: 8px; "
+                                     "background-color: #2c3e50; }");
     QPixmap pixmap(currentImagePath);
     if (!pixmap.isNull()) {
         imagePreviewLabel->setPixmap(pixmap.scaled(imagePreviewLabel->size(), Qt::KeepAspectRatio, Qt::SmoothTransformation));
@@ -128,17 +136,23 @@ void FreeModeWidget::setupControlButtons()
 
     startPuzzleButton = new QPushButton("开始拼图", this);
     startPuzzleButton->setStyleSheet("QPushButton { "
-                                     "font-size: 18px; background-color: #4dabf7; color: white; "
-                                     "border: none; border-radius: 8px; padding: 10px 20px; } "
-                                     "QPushButton:hover { background-color: #339af0; } "
-                                     "QPushButton:pressed { background-color: #228be6; }");
+                                     "font-size: 18px; font-weight: bold; "
+                                     "background-color: #1abc9c; color: white; "  // 颜色改为蓝绿色
+                                     "border: none; border-radius: 10px; padding: 12px 25px; } "  // 增加圆角和内边距
+                                     "QPushButton:hover { "
+                                     "background-color: #16a085; } "  // 悬停颜色
+                                     "QPushButton:pressed { "
+                                     "background-color: #149174; }");
 
     backButton = new QPushButton("返回", this);
     backButton->setStyleSheet("QPushButton { "
-                              "font-size: 18px; background-color: #e74c3c; color: white; "
-                              "border: none; border-radius: 8px; padding: 10px 20px; } "
-                              "QPushButton:hover { background-color: #c0392b; } "
-                              "QPushButton:pressed { background-color: #a93226; }");
+                              "font-size: 18px; font-weight: bold; "
+                              "background-color: #e74c3c; color: white; "
+                              "border: none; border-radius: 10px; padding: 12px 25px; } "  // 增加圆角和内边距
+                              "QPushButton:hover { "
+                              "background-color: #c0392b; } "
+                              "QPushButton:pressed { "
+                              "background-color: #a93226; }");
 
     buttonLayout->addStretch();
     buttonLayout->addWidget(startPuzzleButton);

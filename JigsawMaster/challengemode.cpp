@@ -22,6 +22,9 @@ ChallengeMode::ChallengeMode(QWidget *parent)
 {
 
     ui->setupUi(this);
+
+    // 设置窗口标题
+    this->setWindowTitle("闯关模式");
     loadProgress();
     auto tryOpenLevel = [this](int level){
         if (levelOpen) return;             // 已经有窗口打开，禁止再开
@@ -58,28 +61,31 @@ ChallengeMode::ChallengeMode(QWidget *parent)
 
    //设置按钮的点击和悬停效果
     QString buttonStyle = R"(
-        QPushButton {
-            padding: 20px;
-            border: 1px solid #555;
-            border-radius: 5px;
-            background-color: #e0e0e0;
-            font-weight: bold;
-        }
-        QPushButton:hover {
-            background-color: #d0d0d0;
-            border: 2px solid #333;
-        }
-        QPushButton:pressed {
-            background-color: #b0b0b0;
-            border: 2px solid #111;
-            padding: 22px; /* 模拟按下时稍小的效果 */
-        }
+    QPushButton {
+        padding: 20px;
+        border: 2px solid #2c3e50;
+        border-radius: 8px;
+        background-color: #3498db;
+        color: white;
+        font-weight: bold;
+        font-size: 16px;
+    }
+    QPushButton:hover {
+        background-color: #2980b9;
+        border: 2px solid #1a2530;
+    }
+    QPushButton:pressed {
+        background-color: #2471a3;
+        border: 2px solid #0d1a26;
+        padding: 22px;
+    }
     )";
     ui->Choose01->setStyleSheet(buttonStyle);
     ui->Choose02->setStyleSheet(buttonStyle);
     ui->Choose03->setStyleSheet(buttonStyle);
     ui->Choose04->setStyleSheet(buttonStyle);
     ui->Choose05->setStyleSheet(buttonStyle);
+
 
     buttonLayout->addWidget(ui->Choose01);
     buttonLayout->addWidget(ui->Choose02);

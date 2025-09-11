@@ -1,0 +1,33 @@
+{
+	"BUILD_DIR" : "E:/QtProject/0911/SmallTerm/JigsawMaster/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/JigsawMaster_autogen",
+	"CMAKE_BINARY_DIR" : "E:/QtProject/0911/SmallTerm/JigsawMaster/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug",
+	"CMAKE_CURRENT_BINARY_DIR" : "E:/QtProject/0911/SmallTerm/JigsawMaster/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug",
+	"CMAKE_CURRENT_SOURCE_DIR" : "E:/QtProject/0911/SmallTerm/JigsawMaster",
+	"CMAKE_SOURCE_DIR" : "E:/QtProject/0911/SmallTerm/JigsawMaster",
+	"CROSS_CONFIG" : false,
+	"GENERATOR" : "Ninja",
+	"INCLUDE_DIR" : "E:/QtProject/0911/SmallTerm/JigsawMaster/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/JigsawMaster_autogen/include",
+	"INPUTS" : 
+	[
+		"E:/QtProject/0911/SmallTerm/JigsawMaster/images/challenge/sheeptuo.jpg",
+		"E:/QtProject/0911/SmallTerm/JigsawMaster/images/challenge/memory5.png",
+		"E:/QtProject/0911/SmallTerm/JigsawMaster/images/challenge/memory2.jpg",
+		"E:/QtProject/0911/SmallTerm/JigsawMaster/images/challenge/dragon.png",
+		"E:/QtProject/0911/SmallTerm/JigsawMaster/images/challenge/memory4.jpg",
+		"E:/QtProject/0911/SmallTerm/JigsawMaster/images/challenge/door.jpg",
+		"E:/QtProject/0911/SmallTerm/JigsawMaster/images/challenge/memory3.jpg",
+		"E:/QtProject/0911/SmallTerm/JigsawMaster/images/challenge/school.jpg",
+		"E:/QtProject/0911/SmallTerm/JigsawMaster/images/challenge/memory1.jpg"
+	],
+	"LOCK_FILE" : "E:/QtProject/0911/SmallTerm/JigsawMaster/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/CMakeFiles/JigsawMaster_autogen.dir/AutoRcc_ChallengeSourcw_EWIEGA46WW_Lock.lock",
+	"MULTI_CONFIG" : false,
+	"OPTIONS" : [ "--no-zstd", "-name", "ChallengeSourcw" ],
+	"OUTPUT_CHECKSUM" : "EWIEGA46WW",
+	"OUTPUT_NAME" : "qrc_ChallengeSourcw.cpp",
+	"RCC_EXECUTABLE" : "E:/Qt/6.9.1/mingw_64/bin/rcc.exe",
+	"RCC_LIST_OPTIONS" : [ "--list" ],
+	"SETTINGS_FILE" : "E:/QtProject/0911/SmallTerm/JigsawMaster/build/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/CMakeFiles/JigsawMaster_autogen.dir/AutoRcc_ChallengeSourcw_EWIEGA46WW_Used.txt",
+	"SOURCE" : "E:/QtProject/0911/SmallTerm/JigsawMaster/ChallengeSourcw.qrc",
+	"USE_BETTER_GRAPH" : true,
+	"VERBOSITY" : 0
+}

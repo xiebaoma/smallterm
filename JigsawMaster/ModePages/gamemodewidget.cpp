@@ -23,6 +23,7 @@ void GameModeWidget::setupUI()
 {
     mainLayout = new QVBoxLayout(this);
 
+
     // Set up title with decorative font
     QString fontFamily = "Monotype Corsiva";
     QFontDatabase database;
@@ -38,39 +39,44 @@ void GameModeWidget::setupUI()
     titleLabel->setAlignment(Qt::AlignCenter);
     titleLabel->setStyleSheet("QLabel { "
                               "font-family: '" + fontFamily + "'; "
-                                             "font-size: 36px; font-weight: bold; "
-                                             "color: #2c3e50; margin: 20px 0px; "
+                                             "font-size: 48px; font-weight: bold; "
+                                             "color: #ecf0f1; "
                                              "background: qlineargradient(x1:0, y1:0, x2:1, y2:1, "
-                                             "stop:0 #4dabf7, stop:0.5 #339af0, stop:1 #1E90FF); "
-                                             "border-radius: 10px; padding: 10px; }");
+                                             "stop:0 #3498db, stop:0.5 #2980b9, stop:1 #2c3e50); "
+                                             "border-radius: 15px; padding: 15px; "
+                                             "border: 2px solid #1abc9c; }");
 
     freeModeButton = new QPushButton("自由模式", this);
     freeModeButton->setMinimumSize(200, 50);
     freeModeButton->setStyleSheet("QPushButton { "
-                                  "font-size: 18px; background-color: #4dabf7; color: white; "
-                                  "border: none; border-radius: 8px; padding: 10px 20px; } "
-                                  "QPushButton:hover { background-color: #339af0; } "
-                                  "QPushButton:pressed { background-color: #228be6; }");
+                                  "font-size: 20px; background-color: #1abc9c; color: white; "
+                                  "border: none; border-radius: 10px; padding: 10px 20px; "
+                                  "font-weight: bold; } "
+                                  "QPushButton:hover { background-color: #16a085; } "
+                                  "QPushButton:pressed { background-color: #149174; }");
 
     challengeModeButton = new QPushButton("闯关模式", this);
     challengeModeButton->setMinimumSize(200, 50);
     challengeModeButton->setStyleSheet("QPushButton { "
-                                       "font-size: 18px; background-color: #4dabf7; color: white; "
-                                       "border: none; border-radius: 8px; padding: 10px 20px; } "
-                                       "QPushButton:hover { background-color: #339af0; } "
-                                       "QPushButton:pressed { background-color: #228be6; }");
+                                       "font-size: 20px; background-color: #3498db; color: white; "
+                                       "border: none; border-radius: 10px; padding: 10px 20px; "
+                                       "font-weight: bold; } "
+                                       "QPushButton:hover { background-color: #2980b9; } "
+                                       "QPushButton:pressed { background-color: #2471a3; }");
     championshipModeButton = new QPushButton("比赛模式", this);
     championshipModeButton->setMinimumSize(200, 50);
     championshipModeButton->setStyleSheet("QPushButton { "
-                                       "font-size: 18px; background-color: #4dabf7; color: white; "
-                                       "border: none; border-radius: 8px; padding: 10px 20px; } "
+                                       "font-size: 20px; background-color: #4dabf7; color: white; "
+                                       "border: none; border-radius: 10px; padding: 10px 20px; "
+                                       "font-weight: bold; } "
                                        "QPushButton:hover { background-color: #339af0; } "
                                        "QPushButton:pressed { background-color: #228be6; }");
     backButton = new QPushButton("返回", this);
     backButton->setMinimumSize(200, 50);
     backButton->setStyleSheet("QPushButton { "
-                              "font-size: 18px; background-color: #e74c3c; color: white; "
-                              "border: none; border-radius: 8px; padding: 10px 20px; } "
+                              "font-size: 20px; background-color: #e74c3c; color: white; "
+                              "border: none; border-radius: 10px; padding: 10px 20px; "
+                              "font-weight: bold; } "
                               "QPushButton:hover { background-color: #c0392b; } "
                               "QPushButton:pressed { background-color: #a93226; }");
 
