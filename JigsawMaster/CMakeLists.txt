@@ -39,6 +39,7 @@ qt_add_executable(JigsawMaster
     ModePages/championshiprecordwidget.cpp
     ModePages/championshiprecordwidget.h
     ChallengeSourcw.qrc
+    mygradientlabel.h
 )
 
 target_link_libraries(JigsawMaster PRIVATE
