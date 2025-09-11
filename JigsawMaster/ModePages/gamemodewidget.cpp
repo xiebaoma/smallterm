@@ -117,8 +117,7 @@ void GameModeWidget::onFreeModeClicked()
 
 void GameModeWidget::onChallengeModeClicked()
 {
-    //QMessageBox::information(this, "提示", "闯关模式功能将在后续版本中实现！");
-    // Future: emit challengeModeRequested();
+
     ChallengeMode* challenge =new ChallengeMode();
     challenge->setAttribute(Qt::WA_DeleteOnClose);
     challenge->show();
