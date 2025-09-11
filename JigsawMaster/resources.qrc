@@ -10,6 +10,9 @@
         <file>images/star.jpg</file>
         <file>images/wallpiece.jpg</file>
         <file>images/youth.jpg</file>
+        <file>images/back.png</file>
+        <file>images/back.jpg</file>
+        <file>images/decoration.jpg</file>
     </qresource>
     <qresource prefix="/fonts">
         <file>fonts/GreatVibes-Regular.ttf</file>

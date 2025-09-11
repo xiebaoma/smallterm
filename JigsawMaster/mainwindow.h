@@ -10,12 +10,14 @@
 #include <QPushButton>
 #include <QVBoxLayout>
 #include <QHBoxLayout>
+#include <QFormLayout>
 #include <QLabel>
 #include <QMessageBox>
 #include <QStackedWidget>
 #include <QMediaPlayer>
 #include <QAudioOutput>
 #include <QSoundEffect>
+#include <QToolButton>
 
 // 前向声明
 class PuzzleCustomizationWidget;
@@ -40,14 +42,16 @@ private slots:
     void onCustomPuzzleButtonClicked();
     void onBackToMainPage();
     void onFreeModeRequested();
-
+    //bgm
     void importLocalAudio();
     void playClickSound();
+    void onBgmToggleClicked();
 
 private:
     void setupUI();
     void setupMainPage();
     void setupConnections();
+    bool eventFilter(QObject *obj, QEvent *event) override;
 
     // 主要组件
     QStackedWidget *stackedWidget;
@@ -69,11 +73,17 @@ private:
     PKModeWidget *pkModeWidget;
     RecordWidget *recordWidget;
 
+    QMap<QObject*, QRect> originalGeometries; // 存储按钮的原始几何形状
+
     // bgm
     QMediaPlayer *backgroundPlayer;
     QAudioOutput *audioOutput;
     // 按钮点击音效
-    QSoundEffect *clickSoundEffect;
+    QSoundEffect* clickSoundEffect;
+    bool soundLoaded;
+    //bgm开关
+    QToolButton *bgmToggleButton;
+    bool bgmMuted;
 };
 
 #endif // MAINWINDOW_H
