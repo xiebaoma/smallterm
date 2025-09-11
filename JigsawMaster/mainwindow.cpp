@@ -93,10 +93,10 @@ MainWindow::MainWindow(QWidget *parent)
                                   "  padding: 18px;"
                                   "  font: 18px 'Arial';"
                                   "}"
-                                  "QPushButton:hover {" // 悬停时的颜色变化
+                                  "QPushButton:hover {" // 悬停
                                   "  background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #2980b9, stop:1 #21618c);"
                                   "}"
-                                  "QPushButton:pressed {" // 按下时的颜色变化
+                                  "QPushButton:pressed {" // 按下
                                   "  background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #21618c, stop:1 #1a4d73);"
                                   "}").arg(gradient));
 
@@ -175,7 +175,7 @@ MainWindow::MainWindow(QWidget *parent)
     decorationLabel->setAlignment(Qt::AlignCenter);
 
     rightLayout->addWidget(decorationLabel, 1);
-    // 第二个参数'1'表示此控件将填充所有可用垂直空间
+    // 1表示此控件将填充所有可用垂直空间
     rightLayout->addWidget(bgmContainer);
 
     bottomLayout->addWidget(rightWidget);
