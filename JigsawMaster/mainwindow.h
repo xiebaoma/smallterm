@@ -13,6 +13,9 @@
 #include <QLabel>
 #include <QMessageBox>
 #include <QStackedWidget>
+#include <QMediaPlayer>
+#include <QAudioOutput>
+#include <QSoundEffect>
 
 // 前向声明
 class PuzzleCustomizationWidget;
@@ -38,6 +41,9 @@ private slots:
     void onBackToMainPage();
     void onFreeModeRequested();
 
+    void importLocalAudio();
+    void playClickSound();
+
 private:
     void setupUI();
     void setupMainPage();
@@ -54,6 +60,7 @@ private:
     QPushButton *recordButton;
     QPushButton *customPuzzleButton;
     QPushButton *exitButton;
+    QPushButton *importButton;
 
     // 拼图自定义页面
     PuzzleCustomizationWidget *puzzleCustomizationWidget;
@@ -61,6 +68,12 @@ private:
     FreeModeWidget *freeModeWidget;
     PKModeWidget *pkModeWidget;
     RecordWidget *recordWidget;
+
+    // bgm
+    QMediaPlayer *backgroundPlayer;
+    QAudioOutput *audioOutput;
+    // 按钮点击音效
+    QSoundEffect *clickSoundEffect;
 };
 
 #endif // MAINWINDOW_H
