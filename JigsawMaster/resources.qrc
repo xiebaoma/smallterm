@@ -14,4 +14,8 @@
     <qresource prefix="/fonts">
         <file>fonts/GreatVibes-Regular.ttf</file>
     </qresource>
+    <qresource prefix="/backgroundmusic">
+        <file>backgroundmusic/OP.mp3</file>
+        <file>backgroundmusic/click.wav</file>
+    </qresource>
 </RCC>
