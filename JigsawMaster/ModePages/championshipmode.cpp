@@ -11,6 +11,8 @@
 #include <QMessageBox>
 #include <QDateTime>
 #include <QTimer>
+#include <QInputDialog>
+#include <QLineEdit>
 
 bool championshipMode::s_isOpen = false;
 
@@ -139,6 +141,15 @@ championshipMode::championshipMode(QWidget *parent)
     if (!initDatabase()) {
         QMessageBox::critical(this, "数据库错误", "无法初始化数据库！");
     }
+    
+    // 初始化云端排名服务
+    cloudService = new CloudRankingService(this);
+    connect(cloudService, &CloudRankingService::uploadSuccess, this, [this]() {
+        QMessageBox::information(this, "上传成功", "记录已成功上传到云端排行榜！");
+    });
+    connect(cloudService, &CloudRankingService::uploadFailed, this, [this](const QString &error) {
+        QMessageBox::warning(this, "上传失败", QString("上传到云端失败：%1").arg(error));
+    });
 }
 
 championshipMode::~championshipMode()
@@ -654,15 +665,62 @@ void championshipMode::onJigsaw33RotateClosed()
 
 void championshipMode::showGameCompletedDialog()
 {
-    // 保存记录
+    // 保存记录到本地
     if (saveRecord()) {
         qDebug() << "记录保存成功";
     } else {
         qDebug() << "记录保存失败";
     }
+    
+    // 提示用户是否上传到云端
+    promptUploadToCloud();
+    
     QMessageBox::information(this, "恭喜", "您已完成比赛！");
     gameRunning = false;
     setControlsEnabled(true);
+}
+
+void championshipMode::promptUploadToCloud()
+{
+    // 确保三关都完成了
+    if (puzzleTimes.size() < 3 || puzzleTimes[0] == 0 || puzzleTimes[1] == 0 || puzzleTimes[2] == 0) {
+        qDebug() << "三关未全部完成，不提示上传";
+        return;
+    }
+    
+    QMessageBox::StandardButton reply = QMessageBox::question(
+        this,
+        "上传到云端排行榜",
+        "是否要将您的比赛用时上传到云端排行榜？",
+        QMessageBox::Yes | QMessageBox::No,
+        QMessageBox::Yes
+    );
+    
+    if (reply == QMessageBox::Yes) {
+        bool ok;
+        QString username = QInputDialog::getText(
+            this,
+            "输入用户名",
+            "请输入您的用户名：",
+            QLineEdit::Normal,
+            "",
+            &ok
+        );
+        
+        if (ok && !username.isEmpty()) {
+            // 上传到云端
+            cloudService->uploadRecord(
+                username,
+                difficulty,
+                puzzleTimes[0],
+                puzzleTimes[1],
+                puzzleTimes[2],
+                totaltime
+            );
+        } else if (ok) {
+            QMessageBox::warning(this, "提示", "用户名不能为空！");
+        }
+    }
 }
 
 void championshipMode::showGameInterruptedDialog()
