@@ -8,7 +8,7 @@ set(CMAKE_AUTORCC ON)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Sql Multimedia)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Sql Multimedia Network)
 
 set(PROJECT_SOURCES
     main.cpp
@@ -26,6 +26,7 @@ set(PROJECT_SOURCES
     ModePages/bossbattlewindow.h ModePages/bossbattlewindow.cpp
     ModePages/bossbattlecontroller.h ModePages/bossbattlecontroller.cpp
     ModePages/progressmanager.h ModePages/progressmanager.cpp
+    ModePages/aiimagegeneratordialog.h ModePages/aiimagegeneratordialog.cpp
     imageSource.qrc
 )
 
@@ -47,7 +48,8 @@ target_link_libraries(JigsawMaster PRIVATE
     Qt6::Gui
     Qt6::Widgets
     Qt6::Sql
-    Qt6::Multimedia)
+    Qt6::Multimedia
+    Qt6::Network)
 
 # 复制 SQLite 插件
 find_path(Qt_PLUGINS_DIR sqldrivers
