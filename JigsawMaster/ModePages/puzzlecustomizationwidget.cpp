@@ -1,5 +1,6 @@
 #include "puzzlecustomizationwidget.h"
 #include "imagecropdialog.h"
+#include "aiimagegeneratordialog.h"
 #include <QMessageBox>
 #include <QApplication>
 #include <QStandardPaths>
@@ -19,6 +20,7 @@ PuzzleCustomizationWidget::PuzzleCustomizationWidget(QWidget *parent)
     , imageGroupBox(nullptr)
     , imageLabel(nullptr)
     , importButton(nullptr)
+    , aiDrawButton(nullptr)
     , imagePathLabel(nullptr)
     , difficultyGroupBox(nullptr)
     , difficultyButtonGroup(nullptr)
@@ -137,10 +139,31 @@ void PuzzleCustomizationWidget::setupImageSection()
                                 "background-color: #1e8449; "
                                 "}");
 
+    // AI绘图按钮
+    aiDrawButton = new QPushButton("AI绘图", imageGroupBox);
+    aiDrawButton->setMinimumSize(120, 40);
+    aiDrawButton->setVisible(true);
+    aiDrawButton->setStyleSheet("QPushButton { "
+                                "font-size: 14px; "
+                                "background-color: #3498db; "
+                                "color: white; "
+                                "border: none; "
+                                "border-radius: 6px; "
+                                "padding: 8px 16px; "
+                                "} "
+                                "QPushButton:hover { "
+                                "background-color: #2980b9; "
+                                "} "
+                                "QPushButton:pressed { "
+                                "background-color: #21618c; "
+                                "}");
+
     // 居中显示按钮
     QHBoxLayout *buttonCenterLayout = new QHBoxLayout();
     buttonCenterLayout->addStretch();
     buttonCenterLayout->addWidget(importButton);
+    buttonCenterLayout->addSpacing(15);
+    buttonCenterLayout->addWidget(aiDrawButton);
     buttonCenterLayout->addStretch();
 
     // 图片路径显示
@@ -349,6 +372,7 @@ void PuzzleCustomizationWidget::setupConnections()
 {
     // 连接信号和槽
     connect(importButton, &QPushButton::clicked, this, &PuzzleCustomizationWidget::onImportImageClicked);
+    connect(aiDrawButton, &QPushButton::clicked, this, &PuzzleCustomizationWidget::onAIDrawClicked);
     connect(backButton, &QPushButton::clicked, this, &PuzzleCustomizationWidget::onBackClicked);
     connect(startPuzzleButton, &QPushButton::clicked, this, &PuzzleCustomizationWidget::onStartPuzzleClicked);
     connect(importSchemeButton, &QPushButton::clicked, this, &PuzzleCustomizationWidget::onImportSchemeClicked);
@@ -427,6 +451,64 @@ void PuzzleCustomizationWidget::onImportImageClicked()
             // Cancel 情况下什么都不做
         }
     }
+}
+
+void PuzzleCustomizationWidget::onAIDrawClicked()
+{
+    AIImageGeneratorDialog dialog(this);
+    connect(&dialog, &AIImageGeneratorDialog::imageSelected, this, [this](const QString &path) {
+        if (!path.isEmpty()) {
+            // 检查图片是否为正方形
+            QPixmap originalPixmap(path);
+            if (originalPixmap.isNull()) {
+                QMessageBox::warning(this, "错误", "无法加载生成的图片！");
+                return;
+            }
+
+            if (originalPixmap.width() == originalPixmap.height()) {
+                // 已经是正方形，直接使用
+                updateImageDisplay(path);
+                startPuzzleButton->setEnabled(true);
+            } else {
+                // 不是正方形，需要裁剪
+                QMessageBox::StandardButton reply = QMessageBox::question(this,
+                                                                          "图片裁剪",
+                                                                          "检测到生成的图片不是正方形。\n\n"
+                                                                          "拼图游戏需要正方形图片以获得最佳体验。\n"
+                                                                          "是否要裁剪图片为正方形？\n\n"
+                                                                          "选择\"是\"进入裁剪模式\n"
+                                                                          "选择\"否\"直接使用原图（可能影响游戏体验）",
+                                                                          QMessageBox::Yes | QMessageBox::No | QMessageBox::Cancel,
+                                                                          QMessageBox::Yes);
+
+                if (reply == QMessageBox::Yes) {
+                    ImageCropDialog cropDialog(originalPixmap, this);
+                    if (cropDialog.exec() == QDialog::Accepted) {
+                        QPixmap croppedPixmap = cropDialog.getCroppedPixmap();
+                        if (!croppedPixmap.isNull()) {
+                            QString tempDir = QStandardPaths::writableLocation(QStandardPaths::TempLocation);
+                            QString tempFileName = tempDir + "/cropped_ai_image.png";
+
+                            if (croppedPixmap.save(tempFileName, "PNG")) {
+                                updateImageDisplay(tempFileName);
+                                startPuzzleButton->setEnabled(true);
+                                QMessageBox::information(this, "裁剪完成",
+                                                         QString("图片已成功裁剪为 %1x%1 像素的正方形！")
+                                                             .arg(croppedPixmap.width()));
+                            } else {
+                                QMessageBox::warning(this, "错误", "保存裁剪后的图片失败！");
+                            }
+                        }
+                    }
+                } else if (reply == QMessageBox::No) {
+                    updateImageDisplay(path);
+                    startPuzzleButton->setEnabled(true);
+                }
+            }
+        }
+    });
+
+    dialog.exec();
 }
 
 void PuzzleCustomizationWidget::onDifficultyChanged()

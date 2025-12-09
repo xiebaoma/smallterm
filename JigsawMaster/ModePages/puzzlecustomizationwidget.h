@@ -16,6 +16,7 @@
 #include <QScrollArea>
 
 class ImageCropDialog;
+class AIImageGeneratorDialog;
 
 class PuzzleCustomizationWidget : public QWidget
 {
@@ -30,6 +31,7 @@ signals:
 
 private slots:
     void onImportImageClicked();
+    void onAIDrawClicked();
     void onDifficultyChanged();
     void onStartPuzzleClicked();
     void onBackClicked();
@@ -55,6 +57,7 @@ private:
     QGroupBox *imageGroupBox;
     QLabel *imageLabel;
     QPushButton *importButton;
+    QPushButton *aiDrawButton;
     QLabel *imagePathLabel;
     QString currentImagePath;
 
