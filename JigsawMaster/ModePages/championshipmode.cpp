@@ -16,14 +16,14 @@
 
 bool championshipMode::s_isOpen = false;
 
-bool championshipMode::isOpen(){
+bool championshipMode::isOpen()
+{
     return s_isOpen;
 }
 
 championshipMode::championshipMode(QWidget *parent)
     : QMainWindow(parent)
 {
-
 
     setWindowTitle("难度选择");
     setMinimumSize(200, 100);
@@ -68,15 +68,12 @@ championshipMode::championshipMode(QWidget *parent)
         }
     )");
 
-
-
-    //按钮水平布局
+    // 按钮水平布局
     QVBoxLayout *buttonLayout = new QVBoxLayout;
 
     QLabel *difficultyTitle = new QLabel("难度选择");
     difficultyTitle->setObjectName("difficultyTitle");
-    difficultyTitle->setAlignment(Qt::AlignCenter); //居中
-
+    difficultyTitle->setAlignment(Qt::AlignCenter); // 居中
 
     QPushButton *button3x3 = new QPushButton("3x3");
     QPushButton *button4x4 = new QPushButton("4x4");
@@ -84,13 +81,13 @@ championshipMode::championshipMode(QWidget *parent)
     QPushButton *buttonTriangle = new QPushButton("三角形");
     QPushButton *button3x3Rotate = new QPushButton("3x3旋转");
 
-    button3x3->setFixedSize(190,60);
-    button4x4->setFixedSize(190,60);
-    button5x5->setFixedSize(190,60);
-    buttonTriangle ->setFixedSize(190,60);
-    button3x3Rotate->setFixedSize(190,60);
+    button3x3->setFixedSize(190, 60);
+    button4x4->setFixedSize(190, 60);
+    button5x5->setFixedSize(190, 60);
+    buttonTriangle->setFixedSize(190, 60);
+    button3x3Rotate->setFixedSize(190, 60);
 
-    //添加到布局，间距设为20
+    // 添加到布局，间距设为20
     buttonLayout->addStretch();
     buttonLayout->addWidget(difficultyTitle);
     buttonLayout->addWidget(button3x3);
@@ -104,8 +101,7 @@ championshipMode::championshipMode(QWidget *parent)
 
     buttonLayout->addStretch();
 
-
-    //设置总体布局
+    // 设置总体布局
     QWidget *centralWidget = new QWidget;
     centralWidget->setLayout(buttonLayout);
     setCentralWidget(centralWidget);
@@ -135,21 +131,19 @@ championshipMode::championshipMode(QWidget *parent)
         ":/source/images/championship/image (16).jpg",
         ":/source/images/championship/image (17).jpg",
         ":/source/images/championship/image (18).jpg",
-        ":/source/images/championship/image (19).jpg"
-    };
+        ":/source/images/championship/image (19).jpg"};
 
-    if (!initDatabase()) {
+    if (!initDatabase())
+    {
         QMessageBox::critical(this, "数据库错误", "无法初始化数据库！");
     }
-    
+
     // 初始化云端排名服务
     cloudService = new CloudRankingService(this);
-    connect(cloudService, &CloudRankingService::uploadSuccess, this, [this]() {
-        QMessageBox::information(this, "上传成功", "记录已成功上传到云端排行榜！");
-    });
-    connect(cloudService, &CloudRankingService::uploadFailed, this, [this](const QString &error) {
-        QMessageBox::warning(this, "上传失败", QString("上传到云端失败：%1").arg(error));
-    });
+    connect(cloudService, &CloudRankingService::uploadSuccess, this, [this]()
+            { QMessageBox::information(this, "上传成功", "记录已成功上传到云端排行榜！"); });
+    connect(cloudService, &CloudRankingService::uploadFailed, this, [this](const QString &error)
+            { QMessageBox::warning(this, "上传失败", QString("上传到云端失败：%1").arg(error)); });
 }
 
 championshipMode::~championshipMode()
@@ -170,7 +164,8 @@ bool championshipMode::initDatabase()
     db.setDatabaseName(path + "/localDatabase.db");
     qDebug() << "Attempting to open database at:" << db.databaseName();
 
-    if (!db.open()) {
+    if (!db.open())
+    {
         qDebug() << "Database open error:" << db.lastError().text();
         return false;
     }
@@ -188,7 +183,8 @@ bool championshipMode::initDatabase()
         )
     )";
 
-    if (!query.exec(createTableQuery)) {
+    if (!query.exec(createTableQuery))
+    {
         qDebug() << "Create table error:" << query.lastError().text();
         return false;
     }
@@ -200,7 +196,7 @@ bool championshipMode::initDatabase()
 bool championshipMode::saveRecord()
 {
     QString databasename = db.databaseName();
-    qDebug()<<databasename;
+    qDebug() << databasename;
     QSqlQuery query(db); // 使用 db 对象
     query.prepare(R"(
         INSERT INTO championship_mode (difficulty, first_time, second_time, third_time, total_time, timestamp)
@@ -213,7 +209,8 @@ bool championshipMode::saveRecord()
     query.bindValue(":total_time", totaltime);
     query.bindValue(":timestamp", QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss"));
 
-    if (!query.exec()) {
+    if (!query.exec())
+    {
         qDebug() << "Insert error:" << query.lastError().text();
         return false;
     }
@@ -222,7 +219,8 @@ bool championshipMode::saveRecord()
 
 void championshipMode::startGame3x3()
 {
-    if (gameRunning) {
+    if (gameRunning)
+    {
         QMessageBox::information(this, "提示", "比赛已开始，请先完成当前比赛。");
         return;
     }
@@ -232,7 +230,8 @@ void championshipMode::startGame3x3()
 
 void championshipMode::startGame4x4()
 {
-    if (gameRunning) {
+    if (gameRunning)
+    {
         QMessageBox::information(this, "提示", "比赛已开始，请先完成当前比赛。");
         return;
     }
@@ -242,7 +241,8 @@ void championshipMode::startGame4x4()
 
 void championshipMode::startGame5x5()
 {
-    if (gameRunning) {
+    if (gameRunning)
+    {
         QMessageBox::information(this, "提示", "比赛已开始，请先完成当前比赛。");
         return;
     }
@@ -252,7 +252,8 @@ void championshipMode::startGame5x5()
 
 void championshipMode::startGameTriangle()
 {
-    if (gameRunning) {
+    if (gameRunning)
+    {
         QMessageBox::information(this, "提示", "比赛已开始，请先完成当前比赛。");
         return;
     }
@@ -262,7 +263,8 @@ void championshipMode::startGameTriangle()
 
 void championshipMode::startGame3x3Rotate()
 {
-    if (gameRunning) {
+    if (gameRunning)
+    {
         QMessageBox::information(this, "提示", "比赛已开始，请先完成当前比赛。");
         return;
     }
@@ -277,30 +279,42 @@ void championshipMode::startGame()
     totaltime = 0;
     puzzleTimes.fill(0);
     jigsawCounter = 0;
-    isGameCompleted = false;  // 重置游戏完成状态
+    isGameCompleted = false; // 重置游戏完成状态
     // 随机取三个图片
     std::random_device rd;
     std::mt19937 g(rd());
     QStringList shuffled = images;
     std::shuffle(shuffled.begin(), shuffled.end(), g);
     QStringList selectedImages = shuffled.mid(0, 3);
-    if (!copyImagesToCache(selectedImages)) {
+    if (!copyImagesToCache(selectedImages))
+    {
         qDebug() << "启动失败";
         return;
     }
 
     // 开始游戏！
-    if (difficulty == "3x3") {
+    if (difficulty == "3x3")
+    {
         openNextJigsaw33();
-    } else if (difficulty == "4x4") {
+    }
+    else if (difficulty == "4x4")
+    {
         openNextJigsaw44();
-    } else if (difficulty == "5x5") {
+    }
+    else if (difficulty == "5x5")
+    {
         openNextJigsaw55();
-    } else if (difficulty == "三角形") {
+    }
+    else if (difficulty == "三角形")
+    {
         openNextJigsawTriangle();
-    } else if (difficulty == "3x3旋转") {
+    }
+    else if (difficulty == "3x3旋转")
+    {
         openNextJigsaw33Rotate();
-    } else {
+    }
+    else
+    {
         QMessageBox::information(this, "还未开发", "前面的区域，以后再来探索吧！");
         gameRunning = false;
         setControlsEnabled(true);
@@ -309,7 +323,8 @@ void championshipMode::startGame()
 
 void championshipMode::openNextJigsaw33()
 {
-    if (jigsawCounter >= imagePaths.size()) {
+    if (jigsawCounter >= imagePaths.size())
+    {
         // 所有拼图完成
         isGameCompleted = true;
         showGameCompletedDialog();
@@ -327,7 +342,8 @@ void championshipMode::openNextJigsaw33()
     jigsaw33->setAttribute(Qt::WA_DeleteOnClose);
 
     // 连接拼图完成信号
-    connect(jigsaw33, &Jigsaw33::sendTime, this, [this, currentIndex](QString time) {
+    connect(jigsaw33, &Jigsaw33::sendTime, this, [this, currentIndex](QString time)
+            {
         onJigsaw33Completed();
         QStringList parts = time.split(':');
         int minutes = parts[0].toInt();
@@ -336,11 +352,11 @@ void championshipMode::openNextJigsaw33()
         puzzleTimes[currentIndex] = puzzleTime;
         totaltime += puzzleTime;
         qDebug() << "Puzzle " << currentIndex + 1 << " time:" << puzzleTime;
-        qDebug() << "Total time:" << totaltime;
-    });
+        qDebug() << "Total time:" << totaltime; });
 
     // 连接窗口关闭信号（用于检测人为关闭）
-    connect(jigsaw33, &Jigsaw33::destroyed, this, [this]() {
+    connect(jigsaw33, &Jigsaw33::destroyed, this, [this]()
+            {
         if (!isGameCompleted) {
             // 如果游戏没有正常完成，说明是人为关闭
             onJigsaw33Closed();
@@ -353,15 +369,15 @@ void championshipMode::openNextJigsaw33()
                 isGameCompleted = false;
                 openNextJigsaw33();
             });
-        }
-    });
+        } });
 
     jigsaw33->show();
 }
 
 void championshipMode::openNextJigsaw44()
 {
-    if (jigsawCounter >= imagePaths.size()) {
+    if (jigsawCounter >= imagePaths.size())
+    {
         // 所有拼图完成
         isGameCompleted = true;
         showGameCompletedDialog();
@@ -379,7 +395,8 @@ void championshipMode::openNextJigsaw44()
     jigsaw44->setAttribute(Qt::WA_DeleteOnClose);
 
     // 连接拼图完成信号
-    connect(jigsaw44, &Jigsaw44::sendTime, this, [this, currentIndex](QString time) {
+    connect(jigsaw44, &Jigsaw44::sendTime, this, [this, currentIndex](QString time)
+            {
         onJigsaw44Completed();
         QStringList parts = time.split(':');
         int minutes = parts[0].toInt();
@@ -388,11 +405,11 @@ void championshipMode::openNextJigsaw44()
         puzzleTimes[currentIndex] = puzzleTime;
         totaltime += puzzleTime;
         qDebug() << "Puzzle " << currentIndex + 1 << " time:" << puzzleTime;
-        qDebug() << "Total time:" << totaltime;
-    });
+        qDebug() << "Total time:" << totaltime; });
 
     // 连接窗口关闭信号（用于检测人为关闭）
-    connect(jigsaw44, &Jigsaw44::destroyed, this, [this]() {
+    connect(jigsaw44, &Jigsaw44::destroyed, this, [this]()
+            {
         if (!isGameCompleted) {
             // 如果游戏没有正常完成，说明是人为关闭
             onJigsaw44Closed();
@@ -404,15 +421,15 @@ void championshipMode::openNextJigsaw44()
                 isGameCompleted = false;
                 openNextJigsaw44();
             });
-        }
-    });
+        } });
 
     jigsaw44->show();
 }
 
 void championshipMode::openNextJigsaw55()
 {
-    if (jigsawCounter >= imagePaths.size()) {
+    if (jigsawCounter >= imagePaths.size())
+    {
         // 所有拼图完成
         isGameCompleted = true;
         showGameCompletedDialog();
@@ -430,7 +447,8 @@ void championshipMode::openNextJigsaw55()
     jigsaw55->setAttribute(Qt::WA_DeleteOnClose);
 
     // 连接拼图完成信号
-    connect(jigsaw55, &Jigsaw55::sendTime, this, [this, currentIndex](QString time) {
+    connect(jigsaw55, &Jigsaw55::sendTime, this, [this, currentIndex](QString time)
+            {
         onJigsaw55Completed();
         QStringList parts = time.split(':');
         int minutes = parts[0].toInt();
@@ -439,11 +457,11 @@ void championshipMode::openNextJigsaw55()
         puzzleTimes[currentIndex] = puzzleTime;
         totaltime += puzzleTime;
         qDebug() << "Puzzle " << currentIndex + 1 << " time:" << puzzleTime;
-        qDebug() << "Total time:" << totaltime;
-    });
+        qDebug() << "Total time:" << totaltime; });
 
     // 连接窗口关闭信号（用于检测人为关闭）
-    connect(jigsaw55, &Jigsaw55::destroyed, this, [this]() {
+    connect(jigsaw55, &Jigsaw55::destroyed, this, [this]()
+            {
         if (!isGameCompleted) {
             // 如果游戏没有正常完成，说明是人为关闭
             onJigsaw55Closed();
@@ -455,15 +473,15 @@ void championshipMode::openNextJigsaw55()
                 isGameCompleted = false;
                 openNextJigsaw55();
             });
-        }
-    });
+        } });
 
     jigsaw55->show();
 }
 
 void championshipMode::openNextJigsawTriangle()
 {
-    if (jigsawCounter >= imagePaths.size()) {
+    if (jigsawCounter >= imagePaths.size())
+    {
         // 所有拼图完成
         isGameCompleted = true;
         showGameCompletedDialog();
@@ -481,7 +499,8 @@ void championshipMode::openNextJigsawTriangle()
     jigsawTriangle->setAttribute(Qt::WA_DeleteOnClose);
 
     // 连接拼图完成信号
-    connect(jigsawTriangle, &JigsawTriangle::sendTime, this, [this, currentIndex](QString time) {
+    connect(jigsawTriangle, &JigsawTriangle::sendTime, this, [this, currentIndex](QString time)
+            {
         onJigsawTriangleCompleted();
         QStringList parts = time.split(':');
         int minutes = parts[0].toInt();
@@ -490,11 +509,11 @@ void championshipMode::openNextJigsawTriangle()
         puzzleTimes[currentIndex] = puzzleTime;
         totaltime += puzzleTime;
         qDebug() << "Puzzle " << currentIndex + 1 << " time:" << puzzleTime;
-        qDebug() << "Total time:" << totaltime;
-    });
+        qDebug() << "Total time:" << totaltime; });
 
     // 连接窗口关闭信号（用于检测人为关闭）
-    connect(jigsawTriangle, &JigsawTriangle::destroyed, this, [this]() {
+    connect(jigsawTriangle, &JigsawTriangle::destroyed, this, [this]()
+            {
         if (!isGameCompleted) {
             // 如果游戏没有正常完成，说明是人为关闭
             onJigsawTriangleClosed();
@@ -506,15 +525,15 @@ void championshipMode::openNextJigsawTriangle()
                 isGameCompleted = false;
                 openNextJigsawTriangle();
             });
-        }
-    });
+        } });
 
     jigsawTriangle->show();
 }
 
 void championshipMode::openNextJigsaw33Rotate()
 {
-    if (jigsawCounter >= imagePaths.size()) {
+    if (jigsawCounter >= imagePaths.size())
+    {
         // 所有拼图完成
         isGameCompleted = true;
         showGameCompletedDialog();
@@ -532,7 +551,8 @@ void championshipMode::openNextJigsaw33Rotate()
     jigsaw33Rotate->setAttribute(Qt::WA_DeleteOnClose);
 
     // 连接拼图完成信号
-    connect(jigsaw33Rotate, &Jigsaw33Rotate::sendTime, this, [this, currentIndex](QString time) {
+    connect(jigsaw33Rotate, &Jigsaw33Rotate::sendTime, this, [this, currentIndex](QString time)
+            {
         onJigsaw33RotateCompleted();
         QStringList parts = time.split(':');
         int minutes = parts[0].toInt();
@@ -541,11 +561,11 @@ void championshipMode::openNextJigsaw33Rotate()
         puzzleTimes[currentIndex] = puzzleTime;
         totaltime += puzzleTime;
         qDebug() << "Puzzle " << currentIndex + 1 << " time:" << puzzleTime;
-        qDebug() << "Total time:" << totaltime;
-    });
+        qDebug() << "Total time:" << totaltime; });
 
     // 连接窗口关闭信号（用于检测人为关闭）
-    connect(jigsaw33Rotate, &Jigsaw33Rotate::destroyed, this, [this]() {
+    connect(jigsaw33Rotate, &Jigsaw33Rotate::destroyed, this, [this]()
+            {
         if (!isGameCompleted) {
             // 如果游戏没有正常完成，说明是人为关闭
             onJigsaw33RotateClosed();
@@ -557,17 +577,18 @@ void championshipMode::openNextJigsaw33Rotate()
                 isGameCompleted = false;
                 openNextJigsaw33Rotate();
             });
-        }
-    });
+        } });
 
     jigsaw33Rotate->show();
 }
 
-bool championshipMode::copyImagesToCache(const QStringList& selectedImages)
+bool championshipMode::copyImagesToCache(const QStringList &selectedImages)
 {
     QDir cacheDir("championshipCache");
-    if (!cacheDir.exists()) {
-        if (!cacheDir.mkpath(".")) {
+    if (!cacheDir.exists())
+    {
+        if (!cacheDir.mkpath("."))
+        {
             qWarning() << "Failed to create cache directory";
             return false;
         }
@@ -577,27 +598,32 @@ bool championshipMode::copyImagesToCache(const QStringList& selectedImages)
     bool allSuccess = true;
     int counter = 1;
 
-    for (const QString& qrcPath : selectedImages) {
+    for (const QString &qrcPath : selectedImages)
+    {
         QFileInfo fileInfo(qrcPath);
         QString extension = fileInfo.suffix();
         QString fileName = QString::number(counter) + "." + extension;
         QString destPath = cacheDir.filePath(fileName);
         QImage image(qrcPath);
-        if (image.isNull()) {
+        if (image.isNull())
+        {
             qWarning() << "Failed to load image:" << qrcPath;
             allSuccess = false;
             counter++;
             continue;
         }
 
-        if (!image.save(destPath)) {
+        if (!image.save(destPath))
+        {
             qWarning() << "Failed to save image:" << destPath;
             allSuccess = false;
-        } else {
+        }
+        else
+        {
             qDebug() << "Saved image:" << destPath;
         }
 
-        counter++;  // 递增计数器
+        counter++; // 递增计数器
     }
 
     return allSuccess;
@@ -666,15 +692,18 @@ void championshipMode::onJigsaw33RotateClosed()
 void championshipMode::showGameCompletedDialog()
 {
     // 保存记录到本地
-    if (saveRecord()) {
+    if (saveRecord())
+    {
         qDebug() << "记录保存成功";
-    } else {
+    }
+    else
+    {
         qDebug() << "记录保存失败";
     }
-    
+
     // 提示用户是否上传到云端
     promptUploadToCloud();
-    
+
     QMessageBox::information(this, "恭喜", "您已完成比赛！");
     gameRunning = false;
     setControlsEnabled(true);
@@ -683,31 +712,63 @@ void championshipMode::showGameCompletedDialog()
 void championshipMode::promptUploadToCloud()
 {
     // 确保三关都完成了
-    if (puzzleTimes.size() < 3 || puzzleTimes[0] == 0 || puzzleTimes[1] == 0 || puzzleTimes[2] == 0) {
+    if (puzzleTimes.size() < 3 || puzzleTimes[0] == 0 || puzzleTimes[1] == 0 || puzzleTimes[2] == 0)
+    {
         qDebug() << "三关未全部完成，不提示上传";
         return;
     }
-    
+
     QMessageBox::StandardButton reply = QMessageBox::question(
         this,
         "上传到云端排行榜",
         "是否要将您的比赛用时上传到云端排行榜？",
         QMessageBox::Yes | QMessageBox::No,
-        QMessageBox::Yes
-    );
-    
-    if (reply == QMessageBox::Yes) {
-        bool ok;
-        QString username = QInputDialog::getText(
-            this,
-            "输入用户名",
-            "请输入您的用户名：",
-            QLineEdit::Normal,
-            "",
-            &ok
-        );
-        
-        if (ok && !username.isEmpty()) {
+        QMessageBox::Yes);
+
+    if (reply == QMessageBox::Yes)
+    {
+        QString username;
+        bool ok = false;
+        bool validInput = false;
+
+        // 循环验证用户名长度，直到输入有效或用户取消
+        while (!validInput)
+        {
+            username = QInputDialog::getText(
+                this,
+                "输入用户名",
+                "请输入您的用户名（不超过20个字符）：",
+                QLineEdit::Normal,
+                "",
+                &ok);
+
+            if (!ok)
+            {
+                // 用户点击取消
+                break;
+            }
+
+            if (username.isEmpty())
+            {
+                QMessageBox::warning(this, "提示", "用户名不能为空！");
+                continue;
+            }
+
+            // 检查用户名长度（中英文都算1个字符）
+            if (username.length() > 20)
+            {
+                QMessageBox::warning(
+                    this,
+                    "提示",
+                    QString("用户名过长！当前长度：%1 个字符，最多允许 20 个字符。\n请重新输入。").arg(username.length()));
+                continue;
+            }
+
+            validInput = true;
+        }
+
+        if (ok && validInput && !username.isEmpty())
+        {
             // 上传到云端
             cloudService->uploadRecord(
                 username,
@@ -715,9 +776,10 @@ void championshipMode::promptUploadToCloud()
                 puzzleTimes[0],
                 puzzleTimes[1],
                 puzzleTimes[2],
-                totaltime
-            );
-        } else if (ok) {
+                totaltime);
+        }
+        else if (ok)
+        {
             QMessageBox::warning(this, "提示", "用户名不能为空！");
         }
     }
@@ -734,13 +796,18 @@ void championshipMode::setControlsEnabled(bool enabled)
 {
     // Enable or disable all difficulty buttons
     QWidget *central = centralWidget();
-    if (central) {
+    if (central)
+    {
         QLayout *layout = central->layout();
-        if (QHBoxLayout *hLayout = qobject_cast<QHBoxLayout*>(layout)) {
-            for (int i = 0; i < hLayout->count(); ++i) {
+        if (QHBoxLayout *hLayout = qobject_cast<QHBoxLayout *>(layout))
+        {
+            for (int i = 0; i < hLayout->count(); ++i)
+            {
                 QLayoutItem *item = hLayout->itemAt(i);
-                if (item && item->widget()) {
-                    if (QPushButton *button = qobject_cast<QPushButton*>(item->widget())) {
+                if (item && item->widget())
+                {
+                    if (QPushButton *button = qobject_cast<QPushButton *>(item->widget()))
+                    {
                         button->setEnabled(enabled);
                     }
                 }
