@@ -3,11 +3,13 @@
 
 #include <QWidget>
 #include <QVBoxLayout>
+#include <QHBoxLayout>
 #include <QLabel>
 #include <QPushButton>
 #include <QComboBox>
 #include <QTableWidget>
 #include <QSqlDatabase>
+#include "../cloudrankingservice.h"
 
 class ChampionshipRecordWidget : public QWidget
 {
@@ -23,6 +25,7 @@ signals:
 private slots:
     void onBackClicked();
     void onDifficultyChanged(const QString &difficulty);
+    void onRefreshClicked();
 
 private:
     void setupUI();
@@ -31,11 +34,14 @@ private:
     QLabel *titleLabel;
     QLabel *placeholderLabel;
     QPushButton *backButton;
+    QPushButton *refreshButton;
     void loadTopRecords(const QString &difficulty);
+    void loadTopRecordsFromCloud(const QString &difficulty);
     QComboBox *difficultyComboBox;
     QTableWidget *recordsTable;
     QSqlDatabase db;
     bool initDatabase();
+    CloudRankingService *cloudService;
 };
 
 #endif // CHAMPIONSHIPRECORDWIDGET_H

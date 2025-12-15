@@ -9,6 +9,7 @@
 #include "../JigsawPages/jigsaw55.h"
 #include "../JigsawPages/jigsawtriangle.h"
 #include "../JigsawPages/jigsaw33rotate.h"
+#include "../cloudrankingservice.h"
 
 namespace Ui {
 class championshipMode;
@@ -68,6 +69,8 @@ private:
     void showGameCompletedDialog(); // 显示游戏完成对话框
     void showGameInterruptedDialog(); // 显示游戏中断对话框
     void setControlsEnabled(bool enabled); // 启用/禁用按钮
+    void promptUploadToCloud(); // 提示上传到云端
+    CloudRankingService *cloudService; // 云端排名服务
 };
 
 #endif // CHAMPIONSHIPMODE_H

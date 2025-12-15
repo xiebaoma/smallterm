@@ -26,14 +26,54 @@ ChampionshipRecordWidget::ChampionshipRecordWidget(QWidget *parent)
     , difficultyComboBox(nullptr)
     , recordsTable(nullptr)
     , backButton(nullptr)
+    , refreshButton(nullptr)
+    , cloudService(nullptr)
 {
     if (!initDatabase()) {
         QMessageBox::critical(this, "数据库错误", "无法初始化数据库！");
     }
+    
+    // 初始化云端排名服务
+    cloudService = new CloudRankingService(this);
+    connect(cloudService, &CloudRankingService::querySuccess, this, [this](const QVector<CloudRecord> &records) {
+        // 更新表格显示云端记录
+        recordsTable->setRowCount(0);
+        int row = 0;
+        for (const CloudRecord &record : records) {
+            if (row >= 5) break; // 只显示前5名
+            recordsTable->insertRow(row);
+            recordsTable->setItem(row, 0, new QTableWidgetItem(QString::number(row + 1)));
+            recordsTable->setItem(row, 1, new QTableWidgetItem(record.username));
+            recordsTable->setItem(row, 2, new QTableWidgetItem(QString::number(record.firstTime)));
+            recordsTable->setItem(row, 3, new QTableWidgetItem(QString::number(record.secondTime)));
+            recordsTable->setItem(row, 4, new QTableWidgetItem(QString::number(record.thirdTime)));
+            recordsTable->setItem(row, 5, new QTableWidgetItem(QString::number(record.totalTime)));
+            recordsTable->setItem(row, 6, new QTableWidgetItem(record.timestamp));
+            row++;
+        }
+        // 填充剩余行
+        while (row < 5) {
+            recordsTable->insertRow(row);
+            recordsTable->setItem(row, 0, new QTableWidgetItem(QString::number(row + 1)));
+            recordsTable->setItem(row, 1, new QTableWidgetItem("-"));
+            recordsTable->setItem(row, 2, new QTableWidgetItem("-"));
+            recordsTable->setItem(row, 3, new QTableWidgetItem("-"));
+            recordsTable->setItem(row, 4, new QTableWidgetItem("-"));
+            recordsTable->setItem(row, 5, new QTableWidgetItem("-"));
+            recordsTable->setItem(row, 6, new QTableWidgetItem("-"));
+            row++;
+        }
+    });
+    connect(cloudService, &CloudRankingService::queryFailed, this, [this](const QString &error) {
+        QMessageBox::warning(this, "查询失败", QString("从云端查询记录失败：%1\n将显示本地记录").arg(error));
+        // 查询失败时加载本地记录
+        loadTopRecords(difficultyComboBox->currentText());
+    });
+    
     setupUI();
     setupConnections();
-    // 默认加载3x3难度记录
-    loadTopRecords("3x3");
+    // 默认从云端加载3x3难度记录
+    loadTopRecordsFromCloud("3x3");
 }
 
 ChampionshipRecordWidget::~ChampionshipRecordWidget()
@@ -78,17 +118,31 @@ void ChampionshipRecordWidget::setupUI()
                                              "stop:0 #4dabf7, stop:0.5 #339af0, stop:1 #1E90FF); "
                                              "border-radius: 10px; padding: 10px; }");
 
-    // 难度选择下拉框
+    // 难度选择和刷新按钮的水平布局
+    QHBoxLayout *filterLayout = new QHBoxLayout();
     difficultyComboBox = new QComboBox(this);
     difficultyComboBox->addItems({"3x3", "4x4","5x5","三角形","3x3旋转"});  // 根据需求添加更多难度
     difficultyComboBox->setCurrentText("3x3");
     difficultyComboBox->setStyleSheet("QComboBox { font-size: 18px; padding: 5px; }");
+    
+    refreshButton = new QPushButton("刷新", this);
+    refreshButton->setMinimumSize(100, 40);
+    refreshButton->setStyleSheet("QPushButton { "
+                                  "font-size: 16px; background-color: #3498db; color: white; "
+                                  "border: none; border-radius: 8px; padding: 8px 16px; } "
+                                  "QPushButton:hover { background-color: #2980b9; } "
+                                  "QPushButton:pressed { background-color: #21618c; }");
+    
+    filterLayout->addWidget(difficultyComboBox);
+    filterLayout->addSpacing(20);
+    filterLayout->addWidget(refreshButton);
+    filterLayout->addStretch();
 
     // 记录表格
     recordsTable = new QTableWidget(this);
-    recordsTable->setColumnCount(6);
+    recordsTable->setColumnCount(7);
     recordsTable->setRowCount(5);
-    recordsTable->setHorizontalHeaderLabels({"排名", "第一关(秒)", "第二关(秒)", "第三关(秒)", "总时间(秒)", "时间"});
+    recordsTable->setHorizontalHeaderLabels({"排名", "用户", "第一关(秒)", "第二关(秒)", "第三关(秒)", "总时间(秒)", "时间"});
     recordsTable->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
     recordsTable->setEditTriggers(QAbstractItemView::NoEditTriggers);
     recordsTable->setSelectionMode(QAbstractItemView::NoSelection);
@@ -105,7 +159,7 @@ void ChampionshipRecordWidget::setupUI()
     mainLayout->addStretch();
     mainLayout->addWidget(titleLabel);
     mainLayout->addSpacing(20);
-    mainLayout->addWidget(difficultyComboBox);
+    mainLayout->addLayout(filterLayout);
     mainLayout->addSpacing(20);
     mainLayout->addWidget(recordsTable);
     mainLayout->addSpacing(20);
@@ -119,6 +173,7 @@ void ChampionshipRecordWidget::setupConnections()
 {
     connect(backButton, &QPushButton::clicked, this, &ChampionshipRecordWidget::onBackClicked);
     connect(difficultyComboBox, &QComboBox::currentTextChanged, this, &ChampionshipRecordWidget::onDifficultyChanged);
+    connect(refreshButton, &QPushButton::clicked, this, &ChampionshipRecordWidget::onRefreshClicked);
 }
 
 void ChampionshipRecordWidget::onBackClicked()
@@ -128,11 +183,27 @@ void ChampionshipRecordWidget::onBackClicked()
 
 void ChampionshipRecordWidget::onDifficultyChanged(const QString &difficulty)
 {
-    loadTopRecords(difficulty);
+    loadTopRecordsFromCloud(difficulty);
+}
+
+void ChampionshipRecordWidget::loadTopRecordsFromCloud(const QString &difficulty)
+{
+    // 从云端查询记录
+    cloudService->queryRecords(difficulty);
+}
+
+void ChampionshipRecordWidget::onRefreshClicked()
+{
+    // 刷新当前难度的排行榜
+    QString currentDifficulty = difficultyComboBox->currentText();
+    loadTopRecordsFromCloud(currentDifficulty);
 }
 
 void ChampionshipRecordWidget::loadTopRecords(const QString &difficulty)
 {
+    // 清空表格
+    recordsTable->setRowCount(0);
+    
     QSqlQuery query(db);
     query.prepare(R"(
         SELECT first_time, second_time, third_time, total_time, timestamp
@@ -158,11 +229,12 @@ void ChampionshipRecordWidget::loadTopRecords(const QString &difficulty)
         QString timestamp = query.value(4).toString();
 
         recordsTable->setItem(row, 0, new QTableWidgetItem(QString::number(row + 1)));
-        recordsTable->setItem(row, 1, new QTableWidgetItem(QString::number(first)));
-        recordsTable->setItem(row, 2, new QTableWidgetItem(QString::number(second)));
-        recordsTable->setItem(row, 3, new QTableWidgetItem(QString::number(third)));
-        recordsTable->setItem(row, 4, new QTableWidgetItem(QString::number(total)));
-        recordsTable->setItem(row, 5, new QTableWidgetItem(timestamp));
+        recordsTable->setItem(row, 1, new QTableWidgetItem("-")); // 本地记录没有用户名
+        recordsTable->setItem(row, 2, new QTableWidgetItem(QString::number(first)));
+        recordsTable->setItem(row, 3, new QTableWidgetItem(QString::number(second)));
+        recordsTable->setItem(row, 4, new QTableWidgetItem(QString::number(third)));
+        recordsTable->setItem(row, 5, new QTableWidgetItem(QString::number(total)));
+        recordsTable->setItem(row, 6, new QTableWidgetItem(timestamp));
         row++;
     }
 
@@ -174,6 +246,7 @@ void ChampionshipRecordWidget::loadTopRecords(const QString &difficulty)
         recordsTable->setItem(row, 3, new QTableWidgetItem("-"));
         recordsTable->setItem(row, 4, new QTableWidgetItem("-"));
         recordsTable->setItem(row, 5, new QTableWidgetItem("-"));
+        recordsTable->setItem(row, 6, new QTableWidgetItem("-"));
         row++;
     }
 }

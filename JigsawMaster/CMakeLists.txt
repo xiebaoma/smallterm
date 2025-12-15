@@ -39,6 +39,8 @@ qt_add_executable(JigsawMaster
     ModePages/freedomrecordwidget.cpp
     ModePages/championshiprecordwidget.cpp
     ModePages/championshiprecordwidget.h
+    cloudrankingservice.h
+    cloudrankingservice.cpp
     ChallengeSourcw.qrc
     mygradientlabel.h
 )
@@ -55,7 +57,7 @@ target_link_libraries(JigsawMaster PRIVATE
 find_path(Qt_PLUGINS_DIR sqldrivers
     PATHS
         ${Qt6_DIR}/../plugins
-        H:/qt/6.9.1/mingw_64/plugins  # 你的 Qt 安装路径
+        D:/QT/6.10.1/mingw_64/plugins  # 你的 Qt 安装路径
     NO_DEFAULT_PATH)
 if(EXISTS "${Qt_PLUGINS_DIR}/sqldrivers")
     file(COPY "${Qt_PLUGINS_DIR}/sqldrivers"
