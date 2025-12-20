@@ -27,6 +27,7 @@ AIImageGeneratorDialog::AIImageGeneratorDialog(QWidget *parent)
     , isGenerating(false)
     , imagesGenerated(0)
     , savedImagePath(QString())
+    , isClosing(false)
 {
     setWindowTitle("AI图片生成");
     setMinimumSize(900, 700);
@@ -344,6 +345,17 @@ void AIImageGeneratorDialog::onImageReplyFinished(QNetworkReply *reply)
     int statusCode = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
     
     if (reply->error() != QNetworkReply::NoError || statusCode != 200) {
+        // 如果对话框正在关闭，不显示错误消息
+        if (isClosing) {
+            isGenerating = false;
+            generateButton->setEnabled(true);
+            generateButton->setText("生成图片");
+            updateUIState();
+            reply->deleteLater();
+            pendingReplies.removeAll(reply);
+            return;
+        }
+        
         // 尝试解析API返回的错误信息
         QByteArray errorData = reply->readAll();
         QString errorMessage = reply->errorString();
@@ -385,7 +397,10 @@ void AIImageGeneratorDialog::onImageReplyFinished(QNetworkReply *reply)
     QJsonDocument doc = QJsonDocument::fromJson(data);
     
     if (doc.isNull() || !doc.isObject()) {
-        QMessageBox::critical(this, "错误", "API返回的数据格式不正确");
+        // 如果对话框正在关闭，不显示错误消息
+        if (!isClosing) {
+            QMessageBox::critical(this, "错误", "API返回的数据格式不正确");
+        }
         isGenerating = false;
         generateButton->setEnabled(true);
         generateButton->setText("生成图片");
@@ -438,11 +453,17 @@ void AIImageGeneratorDialog::onImageReplyFinished(QNetworkReply *reply)
                                 updateUIState();
                             }
                         } else {
-                            QMessageBox::warning(this, "警告", "图片数据解析失败");
+                            // 如果对话框正在关闭，不显示错误消息
+                            if (!isClosing) {
+                                QMessageBox::warning(this, "警告", "图片数据解析失败");
+                            }
                         }
                     } else {
-                        QMessageBox::warning(this, "警告", 
-                                             QString("下载图片失败：%1").arg(imageReply->errorString()));
+                        // 如果对话框正在关闭，不显示错误消息
+                        if (!isClosing) {
+                            QMessageBox::warning(this, "警告", 
+                                                 QString("下载图片失败：%1").arg(imageReply->errorString()));
+                        }
                     }
                     imageReply->deleteLater();
                     pendingReplies.removeAll(imageReply);
@@ -464,21 +485,30 @@ void AIImageGeneratorDialog::onImageReplyFinished(QNetworkReply *reply)
                         updateUIState();
                     }
                 } else {
-                    QMessageBox::warning(this, "警告", "Base64图片数据解析失败");
+                    // 如果对话框正在关闭，不显示错误消息
+                    if (!isClosing) {
+                        QMessageBox::warning(this, "警告", "Base64图片数据解析失败");
+                    }
                 }
             }
         }
         
         // 如果没有图片数据，显示错误
         if (dataArray.isEmpty()) {
-            QMessageBox::warning(this, "警告", "API返回的图片数据为空");
+            // 如果对话框正在关闭，不显示错误消息
+            if (!isClosing) {
+                QMessageBox::warning(this, "警告", "API返回的图片数据为空");
+            }
             isGenerating = false;
             generateButton->setEnabled(true);
             generateButton->setText("生成图片");
             updateUIState();
         }
     } else {
-        QMessageBox::critical(this, "错误", "API响应中未找到图片数据");
+        // 如果对话框正在关闭，不显示错误消息
+        if (!isClosing) {
+            QMessageBox::critical(this, "错误", "API响应中未找到图片数据");
+        }
         isGenerating = false;
         generateButton->setEnabled(true);
         generateButton->setText("生成图片");
@@ -661,7 +691,26 @@ QString AIImageGeneratorDialog::saveImage(const QPixmap &pixmap, int index)
 
 void AIImageGeneratorDialog::onBackClicked()
 {
+    isClosing = true;
     reject();
+}
+
+void AIImageGeneratorDialog::closeEvent(QCloseEvent *event)
+{
+    // 标记对话框正在关闭
+    isClosing = true;
+    
+    // 如果正在生成，取消所有网络请求
+    if (isGenerating) {
+        for (QNetworkReply *reply : pendingReplies) {
+            if (reply) {
+                reply->abort();
+            }
+        }
+    }
+    
+    // 接受关闭事件
+    event->accept();
 }
 
 QString AIImageGeneratorDialog::getSelectedImagePath() const
