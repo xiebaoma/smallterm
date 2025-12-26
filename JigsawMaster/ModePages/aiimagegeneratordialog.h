@@ -29,6 +29,7 @@
 #include <QEvent>
 #include <QMouseEvent>
 #include <QLayoutItem>
+#include <QCloseEvent>
 
 class AIImageGeneratorDialog : public QDialog
 {
@@ -50,6 +51,9 @@ private slots:
     void onBackClicked();
     void onImageReplyFinished(QNetworkReply *reply);
     void onImageSelected(int index);
+
+protected:
+    void closeEvent(QCloseEvent *event) override;
 
 private:
     void setupUI();
@@ -95,6 +99,7 @@ private:
     int imagesGenerated;
     QString currentPrompt;
     QString savedImagePath;
+    bool isClosing;  // 标记对话框是否正在关闭
 };
 
 #endif // AIIMAGEGENERATORDIALOG_H
