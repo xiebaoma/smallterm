@@ -2,7 +2,7 @@
 #include <QUrl>
 #include <QUrlQuery>
 
-const QString CloudRankingService::SERVER_IP = "8.140.234.142";
+const QString CloudRankingService::SERVER_IP = "106.53.189.30";
 const int CloudRankingService::SERVER_PORT = 55000;
 
 CloudRankingService::CloudRankingService(QObject *parent)

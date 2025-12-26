@@ -149,8 +149,11 @@ championshipMode::championshipMode(QWidget *parent)
 championshipMode::~championshipMode()
 {
     s_isOpen = false;
-    db.close();
-    QSqlDatabase::removeDatabase("champ_connection"); // 清理连接
+    if (db.isOpen()) {
+        db.close();
+    }
+    // 不再立即 removeDatabase，避免还有活动查询导致 Qt 警告
+    //QSqlDatabase::removeDatabase("champ_connection");
 }
 
 bool championshipMode::initDatabase()

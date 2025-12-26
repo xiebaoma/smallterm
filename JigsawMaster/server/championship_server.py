@@ -13,8 +13,13 @@ import sys
 import time
 from datetime import datetime
 from http.server import HTTPServer, BaseHTTPRequestHandler
+from socketserver import ThreadingMixIn
+import random
 from urllib.parse import urlparse
 import threading
+
+# 支持的难度列表
+ALLOWED_DIFFICULTIES = {"3x3", "4x4", "5x5", "三角形", "3x3旋转"}
 
 # 数据库文件路径
 DB_FILE = "championship_rankings.db"
@@ -58,15 +63,31 @@ class ChampionshipHandler(BaseHTTPRequestHandler):
             third_time = data.get('third_time')
             total_time = data.get('total_time')
             
-            # 验证数据
-            if not all([username, difficulty, first_time is not None, 
-                       second_time is not None, third_time is not None, 
-                       total_time is not None]):
+            # 验证基本字段完整性
+            if not all([username, difficulty, first_time is not None,
+                         second_time is not None, third_time is not None,
+                         total_time is not None]):
                 self.send_error_response(400, "Missing required fields")
+                return
+
+            # 难度合法性校验
+            if difficulty not in ALLOWED_DIFFICULTIES:
+                self.send_error_response(400, f"Invalid difficulty: {difficulty}")
+                return
+
+            # 每关和总用时不得为负数
+            if any(t < 0 for t in (first_time, second_time, third_time, total_time)):
+                self.send_error_response(400, "Negative time values are not allowed")
+                return
+
+            # 用时一致性校验
+            calculated_total = first_time + second_time + third_time
+            if total_time != calculated_total:
+                self.send_error_response(400, f"Total time mismatch: expected {calculated_total}, got {total_time}")
                 return
             
             # 连接数据库
-            conn = sqlite3.connect(DB_FILE)
+            conn = get_db_connection()
             cursor = conn.cursor()
             
             # 创建表（如果不存在）
@@ -112,11 +133,30 @@ class ChampionshipHandler(BaseHTTPRequestHandler):
             if not difficulty:
                 self.send_error_response(400, "Missing difficulty parameter")
                 return
+
+            # 难度合法性校验
+            if difficulty not in ALLOWED_DIFFICULTIES:
+                self.send_error_response(400, f"Invalid difficulty: {difficulty}")
+                return
             
             # 连接数据库
-            conn = sqlite3.connect(DB_FILE)
+            conn = get_db_connection()
             cursor = conn.cursor()
             
+            # 创建表（如果不存在）
+            cursor.execute('''
+                CREATE TABLE IF NOT EXISTS championship_mode (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    username TEXT NOT NULL,
+                    difficulty TEXT NOT NULL,
+                    first_time INTEGER NOT NULL,
+                    second_time INTEGER NOT NULL,
+                    third_time INTEGER NOT NULL,
+                    total_time INTEGER NOT NULL,
+                    timestamp TEXT NOT NULL
+                )
+            ''')
+
             # 查询前5名记录
             cursor.execute('''
                 SELECT username, first_time, second_time, third_time, total_time, timestamp
@@ -175,10 +215,24 @@ class ChampionshipHandler(BaseHTTPRequestHandler):
         sys.stdout.flush()
 
 
+class ThreadingHTTPServer(ThreadingMixIn, HTTPServer):
+    """支持多线程的 HTTPServer"""
+    daemon_threads = True  # 子线程异常时自动结束
+
+
+def get_db_connection():
+    """返回配置好 WAL 的 SQLite 连接（允许跨线程共用）"""
+    conn = sqlite3.connect(DB_FILE, timeout=5, check_same_thread=False)
+    conn.execute("PRAGMA journal_mode=WAL")  # 写入并发友好
+    conn.execute("PRAGMA synchronous=NORMAL")
+    conn.execute("PRAGMA busy_timeout = 5000")  # 最多等待 5s
+    return conn
+
+
 def run_server(port=55000):
     """运行服务器"""
     server_address = ('', port)
-    httpd = HTTPServer(server_address, ChampionshipHandler)
+    httpd = ThreadingHTTPServer(server_address, ChampionshipHandler)
     
     print(f"拼图游戏云端排行榜服务器启动")
     print(f"监听端口: {port}")
