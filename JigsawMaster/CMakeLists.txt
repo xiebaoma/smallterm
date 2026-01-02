@@ -57,22 +57,27 @@ target_link_libraries(JigsawMaster PRIVATE
 find_path(Qt_PLUGINS_DIR sqldrivers
     PATHS
         ${Qt6_DIR}/../plugins
-        D:/QT/6.10.1/mingw_64/plugins  # 你的 Qt 安装路径
+        /opt/homebrew/share/qt/plugins  # Mac Homebrew Qt 安装路径
+        D:/QT/6.10.1/mingw_64/plugins  # Windows Qt 安装路径
     NO_DEFAULT_PATH)
 if(EXISTS "${Qt_PLUGINS_DIR}/sqldrivers")
     file(COPY "${Qt_PLUGINS_DIR}/sqldrivers"
-         DESTINATION "${CMAKE_BINARY_DIR}/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/sqldrivers")
-    message(STATUS "Copying sqldrivers from ${Qt_PLUGINS_DIR}/sqldrivers to ${CMAKE_BINARY_DIR}/Desktop_Qt_6_9_1_MinGW_64_bit-Debug/sqldrivers")
+         DESTINATION "${CMAKE_BINARY_DIR}/sqldrivers")
+    message(STATUS "Copying sqldrivers from ${Qt_PLUGINS_DIR}/sqldrivers to ${CMAKE_BINARY_DIR}/sqldrivers")
 else()
     message(WARNING "sqldrivers directory not found at ${Qt_PLUGINS_DIR}/sqldrivers")
 endif()
 
-# 复制 MinGW 依赖库
-find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
-get_target_property(QT_QMAKE_EXECUTABLE Qt6::qmake IMPORTED_LOCATION)
-get_filename_component(QT_BIN_DIR "${QT_QMAKE_EXECUTABLE}" DIRECTORY)
-
-file(COPY "${QT_BIN_DIR}/libgcc_s_seh-1.dll" DESTINATION ${CMAKE_BINARY_DIR})
+# 复制 MinGW 依赖库 (仅 Windows)
+if(WIN32)
+    find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
+    get_target_property(QT_QMAKE_EXECUTABLE Qt6::qmake IMPORTED_LOCATION)
+    get_filename_component(QT_BIN_DIR "${QT_QMAKE_EXECUTABLE}" DIRECTORY)
+    
+    if(EXISTS "${QT_BIN_DIR}/libgcc_s_seh-1.dll")
+        file(COPY "${QT_BIN_DIR}/libgcc_s_seh-1.dll" DESTINATION ${CMAKE_BINARY_DIR})
+    endif()
+endif()
 
 
 if(QT_VERSION_MAJOR EQUAL 6 AND QT_VERSION VERSION_LESS 6.1.0)
